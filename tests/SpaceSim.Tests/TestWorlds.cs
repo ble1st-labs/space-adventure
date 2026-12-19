@@ -77,6 +77,7 @@ public static class TestWorlds
         Fehlerrunde2Tests.RevertFehlerrunde2(def);   // Fehlerrunde 2: ältere Tests sind auf das alte Verhalten kalibriert (Fehlerrunde2Tests: eigens an)
         KriegstestStandardTests.RevertWarPackage(def);   // Fehlerrunde: Kriegstest mit Zerstörern; ältere Kampftests sind auf vier Bollwerke kalibriert (KriegstestStandardTests: eigens das ausgelieferte Paket)
         RevertWaterStart(def);   // zweites Wasserwerk Alpha: ältere Tests sind auf die Welt ohne die Station kalibriert (CargoWaterOreTests: eigens an)
+        FelsRaeumungTests.RevertFelsRaeumung(def);   // Felsräumung: ältere Tests sind auf das alte Verhalten kalibriert (FelsRaeumungTests: eigens an)
         def.Rules.FuelActive = fuel;
         def.Rules.ResearchActive = research;
         def.RandomNames = false;   // Phase 29: Tests behalten die festen Fraktionsnamen der Weltdatei (gewürfelte Namen: Phase29NamesTests)

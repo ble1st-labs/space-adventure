@@ -109,6 +109,18 @@ public static class ConstructionRules
 
     /// <summary>Startkapital einer neuen Station (wie beim alten Direktbau).</summary>
     public const float NewStationCredits = 2000f;
+
+    /// <summary>
+    /// Felsräumung (Regel <see cref="EconomyRules.RockClearing"/>): entfernt die Asteroiden, die eine Station an <paramref name="pos"/> berühren
+    /// würden (derselbe Abstand wie die Platzregel: Radius + Fels + 6) — erzführende ebenso, sie wachsen im Gürtel nach
+    /// (<see cref="AsteroidRespawnSystem"/>). Veröffentlicht <see cref="AsteroidDepleted"/> je Fels.
+    /// </summary>
+    public static void ClearRocks(Universe u, Sector sec, Vec2 pos, float radius)
+    {
+        foreach (var rock in sec.Asteroids.Where(a => Vec2.Distance(a.Position, pos) <= a.Radius + radius + 6f).ToList())
+            if (sec.Asteroids.Remove(rock)) u.Events.Publish(new AsteroidDepleted(sec.Id, rock.Id));
+    }
+
     /// <summary>Abstand, ab dem ein Bauschiff als „vor Ort“ gilt.</summary>
     public const float OnSiteRange = 30f;
     /// <summary>Maßstab: „an der Baustelle“ = innerhalb <see cref="OnSiteRange"/> über den M-Grundradius hinaus (wächst mit dem Radius der Baustelle; bei 15 wie bisher 30).</summary>
@@ -196,6 +208,7 @@ public static class ConstructionRules
             StartedTick = u.Tick, LastProgressTick = u.Tick,
         };
         StationFactory.ApplySize(u, site);   // Phase 30: die Baustelle belegt den Platz des Zieltyps
+        if (u.Rules.RockClearing) ClearRocks(u, sec, site.Position, site.Radius);   // Felsräumung: Asteroiden im Weg verschwinden statt den Bau zu blocken
         if (reuse is null) u.AddStation(site);
         u.Events.Publish(new ConstructionStarted(site.Id, sector, type.Key, budget, bill.Values.Sum()));
         return site;

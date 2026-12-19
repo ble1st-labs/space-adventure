@@ -44,8 +44,10 @@ public static class StationPlacement
             if (!(skip?.Invoke(s) ?? false) && !(Vec2.Distance(p, u.Stations[s].Position) > radius + u.Stations[s].Radius + GapTo(u, u.Stations[s]))) return new(PlacementBlock.Station, $"zu nah an {u.Stations[s].Name}");
         foreach (var f in sector.Fields)
             if (!(Vec2.Distance(p, f.Position) > radius + 30f)) return new(PlacementBlock.Belt, "zu nah am Asteroidengürtel");
-        foreach (var a in sector.Asteroids)
-            if (!(Vec2.Distance(p, a.Position) > a.Radius + radius + 6f)) return new(PlacementBlock.Rock, "zu nah an einem Felsen");
+        // Felsräumung: Felsen halten den Platz nicht mehr frei — beim Bau werden sie geräumt (ConstructionRules.ClearRocks); ohne die Regel blockieren sie wie bisher
+        if (!u.Rules.RockClearing)
+            foreach (var a in sector.Asteroids)
+                if (!(Vec2.Distance(p, a.Position) > a.Radius + radius + 6f)) return new(PlacementBlock.Rock, "zu nah an einem Felsen");
         if (Suns.TooClose(u, sector, p, radius)) return new(PlacementBlock.Sun, "zu nah an der Sonne");
         return PlacementCheck.Free;
     }
