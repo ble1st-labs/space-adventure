@@ -31,7 +31,7 @@ public static class Loc
 	static readonly Dictionary<string, string> _cache = new(StringComparer.Ordinal);
 	static readonly HashSet<string> _misses = new(StringComparer.Ordinal);
 	static readonly HashSet<string> _hits = new(StringComparer.Ordinal);
-	static readonly Regex _ph = new(@"\{(\d+)\}", RegexOptions.Compiled);
+	static readonly Regex _ph = new(@"\{(\d+)\}", RegexOptions.Compiled, System.TimeSpan.FromMilliseconds(500));
 	static bool _loaded;
 	static Language _current = Language.De;
 
@@ -129,8 +129,8 @@ public static class Loc
 	// Ein kleingeschriebenes unbekanntes Wort deutet auf einen Satz hin — dann bleibt der Text unübersetzt (und erscheint in der Fehlliste).
 	static readonly Dictionary<string, string> _glossary = new(StringComparer.Ordinal);
 	static readonly HashSet<string> _units = new(StringComparer.Ordinal) { "m", "s", "km", "min", "h", "Cr", "x", "mm", "px", "fps", "ms", "t", "kg", "N", "Hz", "dB", "m³", "pt" };
-	static readonly Regex _tag = new(@"^(Mk)?\d+$|^[A-Z]{1,3}\d+$|^[A-Z]{2,5}$", RegexOptions.Compiled);   // Mk2, S2, Fraktionskürzel wie FNY
-	static readonly Regex _word = new(@"\p{L}[\p{L}\p{Nd}'\-]*", RegexOptions.Compiled);
+	static readonly Regex _tag = new(@"^(Mk)?\d+$|^[A-Z]{1,3}\d+$|^[A-Z]{2,5}$", RegexOptions.Compiled, System.TimeSpan.FromMilliseconds(500));   // Mk2, S2, Fraktionskürzel wie FNY
+	static readonly Regex _word = new(@"\p{L}[\p{L}\p{Nd}'\-]*", RegexOptions.Compiled, System.TimeSpan.FromMilliseconds(500));
 
 	static void AddGlossary(string german, string english)
 	{
@@ -217,7 +217,7 @@ public static class Loc
 			pos = m.Index + m.Length;
 		}
 		sb.Append(Regex.Escape(german.Substring(pos))).Append('$');
-		var tpl = new Template { Pattern = new Regex(sb.ToString(), RegexOptions.Compiled | RegexOptions.Singleline), English = english, German = german, Count = count };
+		var tpl = new Template { Pattern = new Regex(sb.ToString(), RegexOptions.Compiled | RegexOptions.Singleline, System.TimeSpan.FromMilliseconds(500)), English = english, German = german, Count = count };
 		_leading.RemoveAll(x => x.German == german);
 		if (german.StartsWith('{')) _leading.Add(tpl);
 		else

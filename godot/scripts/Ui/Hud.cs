@@ -868,7 +868,7 @@ public partial class Hud : CanvasLayer
 			var font = ThemeDB.FallbackFont;
 			// Runde 35c: mit der Schrift eingepasst (erst kleiner, dann „…“) statt nach 22 Zeichen abgeschnitten
 			// lange Zielnamen ohne Besitzernamen (Kürzel bleibt): „Korsar #22 ([RSC] Rostige Schakale)“ → „Korsar #22 [RSC]“
-			string tl = System.Text.RegularExpressions.Regex.Replace(t.Label, @"\s*\((\[[A-Z]{2,4}\])[^)]*\)", " $1");
+			string tl = System.Text.RegularExpressions.Regex.Replace(t.Label, @"\s*\((\[[A-Z]{2,4}\])[^)]*\)", " $1", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500));
 			// Fernkampf (AP 2): Trefferchance der Waffe hinter dem Namen, in der Farbstufe (grün ≥ 60 %, gelb 30–59 %, grau darunter)
 			string chance = t.Chance.Length > 0 ? " · " + t.Chance : "";
 			float cw = chance.Length > 0 ? font.GetStringSize(chance, HorizontalAlignment.Left, -1, 14).X : 0f;
@@ -906,7 +906,7 @@ public partial class Hud : CanvasLayer
 			foreach (var (screen, label1) in list)
 			{
 				if (Hud.ThreatArrowMarkers.Count >= 3) break;
-				string label0 = System.Text.RegularExpressions.Regex.Replace(label1, @"\s*\((\[[A-Z]{2,4}\])[^)]*\)", " $1");   // wie am Zielpfeil: „Korsar #22 ([RSC] Rostige Schakale)“ → „Korsar #22 [RSC]“
+				string label0 = System.Text.RegularExpressions.Regex.Replace(label1, @"\s*\((\[[A-Z]{2,4}\])[^)]*\)", " $1", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500));   // wie am Zielpfeil: „Korsar #22 ([RSC] Rostige Schakale)“ → „Korsar #22 [RSC]“
 
 				if (field.HasPoint(screen)) continue;
 				var dir = (screen - c).Normalized();
@@ -1018,7 +1018,7 @@ public partial class Hud : CanvasLayer
 				DrawColoredPolygon(new[] { tip, tip - dir * 18f + side, tip - dir * 18f - side }, col);
 				// Runde 35c (Prüfwerkzeug: Randbeschriftungen nach 20 Zeichen abgeschnitten): ohne Besitzerkürzel (der Pfeil zeigt nur die Richtung), mit der
 				// Schrift eingepasst — erst kleiner bis zur Untergrenze, dann „…“
-				string bare = System.Text.RegularExpressions.Regex.Replace(name, @"^\[[A-Z]{2,4}\]\s*", "");
+				string bare = System.Text.RegularExpressions.Regex.Replace(name, @"^\[[A-Z]{2,4}\]\s*", "", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500));
 				// Runde 44: die Entfernung („ · 1,2 km“) bleibt immer sichtbar — gekürzt wird nur der Name davor
 				int dk = bare.LastIndexOf(" · ", StringComparison.Ordinal);
 				string distPart = dk >= 0 ? bare[dk..] : "";

@@ -352,7 +352,7 @@ public partial class FlightHud : Control, IScreen
 		if (t.Length == 0 || _escape.Size.X <= 0f) return t;
 		var font = _escape.GetThemeFont("font");
 		int fs = _escape.GetThemeFontSize("font_size");
-		string noParen = System.Text.RegularExpressions.Regex.Replace(t, @"\s*\([^)]*\)", "");
+		string noParen = System.Text.RegularExpressions.Regex.Replace(t, @"\s*\([^)]*\)", "", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500));
 		foreach (var v in new[] { t, noParen, noParen.Replace("Flucht: ", ""), noParen.Replace("Flucht: ", "").Replace(" in Reichweite", "") })
 			if (font.GetStringSize(v, HorizontalAlignment.Left, -1, fs).X <= _escape.Size.X - 2f) return v;
 		return noParen.Replace("Flucht: ", "").Replace(" in Reichweite", "");
@@ -586,7 +586,7 @@ public partial class FlightHud : Control, IScreen
 		if (font.GetStringSize(text, HorizontalAlignment.Left, -1, fs).X > room + 0.5f)
 		{
 			// „Korsar #22 ([RSC] Rostige Schakale)“ → „Korsar #22 [RSC]“
-			var m = System.Text.RegularExpressions.Regex.Match(full, @"^(.*?)\s*\((\[[A-Z]{2,4}\])[^)]*\)\s*$");
+			var m = System.Text.RegularExpressions.Regex.Match(full, @"^(.*?)\s*\((\[[A-Z]{2,4}\])[^)]*\)\s*$", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500));
 			if (m.Success) text = $"{m.Groups[1].Value} {m.Groups[2].Value}";
 			fs = SpaceSim.Core.Ui.UiLayout.FitFontSize(s => font.GetStringSize(text, HorizontalAlignment.Left, -1, s).X, room, 17, floor);
 		}
@@ -1607,7 +1607,7 @@ public partial class FlightHud : Control, IScreen
 		if (d.TargetSite >= 0f) _tSite.Set(d.TargetSite * 100f, d.TargetSite >= 1f ? UiKit.Green : UiKit.Orange, 100f);
 		if (d.TargetCombat.Length > 0) _tName.AddThemeColorOverride("font_color", d.TargetHostile ? UiKit.Red : UiKit.Orange);
 		// ui-check (A15 mit Rändern, Faktor 1,3): die Zeile ist schmaler als der volle Text — Schütze in Klammern fällt weg, dann kleinere Schrift
-		SetFitted(_hitWarning, 17, d.HitWarning, System.Text.RegularExpressions.Regex.Replace(d.HitWarning, @" \([^)]*\)", ""));
+		SetFitted(_hitWarning, 17, d.HitWarning, System.Text.RegularExpressions.Regex.Replace(d.HitWarning, @" \([^)]*\)", "", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500)));
 		_hitWarning.Visible = d.HitWarning.Length > 0;
 		// HUD-Neu: Gegenwehr der gewählten Station bzw. Sperrgrund des Tors stehen in der Kräftezeile der Zielkarte (die Taste ist dafür zu klein)
 		string odds = d.StationOdds.Length > 0 ? d.StationOdds : (d.CanAttackStation && d.StationAttackInfo.Length > 0 ? d.StationAttackInfo : d.CanAttackGate || d.GateAttackBlocked.Length > 0 ? TestGateAttackInfo : "");

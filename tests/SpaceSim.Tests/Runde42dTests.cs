@@ -130,7 +130,7 @@ public class Runde42dTests
         var acc = u.Inbox.Last(x => x.Kind == "mission_accepted");
         Assert.DoesNotContain("verfällt", CommsText.RowMeta(u, acc));
         var (_, accBody) = CommsText.Describe(u, acc);
-        Assert.False(System.Text.RegularExpressions.Regex.IsMatch(accBody, @"noch \d+:\d\d"), $"kein „noch m:ss“ im Detail: {accBody}");
+        Assert.False(System.Text.RegularExpressions.Regex.IsMatch(accBody, @"noch \d+:\d\d", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromMilliseconds(500)), $"kein „noch m:ss“ im Detail: {accBody}");
         // erledigt/gescheitert: synthetische Nachrichten mit gebackener Restzeit — die Restzeit wird gestrichen
         var done = Comms.Add(u, u.PlayerActor, "mission_completed", new()
         {
@@ -146,7 +146,7 @@ public class Runde42dTests
         {
             Assert.DoesNotContain("verfällt", CommsText.RowMeta(u, msg));
             var (_, body) = CommsText.Describe(u, msg);
-            Assert.False(System.Text.RegularExpressions.Regex.IsMatch(body, @"noch \d+:\d\d"), $"kein „noch m:ss“: {body}");
+            Assert.False(System.Text.RegularExpressions.Regex.IsMatch(body, @"noch \d+:\d\d", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromMilliseconds(500)), $"kein „noch m:ss“: {body}");
         }
     }
 

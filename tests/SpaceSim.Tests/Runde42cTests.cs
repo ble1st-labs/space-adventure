@@ -287,9 +287,9 @@ public class Runde42cTests
         Assert.Equal(m.Deadline.ToString(), msg.Args["deadline"]);
         var (_, ba) = CommsText.Describe(u, msg);
         Assert.DoesNotContain("Tick", ba);
-        Assert.False(System.Text.RegularExpressions.Regex.IsMatch(ba, @"noch \d+:\d\d"), $"keine Restzeit im Detailtext: {ba}");
+        Assert.False(System.Text.RegularExpressions.Regex.IsMatch(ba, @"noch \d+:\d\d", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromMilliseconds(500)), $"keine Restzeit im Detailtext: {ba}");
         Run(u, 240);   // 1 min vergangen
         var (_, bb) = CommsText.Describe(u, msg);
-        Assert.False(System.Text.RegularExpressions.Regex.IsMatch(bb, @"noch \d+:\d\d"), $"auch später keine Restzeit: {bb}");
+        Assert.False(System.Text.RegularExpressions.Regex.IsMatch(bb, @"noch \d+:\d\d", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromMilliseconds(500)), $"auch später keine Restzeit: {bb}");
     }
 }

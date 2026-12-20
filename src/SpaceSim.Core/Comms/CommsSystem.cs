@@ -279,11 +279,11 @@ public sealed class CommsSystem : ISimSystem, ISimEventListener
 /// </summary>
 public static class CommsText
 {
-    static readonly System.Text.RegularExpressions.Regex BisTick = new(@"bis Tick (\d+)", System.Text.RegularExpressions.RegexOptions.Compiled);
-    static readonly System.Text.RegularExpressions.Regex SeitTick = new(@"seit Tick (\d+)", System.Text.RegularExpressions.RegexOptions.Compiled);
-    static readonly System.Text.RegularExpressions.Regex Noch = new(@"noch \d+:\d\d", System.Text.RegularExpressions.RegexOptions.Compiled);
+    static readonly System.Text.RegularExpressions.Regex BisTick = new(@"bis Tick (\d+)", System.Text.RegularExpressions.RegexOptions.Compiled, System.TimeSpan.FromMilliseconds(500));
+    static readonly System.Text.RegularExpressions.Regex SeitTick = new(@"seit Tick (\d+)", System.Text.RegularExpressions.RegexOptions.Compiled, System.TimeSpan.FromMilliseconds(500));
+    static readonly System.Text.RegularExpressions.Regex Noch = new(@"noch \d+:\d\d", System.Text.RegularExpressions.RegexOptions.Compiled, System.TimeSpan.FromMilliseconds(500));
     /// <summary>Runde 42d: „ · noch m:ss“ ganz streichen (erledigte/angenommene/gescheiterte Meldungen).</summary>
-    static readonly System.Text.RegularExpressions.Regex NochLeer = new(@" · noch \d+:\d\d", System.Text.RegularExpressions.RegexOptions.Compiled);
+    static readonly System.Text.RegularExpressions.Regex NochLeer = new(@" · noch \d+:\d\d", System.Text.RegularExpressions.RegexOptions.Compiled, System.TimeSpan.FromMilliseconds(500));
 
     /// <summary>
     /// Zeiten im Text zur Anzeigezeit rendern — „bis Tick N“ → „bis in X min“ (bzw. „abgelaufen vor X min“),

@@ -74,7 +74,7 @@ public partial class SelfTest
 				u.Events.Publish(new EncounterWarning(EncounterKind.Intercept, me.Sector, default, me.Id, _r21Pending.DueTick, "Prüfwarnung: verlasse den Bereich (15 s), sonst …"));
 				_r21Warn = _m.HudRef.TestAlert;
 				// Stufe A: Warnung als Funkmeldung ohne Countdown (Dauer egal)
-				Check(_r21Warn.Contains("Prüfwarnung") && !System.Text.RegularExpressions.Regex.IsMatch(_r21Warn, @"\d+ s"), $"Vorwarnung ohne Countdown ({_r21Warn})");
+				Check(_r21Warn.Contains("Prüfwarnung") && !System.Text.RegularExpressions.Regex.IsMatch(_r21Warn, @"\d+ s", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromMilliseconds(500)), $"Vorwarnung ohne Countdown ({_r21Warn})");
 				return false;
 			}
 			case 400:   // ≈ 5,6 s später
@@ -82,7 +82,7 @@ public partial class SelfTest
 				_m.SyncHudForTest();
 				string now = _m.HudRef.TestAlert;
 				int left = WarningCountdown.SecondsLeft(_r21Pending!.DueTick, u.Tick);
-				Check(now.Length == 0 || (now.Contains("Prüfwarnung") && !System.Text.RegularExpressions.Regex.IsMatch(now, @"\d+ s")), $"Vorwarnung zählt nicht herunter ({now}, Rest {left} s)");
+				Check(now.Length == 0 || (now.Contains("Prüfwarnung") && !System.Text.RegularExpressions.Regex.IsMatch(now, @"\d+ s", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromMilliseconds(500))), $"Vorwarnung zählt nicht herunter ({now}, Rest {left} s)");
 				u.PendingEncounters.Remove(_r21Pending);
 				_m.HudRef.HideAlert();
 				// Besitz-Zeile und Draufsicht-Legende

@@ -98,7 +98,7 @@ public partial class SelfTest
 					string meta = CommsText.RowMeta(u, msg);
 					Check(!meta.Contains("verfällt"), $"42d: Zeile ohne „verfällt in …“ („{meta}“)");
 					var (_, body) = CommsText.Describe(u, msg);
-					Check(!System.Text.RegularExpressions.Regex.IsMatch(body, @"noch \d+:\d\d"),
+					Check(!System.Text.RegularExpressions.Regex.IsMatch(body, @"noch \d+:\d\d", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500)),
 						$"42d: Detailtext ohne weiterlaufende Restzeit („{body}“)");
 				}
 				return false;

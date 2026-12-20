@@ -91,7 +91,7 @@ public partial class SelfTest
 				// Der Fondstext ist eine echte Zahl (aus versickerten Sektorsteuern) und ändert sich mit der Wirtschaftslage.
 				// Die Prüfung hing an einer festen "123" aus einem alten Teststand und schlug fehl, sobald der Fonds echten
 				// Betrag zeigte. Geprüft wird jetzt die Struktur: Beschriftung, Betrag mit Einheit, Deckel und Kapazitätszeile.
-				Check(fund.Contains("Händlerfonds:") && System.Text.RegularExpressions.Regex.IsMatch(fund, @"Händlerfonds: \d+ Cr")
+				Check(fund.Contains("Händlerfonds:") && System.Text.RegularExpressions.Regex.IsMatch(fund, @"Händlerfonds: \d+ Cr", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromMilliseconds(500))
 					&& fund.Contains("höchstens") && fund.Contains("Handel"),
 					$"WL: Fonds-Zeile ({fund})");
 				Check(fisc.Contains("Fiskalbremse ab") && (fisc.Contains("reichste") || fisc.Contains("Zielkasse")), $"WL: Fiskalbremse mit Vergleichswert ({fisc})");
