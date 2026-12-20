@@ -160,7 +160,11 @@ public static class MoneyScope
     {
         readonly string? _pc, _pt, _ps; readonly bool _on;
         internal Token(string? pc, string? pt, string? ps) { _pc = pc; _pt = pt; _ps = ps; _on = true; }
-        public void Dispose() { if (_on) { _cat = _pc; _text = _pt; _sellCat = _ps; } }
+        public void Dispose()
+        {
+            static void Restore(string? c, string? t, string? s) { _cat = c; _text = t; _sellCat = s; }
+            if (_on) { Restore(_pc, _pt, _ps); }
+        }
     }
 
     /// <summary>Nur wirksam, wenn die Kasse ein Journal führt (Spielerkasse); sonst ein leeres Zeichen ohne Kosten.</summary>

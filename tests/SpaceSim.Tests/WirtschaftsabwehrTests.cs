@@ -168,7 +168,8 @@ public class WirtschaftsabwehrTests
     [MemberData(nameof(Cases))]
     public void Kalibrierung_ZeitBisZumFall(string name, string[] models)
     {
-        Log = _out.WriteLine;
+        static void SetLog(Action<string> l) => Log = l;
+        SetLog(_out.WriteLine);
         var res = new Dictionary<bool, Run>();
         foreach (bool def in new[] { true, false })
         {

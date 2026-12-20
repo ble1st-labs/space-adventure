@@ -649,7 +649,7 @@ public sealed partial class SectorScreen : CommandScreen, ISessionScreen
 				var p = Place(wr.Position);
 				if (wr.Kind == WreckKind.Container) DrawRect(new Rect2(p - new Vector2(4, 4), new Vector2(8, 8)), Orange);
 				else { var g = new Color(0.65f, 0.62f, 0.58f); DrawLine(p - new Vector2(6, 6), p + new Vector2(6, 6), g, 2f); DrawLine(p + new Vector2(-6, 6), p + new Vector2(6, -6), g, 2f); }
-				TestWrecks++;
+				NoteWreck();
 			}
 
 			// NPC-Schiffe (echt über Materializer)
@@ -761,4 +761,5 @@ public sealed partial class SectorScreen : CommandScreen, ISessionScreen
 	public (string Text, float Px) TestScaleBar => _map is null || !GodotObject.IsInstanceValid(_map) ? ("", 0f) : (_map.ScaleBarText, _map.ScaleBarPixels);
 	/// <summary>Phase 26: gezeichnete Wracks/Behälter (aufsummiert über die Zeichendurchläufe; Selbsttest prüft &gt; 0).</summary>
 	public static int TestWrecks { get; set; }
+	static void NoteWreck() => TestWrecks++;
 }

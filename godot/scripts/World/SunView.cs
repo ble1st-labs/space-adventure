@@ -94,6 +94,21 @@ void fragment() {
 
 	static Color Parse(string hex) => Color.FromString(hex, new Color(1f, 0.9f, 0.65f));
 
+	static void EnsureShaders()
+	{
+		s_surface ??= new Shader { Code = SurfaceCode };
+		s_shell ??= new Shader { Code = ShellCode };
+	}
+
+	static void EnsureRingMat()
+	{
+		s_ringMat ??= new StandardMaterial3D
+		{
+			ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, Transparency = BaseMaterial3D.TransparencyEnum.Alpha, DisableFog = true,
+			AlbedoColor = new Color(1f, 0.6f, 0.3f, 0.4f),
+		};
+	}
+
 	void Apply(SectorId sector, Sun? sun)
 	{
 		_sector = sector; _sun = sun; _built = true;
@@ -104,8 +119,7 @@ void fragment() {
 		var r = u.Rules;
 		var col = Parse(sun.Color);
 		var pos = new Vector3(sun.Position.X, 0f, sun.Position.Y);
-		s_surface ??= new Shader { Code = SurfaceCode };
-		s_shell ??= new Shader { Code = ShellCode };
+		EnsureShaders();
 		var bodyMat = new ShaderMaterial { Shader = s_surface };
 		bodyMat.SetShaderParameter("core", col.Lightened(0.3f));
 		bodyMat.SetShaderParameter("rim", col.Darkened(0.45f));
@@ -113,11 +127,7 @@ void fragment() {
 		_body = Sphere(bodyMat, pos, sun.Radius, 48, 24);
 		_corona = Sphere(Shell(col, 1.2f, CoronaStrength), pos, Suns.CoronaRadius(r, sun), 40, 20);
 		_atmosphere = Sphere(Shell(col, 2.6f, AtmosphereStrength), pos, Suns.AtmosphereRadius(r, sun), 40, 20);
-		s_ringMat ??= new StandardMaterial3D
-		{
-			ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, Transparency = BaseMaterial3D.TransparencyEnum.Alpha, DisableFog = true,
-			AlbedoColor = new Color(1f, 0.6f, 0.3f, 0.4f),
-		};
+		EnsureRingMat();
 		float atm = Suns.AtmosphereRadius(r, sun);
 		_ring = new MeshInstance3D
 		{

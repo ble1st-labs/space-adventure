@@ -38,10 +38,8 @@ public partial class SiteTransfer : Node3D
 	/// <summary>Selbsttest: Zahl der Kisten, die in allen laufenden Übertragungen unterwegs sind.</summary>
 	public int CrateCount { get { int n = 0; foreach (var s in _streams) { n += s.Crates.Count; } return n; } }
 
-	/// <summary>Startet eine Übertragung <paramref name="from"/> → <paramref name="to"/> (Weltpunkte), <paramref name="crates"/> Kisten über <paramref name="seconds"/>.</summary>
-	public void Add(Vector3 from, Vector3 to, float seconds, int crates)
+	static void EnsureAssets()
 	{
-		if (_streams.Count >= 12) return;   // Gedränge an einer Baustelle: nicht mehr Knoten als nötig
 		_crateMesh ??= new BoxMesh { Size = new Vector3(1.1f, 0.8f, 0.8f) };
 		_beamMesh ??= new CylinderMesh { TopRadius = 0.12f, BottomRadius = 0.12f, Height = 1f, RadialSegments = 6, Rings = 1 };
 		_beamMat ??= new StandardMaterial3D
@@ -51,6 +49,13 @@ public partial class SiteTransfer : Node3D
 		};
 		_crateMatA ??= Gfx.Mat(new Color(0.85f, 0.5f, 0.15f), 0.6f);
 		_crateMatB ??= Gfx.Mat(new Color(0.6f, 0.65f, 0.7f), 0.4f);
+	}
+
+	/// <summary>Startet eine Übertragung <paramref name="from"/> → <paramref name="to"/> (Weltpunkte), <paramref name="crates"/> Kisten über <paramref name="seconds"/>.</summary>
+	public void Add(Vector3 from, Vector3 to, float seconds, int crates)
+	{
+		if (_streams.Count >= 12) return;   // Gedränge an einer Baustelle: nicht mehr Knoten als nötig
+		EnsureAssets();
 		var st = new Stream { From = from, To = to, T0 = _clock, Dur = seconds, Serial = Started };
 		st.Beam = new MeshInstance3D { Mesh = _beamMesh, MaterialOverride = _beamMat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
 		AddChild(st.Beam);

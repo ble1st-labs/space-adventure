@@ -26,7 +26,7 @@ public sealed partial class FleetScreen : CommandScreen, ISessionScreen
 		ship.Stats.Passengers > 0 && u.Rules.PassengerTaxi && u.Rules.MissionPassengers
 			? new[] { CommandKinds.GoTo, CommandKinds.Trade, CommandKinds.Mine, CommandKinds.Taxi, CommandKinds.Escort, CommandKinds.Return }
 			: MainKinds;
-	static bool _moreCommands;
+	bool _moreCommands;
 	/// <summary>Selbsttest: alle Befehle im Raster zeigen (ältere Stufen tippen seltene Befehle direkt an).</summary>
 	public static bool TestAllCommands { get; set; }
 

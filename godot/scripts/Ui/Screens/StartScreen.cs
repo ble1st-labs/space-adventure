@@ -101,7 +101,8 @@ public sealed partial class StartScreen : Control
 	void BuildPackages(Control panel, float pw, float ph)
 	{
 		At(panel, Text("Wie willst du anfangen?", 24, Cyan), 20, 14, pw - 40, 32);
-		var def = _defaultWorld ??= SpaceSim.Core.Content.WorldBuilder.Parse(SpaceSim.Core.Content.WorldBuilder.DefaultWorldJson());
+		static SpaceSim.Core.Content.WorldDef DefaultWorld() => _defaultWorld ??= SpaceSim.Core.Content.WorldBuilder.Parse(SpaceSim.Core.Content.WorldBuilder.DefaultWorldJson());
+		var def = DefaultWorld();
 		string ModelName(string key) => def.ShipModels.Find(m => m.Key == key)?.Name ?? key;
 		var scroll = At(panel, new KitScroll { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }, 14, 56, pw - 28, ph - 64);
 		_scroll = scroll;

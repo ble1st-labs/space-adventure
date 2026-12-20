@@ -205,7 +205,7 @@ public abstract partial class CommandScreen : Control, IScreen, IMessageStrip
 		_dirty = false;
 		// Runde 37b (Handytest r37 N2: die nach unten gerollte Leiste ließ sich nicht mehr nach oben wischen): die gemeinsame Leistenposition folgt der echten
 		// Rollposition — vorher wurde sie nur beim Tipp gemerkt, jeder Neuaufbau (je Tick) setzte die Leiste auf den alten Wert zurück
-		if (_railScroll is { } rs && IsInstanceValid(rs) && rs.IsInsideTree()) RailPos = rs.WantedScroll;
+		if (_railScroll is { } rs && IsInstanceValid(rs) && rs.IsInsideTree()) SyncRailPos(rs.WantedScroll);
 		foreach (var c in GetChildren()) { RemoveChild(c); c.QueueFree(); }
 		_tabs.Clear();
 
@@ -280,6 +280,7 @@ public abstract partial class CommandScreen : Control, IScreen, IMessageStrip
 	public KitButton? TestTab(string key) => _tabs.TryGetValue(key, out var b) && IsInstanceValid(b) && b.IsInsideTree() ? b : null;
 	static float Measure(string s, int size) => ThemeDB.FallbackFont.GetStringSize(s, HorizontalAlignment.Left, -1, size).X;
 	public static int RailPos { get; set; }
+	static void SyncRailPos(int v) => RailPos = v;
 #pragma warning disable CS0414   // UI-Umbau: Reiterleiste ohne Mitlauf; ForgetRailArea bleibt als Schnittstelle
 	static string _railShownFor = "";
 #pragma warning restore CS0414
