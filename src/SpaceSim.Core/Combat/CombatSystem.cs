@@ -242,7 +242,7 @@ public sealed class CombatSystem : ISimSystem
     /// </summary>
     static void SeparateShips(Universe u, Encounter e)
     {
-        if (!u.Rules.CombatDynamics) return;
+        if (!u.Rules.CombatDynamics) return;   // Aus = bitgleich (Paar-Trennung gehört zum dynamischen Gefecht)
         for (int i = 0; i < e.Participants.Count; i++)
         {
             var a = e.Participants[i];
@@ -260,8 +260,8 @@ public sealed class CombatSystem : ISimSystem
                 if (playerA && playerB) continue;
                 float shareA = playerA ? 0f : playerB ? 1f : 0.5f, shareB = 1f - shareA;
                 float push = gap - d;
-                if (shareA > 0f) { a.Pos += axis * (push * shareA); sa.Position = a.Pos; }
-                if (shareB > 0f) { b.Pos -= axis * (push * shareB); sb.Position = b.Pos; }
+                if (shareA > 0f) { a.Pos -= axis * (push * shareA); sa.Position = a.Pos; }
+                if (shareB > 0f) { b.Pos += axis * (push * shareB); sb.Position = b.Pos; }
             }
         }
     }

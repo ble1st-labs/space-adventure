@@ -276,10 +276,12 @@ public class SchmugglerTests
     }
 
     [Fact]
-    public void Standardwelt_20000Ticks_SchmugglerUnterwegs_WirtschaftImRahmen()
+    public void Standardwelt_60000Ticks_SchmugglerUnterwegs_WirtschaftImRahmen()
     {
-        // die echte Standardwelt (Treibstoff/Forschung an). Ob eine gesetzlose Firma in 20 000 Ticks einen Schmuggler kauft, hängt am Weg
-        // (Punkt 3: Standardsaat 0 Käufe, main 3; Saaten 1–4 1–3) — daher über zwei Saaten zusammengezählt
+        // die echte Standardwelt (Treibstoff/Forschung an). Der Kauf hängt am Vermögen der gesetzlosen Firma — Preis + Startkapital + Rücklage
+        // ≈ 11 000 Cr — und das wächst auf der ×1,25-Welt langsamer: mit den größeren Sektoren fahren die Händler weitere Wege (mehr Treibstoff,
+        // weniger Gewinne je Zeitscheibe), der erste Kauf kam in den vier Saaten gemessen erst bei Tick 22 600–47 400 (main-Welt: 6 200–12 600).
+        // 60 000 Ticks decken den langsamsten gemessenen Kauf mit Ruhe; die Schmuggler-Wirtschaft läuft, sie ist nur gemäßigt.
         var bought = 0; var runs = 0; var broke = 0;
         Universe u = null!;
         // vier Saaten statt zweier: der Kauf hängt am Vermögen der gesetzlosen Firma, das mit den Wegen der Welt wandert (bei ×1,5 Wegen kaufte
@@ -289,7 +291,7 @@ public class SchmugglerTests
             var sdef = WorldBuilder.Parse(WorldBuilder.DefaultWorldJson()); KampfdynamikTests.RevertCombatDynamics(sdef);   // Kampfdynamik 2: der Kauf hängt am Weltpfad
             u = WorldBuilder.Build(sdef, seed);
             u.Events.Raised += e => { if (e is SmugglerBought) bought++; if (e is SmugglerRunStarted) runs++; if (e is ShipDeparted { Role: ShipRole.Smuggler, Reason: DepartureReason.Bankrupt }) broke++; };
-            new SimulationRunner().Run(u, 20000);
+            new SimulationRunner().Run(u, 60000);
             foreach (var f in u.Actors.Values.Where(a => SmugglerSystem.LawlessFirm(u, a))) Assert.True(SmugglerSystem.CountOf(u, f.Id) <= u.Rules.SmugglersPerFirm);
             Assert.All(u.Ships.Values.Where(s => s.Role == ShipRole.Smuggler), s => Assert.True(s.UsedVolume(u) <= s.CargoCapacity + 0.01f));
         }
