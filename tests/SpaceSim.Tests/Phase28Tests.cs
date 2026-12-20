@@ -1091,7 +1091,7 @@ public class Phase28Tests
         var u = Standard();
         u.Rules.InterceptRatePerTick = 0f;   // Runde 12: keine zufällige Streife fängt den späten Kaperer in einem eigenen Gefecht ab (pfadabhängig)
         u.Rules.StationGunsActive = false;   // Runde 12: das Hauptquartier (sechs Geschütze, Raketen 110 m) beendete das erste Gefecht vor dem späten Überfall
-        if (againstRaiders) { foreach (var cop in SecuritySystem.PoliceOf(u, u.Sectors[u.PlayerSector].Owner)) { if (cop.Transit is not null) u.FinishTransit(cop); } if (cop.Command is not null) { Commands.Cancel(u, cop); } if (Squadrons.Get(u, cop) is { } csq) { Squadrons.Disband(u, csq); } Place(u, cop, new SectorId(2), new Vec2(0f, 0f)); cop.NextThinkTick = u.Tick + 100_000; }   // Runde 12: die stärkere Streife (dritter Laser) half sofort, der erste Kaperer floh vor dem späten Überfall
+        if (againstRaiders) { foreach (var cop in SecuritySystem.PoliceOf(u, u.Sectors[u.PlayerSector].Owner)) { if (cop.Transit is not null) { u.FinishTransit(cop); } if (cop.Command is not null) { Commands.Cancel(u, cop); } if (Squadrons.Get(u, cop) is { } csq) { Squadrons.Disband(u, csq); } Place(u, cop, new SectorId(2), new Vec2(0f, 0f)); cop.NextThinkTick = u.Tick + 100_000; } }   // Runde 12: die stärkere Streife (dritter Laser) half sofort, der erste Kaperer floh vor dem späten Überfall
         new SimulationRunner().Step(u);
         var me = u.Ships[u.PlayerShip];
         var sector = u.Sectors[me.Sector];
@@ -1387,6 +1387,7 @@ public class Phase28Tests
                 case ShotFired s when s.Target == me.Id && s.Hit && u.Ships.TryGetValue(s.Shooter, out var by): lastHit = CombatSense.Who(u, by); break;
                 case StationShot s when s.Target == me.Id && s.Hit: lastHit = $"Stationsgeschütze ({u.Stations[s.Station].Name})"; break;
                 case MissileResolved m when m.Target == me.Id && m.Outcome == "hit": lastHit = u.Ships.TryGetValue(m.Shooter, out var mb) ? $"Rakete: {CombatSense.Who(u, mb)}" : null; break;
+                default: break;
             }
         }
         var (alive, down, _, ev) = AttackStation(u, hq, 40f, 400, Watch);
