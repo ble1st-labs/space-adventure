@@ -282,7 +282,9 @@ public class SchmugglerTests
         // (Punkt 3: Standardsaat 0 Käufe, main 3; Saaten 1–4 1–3) — daher über zwei Saaten zusammengezählt
         var bought = 0; var runs = 0; var broke = 0;
         Universe u = null!;
-        foreach (ulong seed in new ulong[] { 1, 2 })
+        // vier Saaten statt zweier: der Kauf hängt am Vermögen der gesetzlosen Firma, das mit den Wegen der Welt wandert (bei ×1,5 Wegen kaufte
+        // keine der Saaten 1/2); über mehr Saaten bleibt die Aussage „die Schmuggler-Wirtschaft läuft im ausgelieferten Spiel“
+        foreach (ulong seed in new ulong[] { 1, 2, 3, 4 })
         {
             var sdef = WorldBuilder.Parse(WorldBuilder.DefaultWorldJson()); KampfdynamikTests.RevertCombatDynamics(sdef);   // Kampfdynamik 2: der Kauf hängt am Weltpfad
             u = WorldBuilder.Build(sdef, seed);

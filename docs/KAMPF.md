@@ -925,6 +925,12 @@ Balance-Lauf 20000 Ticks, Standardwelt, alle drei Schalter aus → an: Gefechte 
 keine Station gefallen (in der Standardwelt keine Belagerung, `Belagerungen 0`), Flottengrößen/Preise im selben Bereich, Rechenzeit 1,46 → 1,15 ms/Tick (Lauf-Schwankung). Zeit bis zum Fall einer belagerten Station: nicht gemessen (kein Krieg in der Standardwelt); die Belagerer-Verluste steigen etwa mit dem DPS-Verhältnis (7–12×).
 Offen: eigene Rohrgrößen je Stationsmodell; Tore haben keine Montagedaten; die Zeit-bis-Fall-Messung mit der feindlichen Testwelt von Phase 28.
 
+## Paar-Trennung im Raum (Bugwelle)
+
+**Fund (vorbestehend auf main, sichtbar erst mit dem Test-Workflow):** `CombatSystem.MoveInSpace` rechnet alle Schritte aus den Positionen des letzten Ticks und wendet sie gleichzeitig an. Zwei Schiffe, die einander anfliegen, erzwingen ihren Mindestabstand gegen die *veraltete* Position des anderen — Falke gegen Falke im Vorbeiflug kam auf 4,3 m statt der Summe der halben Längen (4,8 m), der Test `BegegnungsbewegungTests.Bahn_vorher_nachher` war rot.
+
+**Fix:** nach dem Commit schiebt `CombatSystem.SeparateShips` jedes überlappende Schiffepaar auf Körperabstand auseinander (halbe Längen + `BowWave` 0,25 m Bugwelle, je zur Hälfte; das aktive Spielerschiff bleibt, wo die Ansicht es hinfliegt — der NPC weicht ganz aus; Stationen ausgenommen; nur mit `combatDynamics`, aus = bitgleich).
+
 ## Dynamisches Gefecht: Anflug, Vorbeiflug, Ausbrechen statt Kreisen (Handytest)
 
 Handytest: „Das Kampfsystem ist immer noch ein Umkreisen, ohne dynamische Bewegung oder Interaktion.“

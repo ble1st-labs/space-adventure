@@ -119,7 +119,7 @@
   "maxTraders": 130,
   "raidReach": 525,
   "policeResponseRange": 900,
-  "recipeStockTarget": 225,
+  "recipeStockTarget": 280,
   "exportDelayTicks": 600,
   "missionTransportRewardPerMinute": 30,
   "missionPatrolRewardPerMinute": 30,
@@ -1121,12 +1121,12 @@
    "income": 2,
    "stocks": {
     "platinum": [
-     150,
-     300
+     190,
+     380
     ],
     "electronics": [
-     150,
-     300
+     190,
+     380
     ]
    },
    "recipes": [

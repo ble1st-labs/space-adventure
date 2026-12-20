@@ -24,6 +24,8 @@ public class SektorgroesseTests
     internal const int NeuMaxTraders = 130, NeuMaxMiners = 105, NeuExportDelay = 600, NeuEscortMin = 300, NeuFounderMin = 6;
     internal const float NeuOverstock = 3.0f, NeuExpandCredits = 6500f, NeuInputTarget = 45f;
     internal const float NeuRaidReach = 525f, NeuPoliceRange = 900f, NeuRecipeStock = 225f, NeuExportTarget = 7000f;
+    /// <summary>Runde „Sektoren größer, moderat“ (5–13): Puffer wachsen mit den Wegen (+25 %); darunter die 4–11-Werte.</summary>
+    internal const float Neu2RecipeStock = 280f, Neu2LuxuryStock = 190f;
 
     /// <summary>
     /// Ältere, auf die Maßstäbe der Runde 44 kalibrierte Tests: Standardwelt wie vor der Runde „Sektorgröße ×2“ (Maßstäbe und alle Ausgleichswerte zurück).
@@ -35,6 +37,8 @@ public class SektorgroesseTests
         def.Rules ??= new EconomyRules();
         foreach (var sd in def.Sectors) if (Runde44.TryGetValue(sd.Id, out var s) && sd.Scale > 1f) sd.Scale = s;
         var r = def.Rules;
+        // Runde „Sektoren größer, moderat“ (5–13): Puffer zurück auf die 4–11-Werte, darunter auf Runde 44
+        if (r.RecipeStockTarget == Neu2RecipeStock) r.RecipeStockTarget = NeuRecipeStock;
         if (r.MaxTraders == NeuMaxTraders) r.MaxTraders = 80;
         if (r.MaxMiners == NeuMaxMiners) r.MaxMiners = 65;
         if (r.RaidReach == NeuRaidReach) r.RaidReach = 350f;
@@ -46,6 +50,11 @@ public class SektorgroesseTests
         if (r.FleetExpandCredits == NeuExpandCredits) r.FleetExpandCredits = 4000f;
         foreach (var t in def.StationTypes)
         {
+            if (t.Key == "luxury_workshop" && t.Stocks is { } ls && ls.TryGetValue("platinum", out var lp) && lp[0] == Neu2LuxuryStock)
+            {
+                ls["platinum"] = new[] { 150f, 300f };
+                if (ls.TryGetValue("electronics", out var le)) ls["electronics"] = new[] { 150f, 300f };
+            }
             if (t.ModuleFactory is { } mf && mf.InputTarget == NeuInputTarget)
             {
                 mf.InputTarget = 20f;
