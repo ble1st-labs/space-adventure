@@ -245,7 +245,7 @@ public sealed partial class Empire
             // Welle K: ein ausgeschalteter Sitz steht noch — Besitz von Abgrund allein beendet die Kampagne nicht
             if (abg is null || _banditEmpty > 600) { _banditDone = true; DNote($"Banditen: erledigt (Prüfung {_banditEmpty}, Sektor {abg?.Name} Besitzer {abg?.Owner.Value})"); return false; }
             int pend = PlayerBuilding.OwnSites(U).Count(s2 => s2.Sector == abg.Id), fin = PlayerBuilding.OwnEconomic(U).Count(s2 => s2.Sector == abg.Id);
-            if (_banditEmpty % 10 == 1) DNote($"Banditenstationen aus (Prüfung {_banditEmpty}): Sektor {abg.Name} Besitzer {abg.Owner.Value}, Einfluss {string.Join(" ", abg.Influence.Select(kv => $"{kv.Key.Value}:{kv.Value:0.00}"))}, eigene Baustellen {pend}, eigene Stationen {fin}");
+            if (Math.Abs(_banditEmpty % 10) == 1) DNote($"Banditenstationen aus (Prüfung {_banditEmpty}): Sektor {abg.Name} Besitzer {abg.Owner.Value}, Einfluss {string.Join(" ", abg.Influence.Select(kv => $"{kv.Key.Value}:{kv.Value:0.00}"))}, eigene Baustellen {pend}, eigene Stationen {fin}");
             if (PlayerBuilding.SectorIssue(U, abg.Id) is null && pend + fin < 14 && Wallet > 400000f)
             {
                 if (P.Me.Sector != abg.Id && !P.GoToSector(abg.Id, out _)) { _nextBandit = U.Tick + 600; return true; }
@@ -287,7 +287,7 @@ public sealed partial class Empire
             {
                 me = P.Me;
                 if (me.Hull < me.MaxHull * 0.25f) { _banditRounds += 3; break; }
-                if (BanditOnly && ticks % 100 == 1 && PlayerCombat.PositionOf(U, me.Id) is not null) { int wing = OrderMilWing(st); if (ticks == 1 && wing > 0) DNote($"Banditen: {wing} Schiffe des Verbands greifen {st.Name} an"); }
+                if (BanditOnly && Math.Abs(ticks % 100) == 1 && PlayerCombat.PositionOf(U, me.Id) is not null) { int wing = OrderMilWing(st); if (ticks == 1 && wing > 0) DNote($"Banditen: {wing} Schiffe des Verbands greifen {st.Name} an"); }
                 var dir = st.Position - me.Position; float d = dir.Length; float want = reach * 0.7f + st.Radius;
                 if (d > want) me.Position += dir.Normalized() * MathF.Min(d - want, 11f);
                 float bearing = FiringArc.Bearing(dir.Length > 0.01f ? dir.Normalized() : new Vec2(0, -1));

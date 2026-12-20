@@ -1026,7 +1026,7 @@ public static class UniverseGenerator
             {
                 var proto = _hideoutProtos[i % _hideoutProtos.Count];
                 Cell? c = null;
-                if (i % 2 == 1 && _banditCells.Count > 0)
+                if (i % 2 != 0 && _banditCells.Count > 0)
                     c = _banditCells.Where(b => hideoutCount[b] == 0).OrderBy(b => b.Id).FirstOrDefault();
                 if (c is null)
                 {

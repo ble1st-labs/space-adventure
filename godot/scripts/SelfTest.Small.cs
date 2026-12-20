@@ -148,9 +148,9 @@ public partial class SelfTest
 				int[] ranges = { 30, 60, 100 };
 				int idx = k / 120;
 				if (idx >= ranges.Length) { _smWide = -1; GetWindow().Size = new Vector2I(1280, 720); _stageStart = _frame - 1099; return false; }
-				if (k % 120 == 1)
+				if (System.Math.Abs(k % 120) == 1)
 					foreach (var fe in u.Fights.Encounters.ToList()) foreach (var part in fe.Participants.Where(x => x.Active).ToList()) Engage.Leave(u, fe, part, CombatExit.Fled);
-				if (k % 120 == 10 && u.Ships.TryGetValue(_smRaider, out var rw))
+				if (System.Math.Abs(k % 120) == 10 && u.Ships.TryGetValue(_smRaider, out var rw))
 				{
 					var me = u.Ships[u.PlayerShip];
 					var p = _m.Player.Position;
@@ -165,7 +165,7 @@ public partial class SelfTest
 					rw.NextThinkTick = u.Tick + 100_000;
 					_m.TestFight.SetTarget(rw.Id);
 				}
-				if (k % 120 == 110)
+				if (System.Math.Abs(k % 120) == 110)
 				{
 					var size = GetViewport().GetVisibleRect().Size;
 					var free = _m.FramingField();

@@ -51,7 +51,7 @@ public static class SiegeMuster
         Vec2? first = null;
         for (int k = 0; k < 16; k++)
         {
-            int side = (k + 1) / 2 * (k % 2 == 1 ? 1 : -1);
+            int side = (k + 1) / 2 * (k % 2 != 0 ? 1 : -1);
             var p = CombatSpace.Clear(u, t.Sector, t.Position + Vec2.FromAngle(baseAngle + side * MathF.PI / 8f) * dist);
             first ??= p;
             bool safe = Vec2.Distance(p, t.Position) >= t.GunRange + r.SiegeMusterMargin * 0.5f;

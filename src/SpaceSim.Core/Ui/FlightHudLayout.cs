@@ -296,12 +296,12 @@ public sealed partial class FlightHudLayout
             for (int iy = 0; iy * step <= maxDy * 2f; iy++)
             {
                 // 0, −step, +step, −2·step … (zuerst nach oben)
-                float dy = (iy % 2 == 1 ? -1f : 1f) * ((iy + 1) / 2) * step;
+                float dy = (iy % 2 != 0 ? -1f : 1f) * ((iy + 1) / 2) * step;
                 float y = prefY + dy;
                 if (y < area.Y || y + h > area.Bottom) continue;
                 for (int ix = 0; ix * 24f <= area.W * 2f; ix++)
                 {
-                    float dx = (ix % 2 == 1 ? -1f : 1f) * ((ix + 1) / 2) * 24f;
+                    float dx = (ix % 2 != 0 ? -1f : 1f) * ((ix + 1) / 2) * 24f;
                     float x = prefX - ww / 2f + dx;
                     if (x < area.X || x + ww > area.Right) continue;
                     var r = new UiRect(x, y, ww, h);

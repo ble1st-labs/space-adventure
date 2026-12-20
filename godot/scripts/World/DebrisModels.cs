@@ -71,7 +71,7 @@ public static class DebrisModels
 		{
 			bool liquid = w.Cargo.Keys.Any(g => u.Goods.TryGetValue(g, out var good) && good.Form == GoodForm.Liquid);
 			if (liquid) return "container_tank";
-			return w.CargoUnits > 40f || w.Id % 3 == 2 ? "container_pair" : "container_box";
+			return w.CargoUnits > 40f || System.Math.Abs(w.Id % 3) == 2 ? "container_pair" : "container_box";
 		}
 		int si = SizeIndex(u, w);
 		for (; si >= 0; si--)

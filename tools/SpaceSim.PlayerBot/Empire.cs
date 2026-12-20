@@ -216,7 +216,7 @@ public sealed partial class Empire
         // Sektor mit Platz (höchstens PerSector eigene je Sektor), bevorzugt wenig belegt
         var perSec = PlayerBuilding.OwnEconomic(U).GroupBy(s => s.Sector).ToDictionary(g => g.Key, g => g.Count());
         // Kandidaten: alle Sektoren, in denen der Bau erlaubt ist (eigene, herrenlose, fremde, Piratensektor); jeder fünfte Bau bevorzugt Fremd-/Piratensektoren
-        bool foreignTurn = _planIdx % 5 == 4;
+        bool foreignTurn = Math.Abs(_planIdx % 5) == 4;
         bool Foreign(Sector s) => U.IsNpcFaction(s.Owner) || s.Stations.Any(id => U.Stations.TryGetValue(id, out var hs) && StationProtection.IsHideout(U, hs));
         var cands = U.Sectors.Values.Where(s => PlayerBuilding.SectorIssue(U, s.Id) is null && P.CanReach(s.Id) && perSec.GetValueOrDefault(s.Id) < Math.Min(PerSector, Cap(U.Rules.PlayerMaxStationsPerSector)) && (type.Export is null || s.Planet is not null))
             .OrderBy(s => foreignTurn ? (Foreign(s) ? 0 : 1) : (own.Any(o => o.Id == s.Id) ? 0 : 1)).ThenBy(s => perSec.GetValueOrDefault(s.Id)).ThenBy(s => U.Hops(P.Me.Sector, s.Id)).ToList();
@@ -721,7 +721,7 @@ public sealed partial class Empire
         {
             me = P.Me;
             if (me.Hull < me.MaxHull * RetreatHull) { Note($"Belagerung unterbrochen: Hülle {me.Hull:0}/{me.MaxHull:0} — Rückzug zur Reparatur"); WarLog.Add($"[{U.Tick}] Rückzug Hülle niedrig"); retreat = true; break; }
-            if (S4) { S4Tick(); S4Csv(); if (ticks % 100 == 1) { OrderFreeWing(st); } if (AmmoFrac(me) < AmmoReturn && me.Stats.AmmoCapacity + me.Stats.MissileCapacity > 0 && !Dry(me)) { S4Note($"Flaggschiff #{me.Id.Value} unter {AmmoReturn:0%} Munition → Nachschub"); ammoRet = true; break; } }
+            if (S4) { S4Tick(); S4Csv(); if (Math.Abs(ticks % 100) == 1) { OrderFreeWing(st); } if (AmmoFrac(me) < AmmoReturn && me.Stats.AmmoCapacity + me.Stats.MissileCapacity > 0 && !Dry(me)) { S4Note($"Flaggschiff #{me.Id.Value} unter {AmmoReturn:0%} Munition → Nachschub"); ammoRet = true; break; } }
             if (ticks % 100 == 1 && PlayerCombat.PositionOf(U, me.Id) is not null) { int wing = OrderMilWing(st); if (ticks == 1 && wing > 0) { Note($"Kampfverband greift an: {wing} Schiffe (nur Kampfschiffe, keine Händler)"); } }
             var dir = st.Position - me.Position; float d = dir.Length;
             float want = reach * 0.7f + st.Radius;
