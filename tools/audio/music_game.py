@@ -32,7 +32,7 @@ from multiprocessing import Pool
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 import music_samples as ms  # noqa: E402
 from music_samples import (SR, CH, ARP_PAT, Mix, pad, sub, pluck, lead, bell, kick, tom, noise_hit,  # noqa: E402
-                           riser, sweep, choir, arp, hz)
+                           riser, sweep, choir, arp)
 
 OUT = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "godot", "assets", "music")
 BPM = 80

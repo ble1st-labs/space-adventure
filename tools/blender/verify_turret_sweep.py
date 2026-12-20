@@ -72,7 +72,6 @@ def main():
     weap = json.load(open(os.path.join(WEAP, "weapons.json"), encoding="utf-8"))
     world = json.load(open(os.path.join(REPO, "src", "SpaceSim.Core", "Content", "default-world.json"), encoding="utf-8"))
     cls = {c["key"]: c for c in world["shipClasses"]}
-    mods = {m["key"]: m for m in world["modules"]}
     mod2optic = weap.get("modules", {})
     print("MODELL|SLOT|MODUL|ART|BOGEN|RUHE|SCHWENK|TIEFE|WINKEL")
     for sm in world["shipModels"]:
@@ -180,7 +179,6 @@ def main():
                     deep = max(deep, dd)
             solved = ""
             if SOLVE and h["kind"] in ("turret", "pd") and (rest_n > 0 or bad):
-                ax = (T.to_3x3() @ Vector((0, 1, 0))).normalized()
                 found = None
                 for li in range(1, 41):
                     L = li * 0.01

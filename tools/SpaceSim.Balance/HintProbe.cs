@@ -23,7 +23,7 @@ sealed class HintProbe
     }
     readonly List<Trip> _open = new(), _done = new();
     readonly PriceMemory _mem = new();
-    readonly Random _rng = new(26);
+    readonly SpaceSim.Core.Model.SeededRandom _rng = new(26);
     public const int EveryEarly = 40, EveryLate = 200, EarlyTicks = 2000;
     public const float Qty = 10f;
 

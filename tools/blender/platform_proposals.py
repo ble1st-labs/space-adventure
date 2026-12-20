@@ -162,7 +162,6 @@ class Platform:
         """Buendiges Schachtfeld eines Raketenwerfers (zaehlt als Geschuetz)."""
         b = self.b
         c = Vector(center)
-        sg = -1 if down else 1
         rot = (180 + tilt if down else tilt, 0, yaw)
         w, h = cols * cell + 0.25, rows * cell + 0.25
         b.box(w, h, 0.16, M("HullDark"), loc=c, rot=rot)

@@ -264,7 +264,6 @@ public partial class SelfTest
 				t += 10;
 			}
 			int r = round;
-			_inScript.Add((t, () => { GC.Collect(); GC.WaitForPendingFinalizers(); GC.Collect(); }));
 			_inScript.Add((t + 10, () => MemoryLine(r)));
 			t += 20;
 		}

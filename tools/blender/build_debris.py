@@ -37,7 +37,7 @@ import ship_models  # noqa: E402
 importlib.reload(stationkit)
 importlib.reload(ship_models)
 
-from stationkit import Builder, material as MAT, qdir  # noqa: E402
+from stationkit import Builder, material as MAT  # noqa: E402
 
 REPO = bs.REPO
 OUT = os.path.join(REPO, "godot", "assets", "debris")
@@ -452,7 +452,8 @@ def tris_of(ob):
 
 
 def export(ob, path):
-    bpy.context.scene.collection.objects.link(ob) if ob.name not in bpy.context.scene.collection.objects else None
+    if ob.name not in bpy.context.scene.collection.objects:
+        bpy.context.scene.collection.objects.link(ob)
     bs.export_glb(ob, path)
 
 

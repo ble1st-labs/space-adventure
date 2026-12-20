@@ -1012,7 +1012,7 @@ public static class SaveGameJson
         int nextFounder = s.Ships.Where(x => x.Id < founderLimit).Select(x => x.Id).DefaultIfEmpty(0).Max() + 1;
         int NextShipId()
         {
-            if (nextFounder < founderLimit && s.Ships.All(x => x.Id != nextFounder)) return nextFounder++;
+            if (nextFounder < founderLimit && s.Ships.All(x => x.Id != nextFounder)) return nextFounder;
             nextFounder = int.MaxValue;
             return Math.Max(s.NextShipId, s.Ships.Count == 0 ? 1 : s.Ships.Max(x => x.Id) + 1);
         }

@@ -4,9 +4,9 @@ Aufruf: blender --background --factory-startup --python tools/blender/gate_propo
 Ausgabe: docs/gates/gate_a|b|c.png (+ .glb) und vorschlaege.jpg. Eigenstaendig, keine Imports aus dem Repo.
 Achse: Durchflugrichtung = +Y, Ring/Oeffnung liegt in der XZ-Ebene, Z ist oben (Spielebene = XY).
 """
-import math, os, subprocess, sys
+import math, os, subprocess
 import bpy
-from mathutils import Vector, Matrix, Euler
+from mathutils import Vector, Matrix
 
 REPO = os.path.abspath(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", ".."))
 OUT = os.path.join(REPO, "docs", "gates")
@@ -212,7 +212,6 @@ def P(r, a, y=0.0):
 # ------------------------------------------------------------------ Vorschlag A: Segmentring
 def gate_a():
     b = MB(NAMES)
-    full = 2 * math.pi
     # durchgehender dunkler Kern (Technikgraben)
     b.sweep([(4.25, -0.8), (5.6, -0.8), (5.6, 0.8), (4.25, 0.8)], 0, full, 36, "Dark")
     # Innenband Energiespule

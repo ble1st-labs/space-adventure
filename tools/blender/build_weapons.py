@@ -17,12 +17,10 @@ kein "Accent" (die Waffe wird nicht in der Besitzerfarbe umgefaerbt).
 """
 
 import json
-import math
 import os
 import sys
 
 import bpy
-from mathutils import Vector
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 sys.path.insert(0, HERE)

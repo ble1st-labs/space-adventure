@@ -1206,8 +1206,8 @@ public partial class FlightHud : Control, IScreen
 	{
 		var list = new List<string> { full };
 		var parts = full.Split(" · ");
-		for (int n = parts.Length - 1; n >= 1; n--) list.Add(string.Join(" · ", parts, 0, n));
-		foreach (var t in list.ToArray()) { int k = t.LastIndexOf(" ("); if (k > 0 && t.EndsWith(')')) list.Add(t[..k]); }
+		for (int n = parts.Length - 1; n >= 1; n--) list.Add(string.Join(" · ", parts.Take(n)));
+		foreach (var t in list.ToArray()) { int k = t.LastIndexOf(" (", System.StringComparison.Ordinal); if (k > 0 && t.EndsWith(')')) list.Add(t[..k]); }
 		return list.ToArray();
 	}
 

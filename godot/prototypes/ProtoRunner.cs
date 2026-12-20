@@ -15,7 +15,9 @@ namespace SpaceAdventure.Prototypes;
 /// </summary>
 public partial class ProtoRunner : Control
 {
-	public override async void _Ready()
+	public override void _Ready() { _ = Run(); }
+
+	async Task Run()
 	{
 		await Frames(this, 2);
 		var args = OS.GetCmdlineUserArgs();

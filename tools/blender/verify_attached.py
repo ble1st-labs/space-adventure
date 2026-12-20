@@ -76,7 +76,6 @@ def load_glb(path):
     clear()
     bpy.ops.import_scene.gltf(filepath=path)
     verts, tris, tri_mat, tri_obj = [], [], [], []
-    mat_names = []
     for ob in bpy.context.scene.objects:
         if ob.type != "MESH":
             continue
@@ -115,7 +114,6 @@ def components(verts, tris):
         a, b, c = (find(vid[i]) for i in t)
         if a != b:
             parent[b] = a
-        b2 = find(vid[t[1]])
         c2 = find(vid[t[2]])
         a2 = find(a)
         if a2 != c2:

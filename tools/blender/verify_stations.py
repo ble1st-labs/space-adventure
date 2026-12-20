@@ -79,7 +79,6 @@ def main():
                 zmin, zmax = min(zmin, w.z), max(zmax, w.z)
             if any(p.normal.length < 0.5 for p in me.polygons):
                 problems.append("Nullnormale")
-        allv = [o.matrix_world @ v.co for o in meshes for v in o.data.vertices]
         # Abstand zur Oberflaeche (BVH ueber alle Meshes), nicht zum naechsten Eckpunkt: flache Platten (Schachtfelder)
         # haben ihre Eckpunkte weit von der Mitte, die Oeffnung liegt aber auf der Flaeche.
         from mathutils.bvhtree import BVHTree
