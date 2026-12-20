@@ -15,7 +15,7 @@ namespace SpaceAdventure.Ui;
 public static class InputLog
 {
 	/// <summary>An/aus (Vorgabe: Debug-Build). Kommandozeile „--inputlog=off“ schaltet es ab, „--inputlog=on“ in Release-Builds an.</summary>
-	public static bool Enabled = OS.IsDebugBuild();
+	public static bool Enabled { get; set; }= OS.IsDebugBuild();
 	public const int MaxPerSecond = 40;
 
 	static ulong _windowStart;

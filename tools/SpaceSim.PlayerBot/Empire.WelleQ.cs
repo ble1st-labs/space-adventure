@@ -11,7 +11,7 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed partial class Empire
 {
-    public static bool WelleQ = true;
+    public static bool WelleQ { get; set; }= true;
     bool _researchDoneNoted;
 
     static bool EcoType(StationType t) => t.Government == GovernmentKind.None && !t.Hideout;

@@ -760,5 +760,5 @@ public sealed partial class SectorScreen : CommandScreen, ISessionScreen
 	/// <summary>Runde 44: Maßstabsleiste der Draufsicht (Text, Länge in Bildpunkten).</summary>
 	public (string Text, float Px) TestScaleBar => _map is null || !GodotObject.IsInstanceValid(_map) ? ("", 0f) : (_map.ScaleBarText, _map.ScaleBarPixels);
 	/// <summary>Phase 26: gezeichnete Wracks/Behälter (aufsummiert über die Zeichendurchläufe; Selbsttest prüft &gt; 0).</summary>
-	public static int TestWrecks;
+	public static int TestWrecks { get; set; }
 }

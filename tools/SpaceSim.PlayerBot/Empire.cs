@@ -23,11 +23,11 @@ public sealed partial class Empire
     public readonly HashSet<StationId> MySites = new();
     public int BuiltCount => MySites.Count(id => U.Stations.TryGetValue(id, out var st) && !st.IsBuildSite && st.Owner == U.PlayerActor);
 
-    public static string Only = "";
+    public static string Only { get; set; }= "";
     /// <summary>Bot 11 (Punkt 2): Rücklage nach Zustand statt nach Tick. Vorgabe (-1) = Kasse >= max(Hauptquartier-Bedarf, <see cref="RichBase"/> 1,5 Mio): Messung Seed 12 - mit der
     /// HQ-Schwelle allein (ca. 300 000 Cr bei Tick 183 000) fressen Bauplan und Stationsbetrieb die Kasse (30 000-70 000 Cr bis Tick 475 000, die Verdienstzeit des Flaggschiffs fehlt);
     /// <c>--richgate X</c> setzt einen festen Betrag, <c>--richtick N</c> bringt die alte Zeitschranke zurück (0 = aus).</summary>
-    public static double RichGate = -1; public static double RichBase = 1_500_000; public static long RichTick;
+    public static double RichGate { get; set; }= -1; public static double RichBase = 1_500_000; public static long RichTick;
     bool _rich; long _richAt;
     double RichNeed()
     {
@@ -37,7 +37,7 @@ public sealed partial class Empire
     }
     public bool Rich { get { if (!_rich && (Wallet >= RichNeed() || (RichTick > 0 && U.Tick >= RichTick))) { _rich = true; _richAt = U.Tick; _lastBuildAct = U.Tick; Note($"Rücklage erreicht (Kasse {Wallet:0}, Bedarf {RichNeed():0}, Tick {U.Tick}): Strukturziele beginnen"); } return _rich; } }
     /// <summary>Bot 11 (Punkt 2): letzter Bauzug des Plans; die Kriegsschranke „erst die Kette bauen“ gilt nur, solange der Bau vorankommt.</summary>
-    long _lastBuildAct; public static long BuildStall = 40_000; public static bool OldBot11;   // --oldbot11: Verhalten vor den fünf Verbesserungen (Vergleichslauf)
+    long _lastBuildAct; public static long BuildStall { get; set; } = 40_000; public static bool OldBot11 { get; set; }   // --oldbot11: Verhalten vor den fünf Verbesserungen (Vergleichslauf)
     float AvgRel() => U.NpcFactionIds().Select(f => Relations.Effective(U, U.PlayerActor, new ActorId(f.Value))).DefaultIfEmpty(0f).Average();
     long _lockT = -1; float _lockRel0; double _lockTrade0;
 
@@ -167,7 +167,7 @@ public sealed partial class Empire
     }
 
     /// <summary>Welle K: höchstens so viele eigene Wirtschaftsstationen je Sektor (Kern ohne Grenze; Bot-Vorgabe 4, Schalter --persector).</summary>
-    public static int PerSector = 4;
+    public static int PerSector { get; set; }= 4;
 
     List<Ship> Foremen() => PlayerFleet.Owned(U).Where(s => s.ModelKey == "foreman").ToList();
 
@@ -515,7 +515,7 @@ public sealed partial class Empire
     WarState _ws; FactionId _enemy; StationId _target; long _wsSince; int _warTry; public readonly List<string> WarLog = new();
     long _diagNext; long _nextWar; int _wars, _chain; SectorId _targetSector;
 
-    public static int SecCap;   // Test 45: Sektorgrenze
+    public static int SecCap { get; set; } // Test 45: Sektorgrenze
     bool War()
     {
         if (SecCap > 0 && _ws == WarState.Idle && PlayerSeats.OwnSectors(U).Count >= SecCap) return false;
@@ -569,7 +569,7 @@ public sealed partial class Empire
         return false;
     }
 
-    public static int WarCap = 30; public static bool Cleanup;   // Test 13: auch NPC-Stationen in eigenen Sektoren angreifen
+    public static int WarCap { get; set; }= 30; public static bool Cleanup; // Test 13: auch NPC-Stationen in eigenen Sektoren angreifen
     bool IsHq(Station s) => U.StationTypes.TryGetValue(s.TypeKey, out var t) && t.Government == GovernmentKind.Headquarters;
 
     bool Campaign(List<Ship> mil)
@@ -650,7 +650,7 @@ public sealed partial class Empire
         return Siege(st);
     }
 
-    public static int NeedBig = 2;
+    public static int NeedBig { get; set; }= 2;
     int _gather;
     ShipId _leaderId(Ship l) => l.Id;
 
@@ -690,7 +690,7 @@ public sealed partial class Empire
         }
     }
 
-    public static float RetreatHull = 0.25f;
+    public static float RetreatHull { get; set; }= 0.25f;
     /// <summary>Gemischter Weg: nur Mitglieder des Kriegsverbands (Kampfmodelle ohne Handelsauftrag) bekommen den Angriffsbefehl, nie bewaffnete Händler.</summary>
     int OrderMilWing(Station st)
     {

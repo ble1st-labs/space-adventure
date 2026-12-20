@@ -158,7 +158,7 @@ public abstract partial class CommandScreen : Control, IScreen, IMessageStrip
 	/// <summary>Aktualisiert die Anzeige, wenn sich der Simulations-Tick geändert hat.</summary>
 	/// <summary>Mindestabstand tickgetriebener Neuaufbauten (ms); Aktionen und Größenwechsel bauen sofort neu.</summary>
 	/// <summary>Selbsttest setzt 0: die Stufen warten nach Bildern, nicht nach Echtzeit — bei schneller Maschine lief der Neuaufbau sonst nicht rechtzeitig (Befund: IP-Statistik, RT).</summary>
-	public static ulong TickRebuildMinMs = 1500;
+	public static ulong TickRebuildMinMs { get; set; }= 1500;
 	ulong _lastTickBuildMs;
 	public void Refresh()
 	{
@@ -188,7 +188,7 @@ public abstract partial class CommandScreen : Control, IScreen, IMessageStrip
 	protected virtual bool HoldRebuild => false;
 
 	/// <summary>Selbsttest (Welle K): solange true, bauen die Bereiche nicht neu — eine vorgerollte Taste bleibt bis zum Tipp an ihrer Stelle.</summary>
-	public static bool TestHoldRebuild;
+	public static bool TestHoldRebuild { get; set; }
 
 	/// <summary>Setzt die Anzeige nach einer Aktion (z. B. Sektorauswahl) sofort neu auf.</summary>
 	protected void Invalidate() { _dirty = true; SafeRebuild(); }
@@ -279,7 +279,7 @@ public abstract partial class CommandScreen : Control, IScreen, IMessageStrip
 	/// <summary>Selbsttest: Reiter („map“, „own“, „politics“, „news“) bzw. Unterreiter („sub:&lt;Bereich&gt;“).</summary>
 	public KitButton? TestTab(string key) => _tabs.TryGetValue(key, out var b) && IsInstanceValid(b) && b.IsInsideTree() ? b : null;
 	static float Measure(string s, int size) => ThemeDB.FallbackFont.GetStringSize(s, HorizontalAlignment.Left, -1, size).X;
-	public static int RailPos;
+	public static int RailPos { get; set; }
 #pragma warning disable CS0414   // UI-Umbau: Reiterleiste ohne Mitlauf; ForgetRailArea bleibt als Schnittstelle
 	static string _railShownFor = "";
 #pragma warning restore CS0414
@@ -338,7 +338,7 @@ public abstract partial class CommandScreen : Control, IScreen, IMessageStrip
 	}
 
 	/// <summary>Runde 25, für den Selbsttest: musste der Wert der zuletzt gebauten Zeile gekürzt werden?</summary>
-	internal static bool LastRowOverflow;
+	internal static bool LastRowOverflow { get; set; }
 
 	/// <summary>Name einer Fraktion (oder „?“).</summary>
 	protected static string FactionName(Universe u, FactionId f) => u.Factions.TryGetValue(f, out var x) ? SpaceSim.Core.Model.ActorNames.Tagged(u, f, x.Name) : f.Value == 0 ? "herrenlos" : "?";   // Phase 29: mit Kürzel

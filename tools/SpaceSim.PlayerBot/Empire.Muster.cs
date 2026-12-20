@@ -12,7 +12,7 @@ namespace SpaceSim.PlayerBot;
 public sealed partial class Empire
 {
     /// <summary>Gemeinsamer Angriff (Standard an).</summary>
-    public static bool Muster = true;
+    public static bool Muster { get; set; }= true;
     public int MusterOrders, MusterShips, MusterCapRefused; public long MusterWait;
     StationId _musterFor;
 

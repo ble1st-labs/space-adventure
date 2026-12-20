@@ -11,7 +11,7 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed partial class Empire
 {
-    public static bool WelleR = true;
+    public static bool WelleR { get; set; }= true;
     public int Treaties;
     public float TreatySpent;
     readonly HashSet<int> _rEnemyNoted = new();

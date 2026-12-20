@@ -28,7 +28,7 @@ public sealed partial class FleetScreen : CommandScreen, ISessionScreen
 			: MainKinds;
 	static bool _moreCommands;
 	/// <summary>Selbsttest: alle Befehle im Raster zeigen (ältere Stufen tippen seltene Befehle direkt an).</summary>
-	public static bool TestAllCommands;
+	public static bool TestAllCommands { get; set; }
 
 	public override string Id => "cc.fleet";
 	/// <summary>Gerätetest Phase 27: Auswahl und Meldung bei neuer Sitzung zurücksetzen.</summary>

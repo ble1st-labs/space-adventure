@@ -42,7 +42,7 @@ public static class UiKit
 	}
 
 	/// <summary>Runde 35b: nur für die Zeitmessung im Selbsttest abschaltbar (Kosten des Einpassens).</summary>
-	public static bool AutoFit = true;
+	public static bool AutoFit { get; set; }= true;
 
 	/// <summary>Kind direkt mit Position und Größe an einen Parent hängen (freie Platzierung, kein Container).</summary>
 	public static T At<T>(Control parent, T c, float x, float y, float w = 0, float h = 0) where T : Control

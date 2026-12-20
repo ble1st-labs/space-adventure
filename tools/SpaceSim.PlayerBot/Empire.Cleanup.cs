@@ -10,7 +10,7 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed partial class Empire
 {
-    public static long CleanupAuto = -1, CleanupAt = -1; public static string HqPolicy = "convert"; public static bool NoStop, GoalStop;   // Welle I: eroberte Fraktions-HQs umwidmen (Sektor bleibt); keep/close/rest wie Test 14
+    public static long CleanupAuto { get; set; } = -1; public static long CleanupAt { get; set; } = -1; public static string HqPolicy { get; set; } = "convert"; public static bool NoStop { get; set; } public static bool GoalStop { get; set; }   // Welle I: eroberte Fraktions-HQs umwidmen (Sektor bleibt); keep/close/rest wie Test 14
     long _elevenSince = -1, _cleanupOn = -1, _polNext; public int HqClosed, HqRested, HqConverted; StationId _ownHq; public readonly List<string> CleanupLog = new();
     public long CleanupStarted => _cleanupOn;
 

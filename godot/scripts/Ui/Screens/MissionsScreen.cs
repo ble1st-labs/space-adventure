@@ -33,7 +33,7 @@ public sealed partial class MissionsScreen : DockAreaScreen
 	readonly Dictionary<int, KitButton> _missionButtons = new();   // Selbsttest: Abliefern/Abbrechen je aktivem Auftrag
 
 	/// <summary>Runde 42d: Uhr für die Meldungs-Lebensdauer (Selbsttest stellt um) — wie im Comms-Bereich.</summary>
-	internal static Func<ulong> MsgNow = () => (ulong)Time.GetTicksMsec();
+	internal static Func<ulong> MsgNow { get; set; }= () => (ulong)Time.GetTicksMsec();
 	/// <summary>Runde 42d: Meldungen im Dock-Bereich „Aufträge“ verfallen nach dieser Zeit (ms) — wie in Comms.</summary>
 	const int MsgMs = 6000;
 	/// <summary>Runde 42d: Meldung noch sichtbar (Text da und Frist nicht abgelaufen).</summary>

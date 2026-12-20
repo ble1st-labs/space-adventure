@@ -316,7 +316,7 @@ public partial class CommandMenu : Control, IScreen
 	}
 
 	/// <summary>Selbsttest: eingeklappte Gruppen beim Öffnen aufklappen (ältere Stufen tippen „Musik“, „UI-Größe“ … direkt an).</summary>
-	public static bool TestOpenGroups;
+	public static bool TestOpenGroups { get; set; }
 	public void Open()
 	{
 		if (TestOpenGroups && (_openGroups.Add("settings") | (OS.IsDebugBuild() && _openGroups.Add("dev")))) ApplyGroups();

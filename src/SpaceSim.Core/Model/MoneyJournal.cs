@@ -81,9 +81,9 @@ public sealed class MoneyJournal
     /// <summary>Nicht gespeichert: Uhr (Tick).</summary>
     public Func<long> Clock = () => 0;
     /// <summary>Diagnose (Tests): bei „Sonstiges“ die buchende Stelle mitschreiben.</summary>
-    public static bool TraceOther;
+    public static bool TraceOther { get; set; }
     /// <summary>Diagnose (Tests): bei jeder Buchung die buchende Stelle mitschreiben.</summary>
-    public static bool TraceAll;
+    public static bool TraceAll { get; set; }
     /// <summary>Diagnose: Umgebungsvariable <c>SPACESIM_MONEY_TRACE</c> = Datei, in die jede „Sonstiges“-Buchung (buchende Stelle, Betrag) angehängt wird (ganzer Testlauf, Zuordnungstabelle prüfen).</summary>
     static readonly string? TraceFile = Environment.GetEnvironmentVariable("SPACESIM_MONEY_TRACE");
 

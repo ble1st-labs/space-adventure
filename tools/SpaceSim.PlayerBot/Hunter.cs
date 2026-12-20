@@ -15,7 +15,7 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed class Hunter
 {
-    public static bool On, Mix; public static long MixAt = 400_000;
+    public static bool On { get; set; } public static bool Mix { get; set; } public static long MixAt { get; set; } = 400_000;
     readonly Pilot P; readonly Universe U; readonly Log L; readonly Bot B; readonly Empire E;
     public int Kills, BountyMissionsDone, PatrolsDone, Buys, HuntsStarted, HuntsFailed, MissionsAccepted;
     public float BountyOffice;

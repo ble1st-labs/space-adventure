@@ -61,7 +61,7 @@ public partial class KitScroll : ScrollContainer
 	/// so viel breiter, ihre Bilder (Grund, Griff) werden mit negativem Außenrand links schmal gezeichnet; der Inhalt (um die ganze Leistenbreite schmaler)
 	/// endet so mit Abstand vor der sichtbaren Leiste. 0 = aus (Gegenprobe der UI-Prüfung: <c>--ui-check-nobargap</c>).
 	/// </summary>
-	public static float BarGap = Array.IndexOf(OS.GetCmdlineUserArgs(), "--ui-check-nobargap") >= 0 ? 0f : 6f;
+	public static float BarGap { get; set; } = Array.IndexOf(OS.GetCmdlineUserArgs(), "--ui-check-nobargap") >= 0 ? 0f : 6f;
 	/// <summary>Runde 44h: tatsächlich gesetzter durchsichtiger Abstand dieser Leiste (UI-Prüfung: sichtbarer Teil = Leistenfläche minus Abstand).</summary>
 	public float AppliedBarGap { get; private set; }
 

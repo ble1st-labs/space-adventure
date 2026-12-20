@@ -31,7 +31,7 @@ public sealed partial class CommsScreen : CommandScreen, ISessionScreen
 	string _message = "";
 	ulong _msgAt;                 // Runde 42c: Zeitpunkt der Meldung (Eigenuhr, test überschreibbar)
 	/// <summary>Runde 42c: Uhr für die Meldungs-Lebensdauer (Selbsttest stellt um).</summary>
-	internal static Func<ulong> MsgNow = () => (ulong)Time.GetTicksMsec();
+	internal static Func<ulong> MsgNow { get; set; }= () => (ulong)Time.GetTicksMsec();
 	/// <summary>Runde 42c: Meldungen im Comms-Bereich verfallen nach dieser Zeit (ms) — sie dürfen nicht minutenlang stehen bleiben.</summary>
 	const int MsgMs = 6000;
 	/// <summary>Runde 42c: Meldung noch sichtbar (Text da und Frist nicht abgelaufen).</summary>

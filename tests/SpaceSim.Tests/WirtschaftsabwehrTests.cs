@@ -60,7 +60,7 @@ public class WirtschaftsabwehrTests
         return s;
     }
 
-    internal static Action<string>? Log;
+    internal static Action<string>? Log { get; set; }
     internal sealed record Run(bool Fell, bool AttackerAlive, long Seconds, float HullLeft, int Defenders, int Alarms, int Shields);
 
     /// <summary>

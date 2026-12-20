@@ -12,7 +12,7 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed class H2Measure
 {
-    public static H2Measure? Current;
+    public static H2Measure? Current { get; set; }
     readonly Universe U;
     readonly StreamWriter _gate, _contestOut;
     long _nextDay;

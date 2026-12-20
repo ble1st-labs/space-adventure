@@ -52,7 +52,7 @@ public static class Loc
 	public static int Version { get; private set; }
 
 	/// <summary>Prüfwerkzeug: mitschreiben, welche Texte übersetzt wurden und welche nicht (nur bei Englisch).</summary>
-	public static bool Record;
+	public static bool Record { get; set; }
 	public static IReadOnlyCollection<string> Misses => _misses;
 	public static IReadOnlyCollection<string> Hits => _hits;
 	public static void ResetRecord() { _misses.Clear(); _hits.Clear(); }

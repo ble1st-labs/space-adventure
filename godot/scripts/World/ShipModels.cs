@@ -220,7 +220,7 @@ public sealed class HardpointSet
 
 	/// <summary>Sitz einer Fremdwaffe auf einer starren Bugstellung (kind gun): Abstand der Rohrwurzel hinter der Mündung in Waffenmaßstäben (Blender: Rohrlänge = 2 sz; verify_weapon_mount.py).</summary>
 	/// <summary>Regel „feste Stellungen“: Bogenstellungen (kind gun) sitzen starr, nur echte Türme drehen.</summary>
-	public static bool FixedMounts;
+	public static bool FixedMounts { get; set; }
 
 	const float GunRootLauncher = 2f, GunRootAimed = 2.4f;
 

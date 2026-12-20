@@ -48,7 +48,7 @@ public sealed class GameSession
     }
 
     /// <summary>Prüfläufe: erzwingt <c>rules.simpleCombat</c> in jeder neuen Sitzung (null = Regel der Welt). Der Selbsttest hält sie aus (alte Kampf-HUD-Stufen) und schaltet sie nur in der Stufe 208 an.</summary>
-    public static bool? TestForceSimpleCombat;
+    public static bool? TestForceSimpleCombat { get; set; }
 
     public void Use(Universe u)
     {

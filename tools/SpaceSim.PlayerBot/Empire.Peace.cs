@@ -9,7 +9,7 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed partial class Empire
 {
-    public static bool PeaceExtras;
+    public static bool PeaceExtras { get; set; }
     long _pxNext, _pxTrip; public int PxSeat, PxOffices, PxProtect; public readonly List<string> PxLog = new();
 
     bool PeaceStep()

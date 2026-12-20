@@ -14,8 +14,8 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed partial class Empire
 {
-    public static bool S4;
-    public static float AmmoReturn = 0.30f;
+    public static bool S4 { get; set; }
+    public static float AmmoReturn { get; set; }= 0.30f;
     public readonly List<string> S4Notes = new();
     readonly Dictionary<ShipId, StationId> _resup = new();
     readonly Dictionary<ShipId, StationId> _garrison = new();
@@ -178,6 +178,6 @@ public sealed partial class Empire
     float AmmoStock(Station st) { var a = SpaceSim.Core.Combat.Rearm.AmmoGood(U); return a is not null && st.Market.TryGetValue(a.Id, out var e) ? e.Amount : 0f; }
     float PlatesAt(Station st) { var g = U.Goods.Values.FirstOrDefault(x => x.Key == "hull_plates"); return g is not null && st.Market.TryGetValue(g.Id, out var e) ? e.Amount : 0f; }
     int PlayerOwnIn(Sector s) => s.Stations.Count(id => U.Stations.TryGetValue(id, out var st) && st.Owner == U.PlayerActor);
-    public static string S4Out = ".";
+    public static string S4Out { get; set; }= ".";
     public int Lost;
 }

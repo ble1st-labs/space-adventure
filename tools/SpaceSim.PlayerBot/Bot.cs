@@ -277,7 +277,7 @@ public sealed class Bot
         _nextBuy = U.Tick + 400;
     }
 
-    public static bool CapFleet, NoReachFilter; public int SoldIdle; long _nextSell;
+    public static bool CapFleet { get; set; } public static bool NoReachFilter { get; set; } public int SoldIdle; long _nextSell;
     List<Ship> IdleShips() => PlayerFleet.Owned(U).Where(s => s.Id != U.PlayerShip && s.Id != _flagship && s.Command is null && s.Squadron.Value == 0 && !s.IsRental() && s.ModelKey != "foreman" && s.CarrierHome.Value == 0 && s.Transit is null && !IsMilitary(s) && (s.Has(Capability.Cargo) || s.Has(Capability.Mining))).ToList();
     /// <summary>Test 10 (--capfleet): unbefehlte Schiffe, die mit dem Flaggschiff am selben Liegeplatz stehen, über den Hangar verkaufen (Spielerweg: Dienst hangar sell:id).</summary>
     void SellIdle()

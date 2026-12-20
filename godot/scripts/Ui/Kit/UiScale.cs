@@ -25,16 +25,16 @@ public static class UiScale
 	/// <summary>Faktor, den die Stufe ohne Obergrenze wollte (DPI-Ziel).</summary>
 	public static float Wanted { get; private set; } = 1f;
 	/// <summary>Selbsttest/Prüfwerkzeug: feste Obergrenze statt der für die Flug-Schicht (null = normal).</summary>
-	public static float? TestCap;
+	public static float? TestCap { get; set; }
 	/// <summary>Selbsttest/Prüfwerkzeug: angenommene DPI statt der des Bildschirms (null = Gerät).</summary>
-	public static float? TestPpi;
+	public static float? TestPpi { get; set; }
 	/// <summary>
 	/// Runde 33: Prüfläufe (Selbsttest, UI-Shots, Handy-Fotos) nehmen diesen Faktor, solange kein <see cref="TestPpi"/>/<see cref="TestForce"/> gesetzt ist —
 	/// sonst hinge ihr Bild vom Prüfrechner ab (headless ist das Fenster 64 × 64 groß, die DPI-Rechnung ergäbe „normal“ = 1,15 und ein kompaktes HUD).
 	/// </summary>
-	public static float? PinnedFactor;
+	public static float? PinnedFactor { get; set; }
 	/// <summary>Prüfwerkzeug: Faktor fest vorgeben (null = aus Stufe, DPI und Obergrenze).</summary>
-	public static float? TestForce;
+	public static float? TestForce { get; set; }
 	public static event Action? Changed;
 	static Window? _root;
 
@@ -100,7 +100,7 @@ public static class UiScale
 	}
 
 	/// <summary>Runde 33b/34, Selbsttest: Safe-Area-Ränder vorgeben (Bildpunkte der Wurzel bei Faktor 1, null = Gerät).</summary>
-	public static UiInsets? TestInsets;
+	public static UiInsets? TestInsets { get; set; }
 
 	/// <summary>
 	/// Runde 34: Safe-Area-Ränder (Kamera-Aussparung, Gestenleiste) an allen vier Seiten in Bildpunkten der Wurzel (Faktor 1); nur auf Mobilgeräten (am Desktop

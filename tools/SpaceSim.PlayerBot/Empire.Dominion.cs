@@ -16,9 +16,9 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed partial class Empire
 {
-    public static bool Dom, DomWar, Mixed, NoFlood; readonly Dictionary<FactionId, long> _donTry = new(); public static double DomShare = 2.4; public static int DomForemen = 24;
+    public static bool Dom { get; set; } public static bool DomWar { get; set; } public static bool Mixed { get; set; } public static bool NoFlood { get; set; } readonly Dictionary<FactionId, long> _donTry = new(); public static double DomShare { get; set; } = 2.4; public static int DomForemen { get; set; } = 24;
     public readonly List<string> DomLog = new();
-    public static bool Refinery, NoStrip; public static int StripCap = 1000, FlagSwapMax = 100000;
+    public static bool Refinery { get; set; } public static bool NoStrip { get; set; } public static int StripCap { get; set; } = 1000; public static int FlagSwapMax { get; set; } = 100000;
     static string[] Flood => Refinery ? new[] { "solar_plant", "water_plant", "electrolysis", "powerplant", "fuel_refinery", "farm" } : new[] { "solar_plant", "water_plant", "electrolysis", "powerplant", "farm" };
     SectorId? _cur; long _curSince; readonly HashSet<SectorId> _done = new();
     int _floodIdx; long _domNext, _nextMapLine, _nextDiplo; readonly Dictionary<SectorId, long> _domFail = new(); readonly Dictionary<SectorId, string> _domWhy = new();
@@ -225,7 +225,7 @@ public sealed partial class Empire
     }
 
     // ───────── Banditen: Stationen belagern, bis sie ausgeschaltet sind (Banditen-Sitz kapituliert nie; Abgrund wird erst dann herrenlos) ─────────
-    public static bool MilOn, BanditFirst, BanditOnly; int _banditEmpty; bool _banditDone = NoFlood, _banditPeaceFail; int _repFails; long _nextBandit; int _banditRounds; public readonly List<string> BanditLog = new();
+    public static bool MilOn { get; set; } public static bool BanditFirst { get; set; } public static bool BanditOnly { get; set; } int _banditEmpty; bool _banditDone = NoFlood, _banditPeaceFail; int _repFails; long _nextBandit; int _banditRounds; public readonly List<string> BanditLog = new();
     bool BanditCampaign()
     {
         if (_banditDone || U.Tick < _nextBandit) return false;
@@ -306,7 +306,7 @@ public sealed partial class Empire
         return true;
     }
 
-    public static int CapitalWanted = 8; long _lastGather;
+    public static int CapitalWanted { get; set; }= 8; long _lastGather;
     public bool BuyCapital()
     {
         var yards = U.StationsById().Where(x => !x.IsBuildSite && x.TypeKey == "shipyard" && Docking.Issue(U, x, P.Me) is null && U.FindRoute(P.Me.Sector, x.Sector, GateAccess.ProfileOf(U, P.Me)) is not null)
@@ -378,7 +378,7 @@ public sealed partial class Empire
     bool Bandit(FactionId f) => Bandits.IsEstablished(U, f);
 
     // Test 55 (--diverse): Wirtschaftseinfluss gezielt — im Zielsektor verschiedene Wirtschaftstypen bauen (Welle-B-Flutbremse: je Typ zwei volle), billigste zuerst
-    public static bool Diverse, NoFund; long _dbgNext, _dbg2; void Dbg(string m) { if (Diverse && U.Tick >= _dbg2) { _dbg2 = U.Tick + 10000; DNote("DBG " + m); } } public static List<string> FocusNames = new(); public static double Defense;
+    public static bool Diverse { get; set; } public static bool NoFund { get; set; } long _dbgNext, _dbg2; void Dbg(string m) { if (Diverse && U.Tick >= _dbg2) { _dbg2 = U.Tick + 10000; DNote("DBG " + m); } } public static List<string> FocusNames { get; set; } = new(); public static double Defense { get; set; }
     StationType? DiverseType(Sector tgt)
     {
         var mine = tgt.Stations.Where(id => U.Stations.TryGetValue(id, out var s) && s.Owner == U.PlayerActor).Select(id => U.Stations[id]).ToList();

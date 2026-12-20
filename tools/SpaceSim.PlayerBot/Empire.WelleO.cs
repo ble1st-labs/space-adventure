@@ -10,9 +10,9 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed partial class Empire
 {
-    public static bool Sinks;
-    public static float SinkReserve = 2_000_000f;
-    public static string? SinkOutDir;
+    public static bool Sinks { get; set; }
+    public static float SinkReserve { get; set; }= 2_000_000f;
+    public static string? SinkOutDir { get; set; }
     long _soNext, _soCsv; double _soMs; long _soLastTick; readonly Stopwatch _soSw = Stopwatch.StartNew();
     public float PrestigeSpent, ResearchSpent, UpgradeSpent; public int PrestigeN, ResearchN, UpgradeN;
     public readonly List<string> SinkLog = new();
