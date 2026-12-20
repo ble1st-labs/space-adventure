@@ -446,7 +446,6 @@ Vorlagen-Vererbung der Wirtschaftssektoren (Herkunftsmaßstab ± 0,5) entfällt 
 Neue Stationen (Lebenszyklus, Spielerbau) finden mehr Platz (`HalfArea` = 150 × Maßstab).
 
 **Ausgleich (nur soweit nötig, gemessen).** Die 6–16-Werte des Vorgängers wurden bei 4–11 auf die **Mitte zwischen Runde 44 und 6–16** gesetzt (das Maßstabsverhältnis ist 1,5 statt 2,3): zusammen mit unveränderten Gründerflotten ×2.
-**Runde „Sektoren größer“ (wieder 6–16):** die Kapazitäten gehen zurück auf die gemessenen Werte des 6–16-Vorgängers — `maxTraders` 130 → **180**, `maxMiners` 105 → **145** (der Wasser-Test der Farmen trocknete bei 130/105 aus: 25 % der Proben ohne Wasser gegen Grenze 17 %); alles Übrige bleibt vorerst auf den 4–11-Werten, Rücknahme über `SektorgroesseTests.RevertSektorgroesse` (mappt 180/145 → 130/105 → 80/65).
 Gemessen (Standardwelt, Release; 60 000 Ticks Standardseed): Vorgänger-Werte (180/145 …) 6,00 Mio Ausfuhr, aber Medizin nur 28 %; Mitte 5,76 Mio (89 %), Medizin 87 %, Luxus 80 %, Konsum 85 %, Nahrung 105 %.
 Werte alt (Runde 44) → neu (4–11): `maxTraders` 80 → 130, `maxMiners` 65 → 105 (Kapazitätseinheiten; beide Grenzen werden erreicht: 130,5/130 und 105,4/105), Gründerflotte Händler/Schürfer ×2 (51/39 → 102/78),
 `raidReach` 350 → 525, `policeResponseRange` 600 → 900, `recipeStockTarget` 150 → 225, `exportDelayTicks` 800 → 600, `escortMinRemainingTicks` 200 → 300, Exportsenken `targetValue` 5000 → 7000, `overstockFactor` 2,5 → 3,0,

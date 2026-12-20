@@ -22,8 +22,6 @@ public class SektorgroesseTests
 
     // Die neuen Ausgleichswerte der Weltdatei (zum Erkennen beim Zurücknehmen; Werte aus der Messreihe, docs/STATIONEN.md „Sektorgröße ×2“)
     internal const int NeuMaxTraders = 130, NeuMaxMiners = 105, NeuExportDelay = 600, NeuEscortMin = 300, NeuFounderMin = 6;
-    /// <summary>Kapazitäten der Runde „Sektoren größer“ (6–16): die gemessenen Werte des 6–16-Vorgängers; darunter die 4–11-Werte.</summary>
-    internal const int Neu2MaxTraders = 180, Neu2MaxMiners = 145;
     internal const float NeuOverstock = 3.0f, NeuExpandCredits = 6500f, NeuInputTarget = 45f;
     internal const float NeuRaidReach = 525f, NeuPoliceRange = 900f, NeuRecipeStock = 225f, NeuExportTarget = 7000f;
 
@@ -37,9 +35,6 @@ public class SektorgroesseTests
         def.Rules ??= new EconomyRules();
         foreach (var sd in def.Sectors) if (Runde44.TryGetValue(sd.Id, out var s) && sd.Scale > 1f) sd.Scale = s;
         var r = def.Rules;
-        // Runde „Sektoren größer“ (6–16): Kapazitäten des Vorgängers zurück auf die 4–11-Werte, darunter auf Runde 44
-        if (r.MaxTraders == Neu2MaxTraders) r.MaxTraders = NeuMaxTraders;
-        if (r.MaxMiners == Neu2MaxMiners) r.MaxMiners = NeuMaxMiners;
         if (r.MaxTraders == NeuMaxTraders) r.MaxTraders = 80;
         if (r.MaxMiners == NeuMaxMiners) r.MaxMiners = 65;
         if (r.RaidReach == NeuRaidReach) r.RaidReach = 350f;
