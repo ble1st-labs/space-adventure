@@ -8,7 +8,7 @@ using SpaceSim.Core.Simulation;
 namespace SpaceSim.Tests;
 
 /// <summary>
-/// Sektorgröße (Runde nach der Stationsabstand-Runde; Nutzerentscheidung „Kleiner: Spanne 4–11“, ≈ ×1,5): jeder Sektor hat einen eigenen, festen Maßstab in <see cref="SectorScales.Min"/>…<see cref="SectorScales.Max2"/>
+/// Sektorgröße (Runde nach der Stationsabstand-Runde; Nutzerentscheidung „Sektoren größer, moderat: Spanne 5–13“; die Werte der Spanne 4–11 einmal ×1,25 genommen): jeder Sektor hat einen eigenen, festen Maßstab in <see cref="SectorScales.Min"/>…<see cref="SectorScales.Max2"/>
 /// (Runde 44: 3–8). Die Standardwelt hat die Werte einmal ausgewürfelt in der Weltdatei; das Zufallsuniversum würfelt sie je Welt aus dem Seed.
 /// Ausgleich der Wirtschaft nur über Kapazität/Puffer/Zeitfenster/Flottengrenzen (Tempo gleich) — Werte siehe default-world.json und docs/STATIONEN.md.
 /// </summary>
@@ -24,6 +24,8 @@ public class SektorgroesseTests
     internal const int NeuMaxTraders = 130, NeuMaxMiners = 105, NeuExportDelay = 600, NeuEscortMin = 300, NeuFounderMin = 6;
     internal const float NeuOverstock = 3.0f, NeuExpandCredits = 6500f, NeuInputTarget = 45f;
     internal const float NeuRaidReach = 525f, NeuPoliceRange = 900f, NeuRecipeStock = 225f, NeuExportTarget = 7000f;
+    /// <summary>Runde „Sektoren größer, moderat“ (5–13): Platin-Ziel der Luxuswerkstatt 150 statt 300 (Kassenfalle, siehe ExportPlanetTests); darunter die 4–11-Werte.</summary>
+    internal const float Neu2LuxuryPlatTarget = 150f;
 
     /// <summary>
     /// Ältere, auf die Maßstäbe der Runde 44 kalibrierte Tests: Standardwelt wie vor der Runde „Sektorgröße ×2“ (Maßstäbe und alle Ausgleichswerte zurück).
@@ -35,6 +37,7 @@ public class SektorgroesseTests
         def.Rules ??= new EconomyRules();
         foreach (var sd in def.Sectors) if (Runde44.TryGetValue(sd.Id, out var s) && sd.Scale > 1f) sd.Scale = s;
         var r = def.Rules;
+        // Runde „Sektoren größer, moderat“ (5–13): Platin-Ziel der Luxuswerkstatt zurück auf die 4–11-Werte, darunter auf Runde 44
         if (r.MaxTraders == NeuMaxTraders) r.MaxTraders = 80;
         if (r.MaxMiners == NeuMaxMiners) r.MaxMiners = 65;
         if (r.RaidReach == NeuRaidReach) r.RaidReach = 350f;
@@ -46,6 +49,8 @@ public class SektorgroesseTests
         if (r.FleetExpandCredits == NeuExpandCredits) r.FleetExpandCredits = 4000f;
         foreach (var t in def.StationTypes)
         {
+            if (t.Key == "luxury_workshop" && t.Stocks is { } ls && ls.TryGetValue("platinum", out var lp) && lp[1] == Neu2LuxuryPlatTarget)
+                ls["platinum"] = new[] { 150f, 300f };   // volle Platinregale banden die Kasse; zurück auf den Stand davor
             if (t.ModuleFactory is { } mf && mf.InputTarget == NeuInputTarget)
             {
                 mf.InputTarget = 20f;
@@ -73,7 +78,7 @@ public class SektorgroesseTests
             Assert.InRange(sd.Scale, SectorScales.Min, SectorScales.Max2);
         Assert.True(def.Sectors.Select(s => s.Scale).Distinct().Count() >= def.Sectors.Count - 1);   // praktisch alle verschieden (Wurf mit einer Nachkommastelle: Aurelia und Abgrund beide 4,2)
         float mean = def.Sectors.Average(s => s.Scale);
-        Assert.InRange(mean, 6.5f, 8.5f);   // etwa ×1,5 gegenüber dem Mittelwert 4,9 der Runde 44
+        Assert.InRange(mean, 8f, 10f);   // etwa ×1,25 gegenüber dem Mittelwert 7,0 der Spanne 4–11
         // Die Spanne wird auch genutzt: kleinster und größter Sektor liegen weit auseinander
         Assert.True(def.Sectors.Max(s => s.Scale) - def.Sectors.Min(s => s.Scale) > 5f);
         // gegenüber Runde 44 im Mittel mindestens ×1,3
@@ -83,9 +88,10 @@ public class SektorgroesseTests
     [Fact]
     public void Standardwelt_WuerfelProtokoll_Reproduzierbar()
     {
-        // Dokumentiert in SectorScales: Python random.Random(4411).uniform(4, 11), eine Nachkommastelle, in Sektorreihenfolge — hier mit dem
-        // festen Ergebnis geprüft (der Wurf selbst ist ein einmaliges Werkzeug, keine Laufzeitregel).
-        var erwartet = new[] { 4.9f, 8.6f, 7.3f, 5.1f, 9.5f, 5.3f, 10.0f, 4.2f, 10.4f, 6.9f, 4.2f, 9.7f };
+        // Dokumentiert in SectorScales: Python random.Random(4411).uniform(4, 11), eine Nachkommastelle, in Sektorreihenfolge, dann ×1,25
+        // (Runde „Sektoren größer“, moderat — ×1,5/6–16 trocknete die Wasserlieferkette aus) — hier mit dem festen Ergebnis geprüft (der Wurf
+        // selbst ist ein einmaliges Werkzeug, keine Laufzeitregel).
+        var erwartet = new[] { 6.1f, 10.8f, 9.1f, 6.4f, 11.9f, 6.6f, 12.5f, 5.3f, 13.0f, 8.6f, 5.3f, 12.1f };
         Assert.Equal(erwartet, NeueWelt().Sectors.OrderBy(s => s.Id).Select(s => s.Scale).ToArray());
     }
 
@@ -165,6 +171,7 @@ public class SektorgroesseTests
         TestWorlds.RevertWaterStart(def); AbweichendeAusruestungTests.RevertShipVariants(def); FahrgastLinienTests.RevertPassengers(def);
         SpalterNahTests.RevertSplitRange(def); RegierungsunterhaltTests.RevertWelleS(def); BaustellenAndockTests.RevertSiteNoDock(def);
         Fehlerrunde2Tests.RevertFehlerrunde2(def);
+        FelsRaeumungTests.RevertFelsRaeumung(def);
         var u = WorldBuilder.Build(def);
         new SimulationRunner().Run(u, 20000);
         Assert.Equal(0x0688B23C048BF5EFUL, SpaceSim.Core.Diagnostics.UniverseHash.Compute(u));

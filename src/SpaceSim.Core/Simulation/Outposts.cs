@@ -64,7 +64,8 @@ public static class Outposts
             if (Vec2.Distance(p, g.Position) < r + 45f && Dot(p - g.Position, CustomsSide(u, s, g)) > 0f) return false;   // Zollstation des Tormodells
         }
         foreach (var f in s.Fields) if (Vec2.Distance(p, f.Position) < r + 20f) return false;
-        foreach (var a in s.Asteroids) if (Vec2.Distance(p, a.Position) < r + a.Radius + 4f) return false;
+        if (!u.Rules.RockClearing)   // Felsräumung: Felsen halten auch Vorposten- und Sitzplätze nicht mehr frei — beim Bau werden sie geräumt
+            foreach (var a in s.Asteroids) if (Vec2.Distance(p, a.Position) < r + a.Radius + 4f) return false;
         return !Suns.TooClose(u, s, p, r);   // Sonnen: nicht in die Atmosphäre
     }
 
@@ -268,6 +269,7 @@ public sealed class OutpostBuilderSystem : ISimSystem
         u.Events.Publish(new TreasuryUpkeep(a.Id, "outpost", cost, 0f));
         var id = u.NewStationId();
         var st = StationFactory.Create(u, id, type, StationFactory.BuiltName(u, type, s.Id), s.Id, spot, a.Id);
+        ConstructionRules.ClearRocks(u, s, st.Position, st.Radius);   // Felsräumung
         st.Credits = 0f;
         st.CalmSince = -1;
         u.AddStation(st);

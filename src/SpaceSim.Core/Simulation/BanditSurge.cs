@@ -485,6 +485,7 @@ public static class BanditSurge
         state.LastExpand[a.Id.Value] = u.Tick;
         var stId = u.NewStationId();
         var st = StationFactory.Create(u, stId, type, StationFactory.BuiltName(u, type, target.Id), target.Id, p, a.Id);
+        ConstructionRules.ClearRocks(u, target, st.Position, st.Radius);   // Felsräumung
         st.Credits = 0f;
         if (StationProtection.IsHideout(u, st)) st.BankruptcyProtected = true;
         u.AddStation(st);

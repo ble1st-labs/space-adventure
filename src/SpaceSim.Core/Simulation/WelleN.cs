@@ -356,6 +356,7 @@ public static class YardRescue
         }
         st.Credits = cash;
         st.BankruptcyProtected = true;
+        ConstructionRules.ClearRocks(u, sector, st.Position, st.Radius);   // Felsräumung erst nach geglückter Finanzierung — scheitert der Investor, bleibt das Asteroidenfeld unangetastet (Codacy-Fund)
         u.AddStation(st);
         u.LastStationBuildTick = u.Tick;
         u.NotifyStationBuilt(st);

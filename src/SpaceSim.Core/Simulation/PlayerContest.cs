@@ -62,6 +62,7 @@ public static class PlayerContest
         u.Events.Publish(new TreasuryUpkeep(a.Id, "contest_build", cost, 0f));
         var id = u.NewStationId();
         var st = StationFactory.Create(u, id, t, StationFactory.BuiltName(u, t, sector.Id), sector.Id, spot, a.Id);
+        ConstructionRules.ClearRocks(u, sector, st.Position, st.Radius);   // Felsräumung
         st.Credits = 0f;
         u.AddStation(st);
         u.Events.Publish(new StationBuilt(id, sector.Id, t.Key));

@@ -302,6 +302,7 @@ public static class BanditConquest
                 if (fromTreasury > 0f) u.Events.Publish(new TreasuryUpkeep(a.Id, "bandit_build", fromTreasury, 0f));
                 var stId = u.NewStationId();
                 var st = StationFactory.Create(u, stId, type, StationFactory.BuiltName(u, type, sec.Id), sec.Id, p, a.Id);
+                ConstructionRules.ClearRocks(u, sec, st.Position, st.Radius);   // Felsräumung
                 st.Credits = 0f;
                 if (StationProtection.IsHideout(u, st)) st.BankruptcyProtected = true;
                 u.AddStation(st);
@@ -362,6 +363,7 @@ public static class BanditConquest
         u.Events.Publish(new TreasuryUpkeep(a.Id, "conquest_rebuild", cost, 0f));
         var id = u.NewStationId();
         var st2 = StationFactory.Create(u, id, t, StationFactory.BuiltName(u, t, sec.Id), sec.Id, spot, a.Id);
+        ConstructionRules.ClearRocks(u, sec, st2.Position, st2.Radius);   // Felsräumung
         st2.Credits = 0f;
         u.AddStation(st2);
         u.Events.Publish(new StationBuilt(id, sec.Id, t.Key));

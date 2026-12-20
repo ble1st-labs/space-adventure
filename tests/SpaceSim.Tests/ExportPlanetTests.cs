@@ -403,7 +403,9 @@ public class ExportPlanetTests
         Assert.Contains(shops, st => u.Sectors[st.Sector].Name.EndsWith("Kalypso"));
         foreach (var st in shops)
         {
-            Assert.Equal(300f, st.Market[u.FindGood("platinum")!.Id].Target, 3);
+            // Runde „Sektoren größer“: Platin-Ziel 150 statt 300 — das volle Platinlager (300 × Basispreis 220) band die Kasse der Werkstätten,
+            // Elektronik blieb auf der Strecke (gemessen 0,2–4 von 300), der Luxusexport sank auf 127; mit Ziel 150 steigt er auf 339
+            Assert.Equal(150f, st.Market[u.FindGood("platinum")!.Id].Target, 3);
             Assert.Equal(300f, st.Market[u.FindGood("electronics")!.Id].Target, 3);
         }
         Assert.Contains(u.Stations.Values, st => st.TypeKey == "water_plant" && u.Sectors[st.Sector].Name.EndsWith("Gamma"));

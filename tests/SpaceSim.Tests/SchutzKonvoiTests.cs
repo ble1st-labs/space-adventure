@@ -26,6 +26,7 @@ public class SchutzKonvoiTests
         KopfgeldFristTests.RevertBountyShelter(def);   // Fehlerrunde (ganz zuerst): Kopfgeld beim Fristende angedockt/im Schutz = wie Welle A
         BaustellenAndockTests.RevertSiteNoDock(def);   // Baustelle ohne Liegeplatz (ganz zuerst): Ankunft an der Baustelle = angedockt wie vorher
         SektorgroesseTests.RevertSektorgroesse(def);   // Sektorgröße (ganz zuerst): Maßstäbe und Ausgleichswerte der Runde 44, die Referenz-Hashes stammen von davor
+        FelsRaeumungTests.RevertFelsRaeumung(def);   // Felsräumung (ganz zuerst): Felsen blockieren Plätze wieder, kein Räumen beim Bau
         TestWorlds.RevertWaterStart(def);   // zweites Wasserwerk Alpha (zuerst): Station 96 fehlt, maxStations wie vorher
         RegierungsunterhaltTests.RevertWelleS(def);   // Welle S (zuerst): Regierungsunterhalt-Paket aus
         FesteStellungenTests.RevertMounts(def);   // Feste Stellungen, Schusslinie, riesige Stationstürme (zuerst)

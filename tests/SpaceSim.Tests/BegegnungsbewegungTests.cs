@@ -32,6 +32,7 @@ public class BegegnungsbewegungTests
     {
         var def = WorldBuilder.Parse(WorldBuilder.DefaultWorldJson());
         SektorgroesseTests.RevertSektorgroesse(def);   // Sektorgröße: die Bahnmessungen sind auf die Maßstäbe der Runde 44 kalibriert
+        FelsRaeumungTests.RevertFelsRaeumung(def);   // Felsräumung: die Bahnmessungen sind auf die Welt davor kalibriert (Fels blockiert Plätze, kein Räumen beim Bau)
         def.Rules!.EncounterMotion = on;
         var u = WorldBuilder.Build(def, seed);
         u.Rules.PlayerRaids = false;

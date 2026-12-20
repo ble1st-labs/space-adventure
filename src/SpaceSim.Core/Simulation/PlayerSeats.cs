@@ -63,6 +63,7 @@ public static class PlayerSeats
         using (MoneyScope.Enter(u.Player.Treasury, MoneyCat.Build, () => "Firmensitz")) u.Player.Treasury.Credits -= cost;
         var id = u.NewStationId();
         var st = StationFactory.Create(u, id, t, StationFactory.BuiltName(u, t, sector), sector, spot, u.PlayerActor);
+        ConstructionRules.ClearRocks(u, sec, st.Position, st.Radius);   // Felsräumung
         st.Credits = 0f;
         u.AddStation(st);
         u.Events.Publish(new StationBuilt(id, sector, t.Key));

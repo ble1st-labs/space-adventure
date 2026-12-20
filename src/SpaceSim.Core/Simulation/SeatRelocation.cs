@@ -44,6 +44,7 @@ public static class SeatRelocation
             var id = u.NewStationId();
             string name = u.Factions.TryGetValue(f, out var fac) ? $"{t.Name} – {fac.Name}" : StationFactory.BuiltName(u, t, sec.Id);
             var st = StationFactory.Create(u, id, t, name, sec.Id, p, actor.Id);
+            ConstructionRules.ClearRocks(u, sec, st.Position, st.Radius);   // Felsräumung
             st.BankruptcyProtected = true;
             st.Credits = 2000f;
             u.AddStation(st);

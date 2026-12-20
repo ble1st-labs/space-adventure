@@ -227,6 +227,43 @@ public sealed class CombatSystem : ISimSystem
             if (p.RefugeId != 0) p.Refuge = Vec2.Distance(p.Pos, p.RefugePos);   // Phase 27: bleibt beim Übergang Raum → Linie stimmig
             ship.Position = st.Pos;   // die Simulation schreibt die echte Position fort (das Schiff liegt, Sektor unverändert)
         }
+        SeparateShips(u, e);
+    }
+
+    /// <summary>Bugwellen-Abstand der Paar-Trennung: Schiffe berühren sich nie ganz (strenger Test: Minimalabstand &gt; Summe der halben Längen).</summary>
+    public const float BowWave = 0.25f;
+
+    /// <summary>
+    /// Paar-Trennung nach dem Commit: alle Schritte werden aus den Positionen des letzten Ticks gerechnet und gleichzeitig angewendet — zwei Schiffe, die
+    /// einander anfliegen, erzwingen ihren Mindestabstand gegen die veraltete Position des anderen und können sich um einen Schritt überlappen
+    /// (Falke/Falke im Vorbeiflug: 4,3 m statt 4,8 m Summe der halben Längen). Nach dem Commit schiebt diese Trennung jedes überlappende Schiffepaar
+    /// auf den Körperabstand auseinander (je zur Hälfte; das aktive Spielerschiff bleibt, wo die Ansicht es hinfliegt — der NPC weicht ganz aus).
+    /// Nur Schiffe, keine Stationen; nur mit Regel <see cref="EconomyRules.CombatDynamics"/> (Aus = bitgleich).
+    /// </summary>
+    static void SeparateShips(Universe u, Encounter e)
+    {
+        if (!u.Rules.CombatDynamics) return;   // Aus = bitgleich (Paar-Trennung gehört zum dynamischen Gefecht)
+        for (int i = 0; i < e.Participants.Count; i++)
+        {
+            var a = e.Participants[i];
+            if (!a.Active || !a.InSpace || a.Ship.Value == 0 || !u.Ships.TryGetValue(a.Ship, out var sa) || sa.DockedAt.Value != 0) continue;
+            for (int j = i + 1; j < e.Participants.Count; j++)
+            {
+                var b = e.Participants[j];
+                if (!b.Active || !b.InSpace || b.Ship.Value == 0 || !u.Ships.TryGetValue(b.Ship, out var sb) || sb.DockedAt.Value != 0) continue;
+                float gap = ShipSizes.HalfLength(u.Rules, Docking.SizeOf(u, sa) ?? SlotSize.S) + ShipSizes.HalfLength(u.Rules, Docking.SizeOf(u, sb) ?? SlotSize.S) + BowWave;
+                var rel = b.Pos - a.Pos;
+                float d = rel.Length;
+                if (d >= gap) continue;
+                var axis = d > 1e-4f ? rel * (1f / d) : (a.Dir.Length > 1e-4f ? new Vec2(-a.Dir.Y, a.Dir.X).Normalized() : new Vec2(1f, 0f));
+                bool playerA = sa.Id == u.PlayerShip, playerB = sb.Id == u.PlayerShip;
+                if (playerA && playerB) continue;
+                float shareA = playerA ? 0f : playerB ? 1f : 0.5f, shareB = 1f - shareA;
+                float push = gap - d;
+                if (shareA > 0f) { a.Pos -= axis * (push * shareA); sa.Position = a.Pos; }
+                if (shareB > 0f) { b.Pos += axis * (push * shareB); sb.Position = b.Pos; }
+            }
+        }
     }
 
     static bool Ended(Universe u, Encounter e)

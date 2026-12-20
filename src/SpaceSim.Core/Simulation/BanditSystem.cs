@@ -112,6 +112,7 @@ public sealed class BanditSystem : ISimSystem
                 a.LastBanditTick = u.Tick;
                 var stId = u.NewStationId();
                 var st = StationFactory.Create(u, stId, type, StationFactory.BuiltName(u, type, sec.Id), sec.Id, spot, id);
+                ConstructionRules.ClearRocks(u, sec, st.Position, st.Radius);   // Felsräumung
                 st.BankruptcyProtected = true;   // wie die Start-Werke (essential)
                 // Betriebskapital für den ersten Einkauf (wie die Werke der Weltdatei) — Nachtrag 17b: aus der Bandenkasse, keine neue Geldquelle
                 float seed = MathF.Min(4000f, MathF.Max(0f, a.Treasury.Credits));
@@ -142,6 +143,7 @@ public sealed class BanditSystem : ISimSystem
                 a.LastBanditTick = u.Tick;
                 var stId = u.NewStationId();
                 var st = StationFactory.Create(u, stId, expType, StationFactory.BuiltName(u, expType, sec.Id), sec.Id, spot, id);
+                ConstructionRules.ClearRocks(u, sec, st.Position, st.Radius);   // Felsräumung
                 st.Credits = 0f;
                 u.AddStation(st);
                 u.Events.Publish(new StationBuilt(stId, sec.Id, expType.Key));
