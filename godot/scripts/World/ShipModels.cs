@@ -471,7 +471,7 @@ public sealed class ShipVisual
 	/// <summary>Sekunden von gefaltet bis ausgeklappt.</summary>
 	public const float ArmSeconds = 1.8f;
 	/// <summary>Takt des Arbeitszyklus in Sekunden: Schulter/Ellbogen/Greifer schwingen zur Baustelle und zurück (greifen und setzen); der Materialstrom setzt im selben Takt ab.</summary>
-	public const float ArmWorkPeriod = 1.2f;
+	public const float ArmWorkPeriod = 1.8f;
 	float _armTime;
 	float _armPhase = -1f;
 	/// <summary>Der Arbeitszyklus hat in diesem Bild von vorn begonnen (Arm voll ausgeklappt) — der Greifer setzt Material ab (SectorView.AnimateBuilder).</summary>
@@ -500,11 +500,13 @@ public sealed class ShipVisual
 		{
 			if (ArmOpen >= 0.999f)
 			{
-				// Arbeitszyklus: greifen (Ellbogen vor) und setzen (Greifer zur Baustelle) im Takt von ArmWorkPeriod
+				// Arbeitszyklus: greifen (Ellbogen vor) und setzen (Greifer zur Baustelle) im Takt von ArmWorkPeriod.
+				// Handyfund „Arm oben bewegt sich nicht beim Bauen“: die ersten Amplituden (5°/14°/9° bei 1,2 s) hoben sich an der Greiferspitze gegenseitig auf
+				// und waren auf dem Handy kaum von Stillstand zu unterscheiden — Ellbogen und Greifer schwingen jetzt deutlich weiter, der Takt ist langsamer.
 				float cyc = _armTime * Mathf.Tau / ArmWorkPeriod;
 				deg[0] += 5f * Mathf.Sin(cyc);
-				deg[1] += 14f * Mathf.Sin(cyc + 0.9f);
-				deg[2] += 9f * Mathf.Sin(cyc + 2.1f);
+				deg[1] += 28f * Mathf.Sin(cyc + 0.9f);
+				deg[2] += 20f * Mathf.Sin(cyc + 2.1f);
 				deg[1] += 1.5f * Mathf.Sin(_armTime * 2.3f);
 				deg[2] += 2f * Mathf.Sin(_armTime * 5.1f) + Mathf.Sin(_armTime * 11f);
 				float phase = _armTime % ArmWorkPeriod;

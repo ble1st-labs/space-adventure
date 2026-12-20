@@ -118,6 +118,7 @@ public static class FirmSeats
     {
         var id = u.NewStationId();
         var st = StationFactory.Create(u, id, t, StationFactory.BuiltName(u, t, sec.Id), sec.Id, spot, owner);
+        ConstructionRules.ClearRocks(u, sec, st.Position, st.Radius);   // Felsräumung
         st.Credits = 0f;
         u.AddStation(st);
         u.Events.Publish(new StationBuilt(id, sec.Id, t.Key));
@@ -324,6 +325,7 @@ public static class Offices
     {
         var id = u.NewStationId();
         var st = StationFactory.Create(u, id, t, StationFactory.BuiltName(u, t, sec.Id), sec.Id, spot, owner);
+        ConstructionRules.ClearRocks(u, sec, st.Position, st.Radius);   // Felsräumung
         st.Credits = 0f;
         u.AddStation(st);
         u.Events.Publish(new StationBuilt(id, sec.Id, t.Key));

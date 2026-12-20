@@ -90,7 +90,13 @@ public class EigeneStationenTests
         Assert.Equal(PlacementBlock.OutsideSector, StationPlacement.Check(u, sec, new Vec2(StationPlacement.HalfArea(sec) + 1f, 0f), 15f).Block);
         if (sec.Asteroids.FirstOrDefault(a => sec.Fields.All(f => Vec2.Distance(f.Position, a.Position) > 60f)
                 && sec.Gates.All(g => Vec2.Distance(u.Gates[g].Position, a.Position) > 60f) && sec.Stations.All(s => Vec2.Distance(u.Stations[s].Position, a.Position) > 60f)) is { } rock)
+        {
+            // Felsräumung (hier eigens an): ein Fels hält den Platz nicht mehr frei — er wird beim Bau geräumt; ohne die Regel blockiert er wie bisher
+            u.Rules.RockClearing = true;
+            Assert.Equal(PlacementBlock.None, StationPlacement.Check(u, sec, rock.Position, 5f).Block);
+            u.Rules.RockClearing = false;
             Assert.Equal(PlacementBlock.Rock, StationPlacement.Check(u, sec, rock.Position, 5f).Block);
+        }
     }
 
     [Fact]

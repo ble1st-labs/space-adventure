@@ -336,6 +336,7 @@ public static class YardRescue
         float cost = type.BuildCost * r.StationBuildCostFactor;
         var id = u.NewStationId();
         var st = StationFactory.Create(u, id, type, StationFactory.BuiltName(u, type, sector.Id), sector.Id, spot.Value, u.FreeActor);
+        ConstructionRules.ClearRocks(u, sector, st.Position, st.Radius);   // Felsräumung
         float cash = MathF.Max(ConstructionRules.NewStationCredits, WorkingCapital.Of(u, st) * MathF.Max(0f, r.YardRescueCashShare));
         string source;
         if (TraderFund.Active(u) && TraderFund.Balance(u) >= cost + cash)

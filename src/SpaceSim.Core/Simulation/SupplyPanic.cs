@@ -255,6 +255,7 @@ public static class SupplyPanic
         }
         var id = u.NewStationId();
         var station = StationFactory.Create(u, id, type, $"{type.Name} {sector.Name.Split(' ').Last()} {id.Value}", sector.Id, spot.Value, owner);
+        ConstructionRules.ClearRocks(u, sector, station.Position, station.Radius);   // Felsräumung
         station.Credits = ConstructionRules.NewStationCredits;
         station.Panic = true;
         u.AddStation(station);

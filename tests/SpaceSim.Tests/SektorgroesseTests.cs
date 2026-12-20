@@ -8,7 +8,7 @@ using SpaceSim.Core.Simulation;
 namespace SpaceSim.Tests;
 
 /// <summary>
-/// Sektorgröße (Runde nach der Stationsabstand-Runde; Nutzerentscheidung „Kleiner: Spanne 4–11“, ≈ ×1,5): jeder Sektor hat einen eigenen, festen Maßstab in <see cref="SectorScales.Min"/>…<see cref="SectorScales.Max2"/>
+/// Sektorgröße (Runde nach der Stationsabstand-Runde; Nutzerentscheidung „Sektoren größer: Spanne 6–16“; die Werte der Spanne 4–11 einmal ×1,5 genommen): jeder Sektor hat einen eigenen, festen Maßstab in <see cref="SectorScales.Min"/>…<see cref="SectorScales.Max2"/>
 /// (Runde 44: 3–8). Die Standardwelt hat die Werte einmal ausgewürfelt in der Weltdatei; das Zufallsuniversum würfelt sie je Welt aus dem Seed.
 /// Ausgleich der Wirtschaft nur über Kapazität/Puffer/Zeitfenster/Flottengrenzen (Tempo gleich) — Werte siehe default-world.json und docs/STATIONEN.md.
 /// </summary>
@@ -73,7 +73,7 @@ public class SektorgroesseTests
             Assert.InRange(sd.Scale, SectorScales.Min, SectorScales.Max2);
         Assert.True(def.Sectors.Select(s => s.Scale).Distinct().Count() >= def.Sectors.Count - 1);   // praktisch alle verschieden (Wurf mit einer Nachkommastelle: Aurelia und Abgrund beide 4,2)
         float mean = def.Sectors.Average(s => s.Scale);
-        Assert.InRange(mean, 6.5f, 8.5f);   // etwa ×1,5 gegenüber dem Mittelwert 4,9 der Runde 44
+        Assert.InRange(mean, 9.5f, 12f);   // etwa ×1,5 gegenüber dem Mittelwert 7,0 der Spanne 4–11
         // Die Spanne wird auch genutzt: kleinster und größter Sektor liegen weit auseinander
         Assert.True(def.Sectors.Max(s => s.Scale) - def.Sectors.Min(s => s.Scale) > 5f);
         // gegenüber Runde 44 im Mittel mindestens ×1,3
@@ -83,9 +83,9 @@ public class SektorgroesseTests
     [Fact]
     public void Standardwelt_WuerfelProtokoll_Reproduzierbar()
     {
-        // Dokumentiert in SectorScales: Python random.Random(4411).uniform(4, 11), eine Nachkommastelle, in Sektorreihenfolge — hier mit dem
-        // festen Ergebnis geprüft (der Wurf selbst ist ein einmaliges Werkzeug, keine Laufzeitregel).
-        var erwartet = new[] { 4.9f, 8.6f, 7.3f, 5.1f, 9.5f, 5.3f, 10.0f, 4.2f, 10.4f, 6.9f, 4.2f, 9.7f };
+        // Dokumentiert in SectorScales: Python random.Random(4411).uniform(4, 11), eine Nachkommastelle, in Sektorreihenfolge, dann ×1,5
+        // (Runde „Sektoren größer“) — hier mit dem festen Ergebnis geprüft (der Wurf selbst ist ein einmaliges Werkzeug, keine Laufzeitregel).
+        var erwartet = new[] { 7.4f, 12.9f, 10.9f, 7.6f, 14.2f, 7.9f, 15.0f, 6.3f, 15.6f, 10.4f, 6.3f, 14.5f };
         Assert.Equal(erwartet, NeueWelt().Sectors.OrderBy(s => s.Id).Select(s => s.Scale).ToArray());
     }
 
@@ -165,6 +165,7 @@ public class SektorgroesseTests
         TestWorlds.RevertWaterStart(def); AbweichendeAusruestungTests.RevertShipVariants(def); FahrgastLinienTests.RevertPassengers(def);
         SpalterNahTests.RevertSplitRange(def); RegierungsunterhaltTests.RevertWelleS(def); BaustellenAndockTests.RevertSiteNoDock(def);
         Fehlerrunde2Tests.RevertFehlerrunde2(def);
+        FelsRaeumungTests.RevertFelsRaeumung(def);
         var u = WorldBuilder.Build(def);
         new SimulationRunner().Run(u, 20000);
         Assert.Equal(0x0688B23C048BF5EFUL, SpaceSim.Core.Diagnostics.UniverseHash.Compute(u));
