@@ -1,31 +1,88 @@
 namespace SpaceSim.Core.Model;
 
-/// <summary>Deterministischer, seedbarer Zufallsgenerator (SplitMix64) für reproduzierbare Abläufe in Simulation, Werkzeugen und Tests.</summary>
+/// <summary>
+/// Deterministischer, seedbarer Zufallsgenerator mit exakt der Sequenz von <c>new System.Random(seed)</c>
+/// (Knuths subtraktiver Generator, wie ihn .NET aus Kompatibilität beibehält). Gleicher Startwert ⇒ gleiche Folge.
+/// </summary>
 public sealed class SeededRandom
 {
-    ulong _s;
+    const int Big = int.MaxValue;
+    readonly int[] _seedArray = new int[56];
+    int _inext;
+    int _inextp;
 
-    /// <summary>Neuer Generator mit Startwert <paramref name="seed"/> (gleicher Startwert ⇒ gleiche Folge).</summary>
-    public SeededRandom(int seed) => _s = (ulong)unchecked((uint)seed) * 0x9E3779B97F4A7C15UL + 0x123456789ABCDEFUL;
-
-    ulong NextU64()
+    /// <summary>Neuer Generator mit Startwert <paramref name="seed"/>.</summary>
+    public SeededRandom(int seed)
     {
-        _s += 0x9E3779B97F4A7C15UL;
-        ulong z = _s;
-        z = (z ^ (z >> 30)) * 0xBF58476D1CE4E5B9UL;
-        z = (z ^ (z >> 27)) * 0x94D049BB133111EBUL;
-        return z ^ (z >> 31);
+        int subtraction = seed == int.MinValue ? int.MaxValue : Math.Abs(seed);
+        int mj = 161803398 - subtraction;   // Magische Zahl aus dem Goldenen Schnitt
+        _seedArray[55] = mj;
+        int mk = 1;
+        int ii = 0;
+        for (int i = 1; i < 55; i++)
+        {
+            if ((ii += 21) >= 55) ii -= 55;
+            _seedArray[ii] = mk;
+            mk = mj - mk;
+            if (mk < 0) mk += Big;
+            mj = _seedArray[ii];
+        }
+        for (int k = 1; k < 5; k++)
+        {
+            for (int i = 1; i < 56; i++)
+            {
+                int n = i + 30;
+                if (n >= 55) n -= 55;
+                _seedArray[i] -= _seedArray[1 + n];
+                if (_seedArray[i] < 0) _seedArray[i] += Big;
+            }
+        }
+        _inext = 0;
+        _inextp = 21;
+    }
+
+    int InternalSample()
+    {
+        int locINext = _inext;
+        if (++locINext >= 56) locINext = 1;
+        int locINextp = _inextp;
+        if (++locINextp >= 56) locINextp = 1;
+        int retVal = _seedArray[locINext] - _seedArray[locINextp];
+        if (retVal == Big) retVal--;
+        if (retVal < 0) retVal += Big;
+        _seedArray[locINext] = retVal;
+        _inext = locINext;
+        _inextp = locINextp;
+        return retVal;
+    }
+
+    double Sample() => InternalSample() * (1.0 / Big);
+
+    double GetSampleForLargeRange()
+    {
+        int result = InternalSample();
+        if (InternalSample() % 2 == 0) result = -result;
+        double d = result;
+        d += Big - 1;
+        d /= 2u * Big - 1;
+        return d;
     }
 
     /// <summary>Ganze Zahl in [0, <paramref name="maxExclusive"/>).</summary>
-    public int Next(int maxExclusive) => (int)(NextU64() % (ulong)maxExclusive);
+    public int Next(int maxExclusive) => (int)(Sample() * maxExclusive);
 
     /// <summary>Ganze Zahl in [<paramref name="minInclusive"/>, <paramref name="maxExclusive"/>).</summary>
-    public int Next(int minInclusive, int maxExclusive) => minInclusive + (int)(NextU64() % (ulong)(maxExclusive - minInclusive));
+    public int Next(int minInclusive, int maxExclusive)
+    {
+        long range = (long)maxExclusive - minInclusive;
+        return range <= int.MaxValue
+            ? (int)(Sample() * range) + minInclusive
+            : (int)((long)(GetSampleForLargeRange() * range) + minInclusive);
+    }
 
     /// <summary>Kommazahl in [0, 1).</summary>
-    public double NextDouble() => (NextU64() >> 11) * (1.0 / (1UL << 53));
+    public double NextDouble() => Sample();
 
     /// <summary>Kommazahl (float) in [0, 1).</summary>
-    public float NextSingle() => (NextU64() >> 40) * (1f / (1UL << 24));
+    public float NextSingle() => (float)Sample();
 }
