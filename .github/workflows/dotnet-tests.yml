@@ -1,0 +1,32 @@
+name: .NET-Tests
+
+# Die gepinnten Hash- und Gleichgewichtstests liefen bisher in keinem CI-Workflow
+# (nur Builds: android-apk, Sonar). Dieser Workflow fuehrt die volle Testsuite aus.
+on:
+  push:
+    branches:
+      - main
+      - devel
+      - "vibe/**"
+  pull_request:
+  workflow_dispatch:
+
+concurrency:
+  group: tests-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  tests:
+    permissions:
+      contents: read
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-dotnet@v4
+        with:
+          dotnet-version: "10.0.x"
+
+      # Laut CLAUDE.md ~6-7 Minuten (lange deterministische Laeufe und Flotten-/Handelsketten-Messungen)
+      - name: dotnet test
+        run: dotnet test -c Debug --blame-hang-timeout 20m
