@@ -127,6 +127,7 @@ public partial class SelfTest
 				Check(AttackVerdict.Lines(u, band)[0].Contains("straflos") && AttackVerdict.Lines(u, band)[0].Contains("Banditen"), $"WR: Zeile Bande ({AttackVerdict.Lines(u, band)[0]})");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

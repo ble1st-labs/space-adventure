@@ -81,6 +81,7 @@ public partial class SelfTest
 				Check(CapitalOrders.InfoLine(u, u.Stations[_ceYard]) is null, "WE: nach der Fertigstellung kein Auftrag mehr an der Werft");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

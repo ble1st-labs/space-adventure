@@ -174,6 +174,7 @@ public partial class SelfTest
 			}
 			case 101:
 				return true;
+			default: break;
 		}
 		return false;
 	}

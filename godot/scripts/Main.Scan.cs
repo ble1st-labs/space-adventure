@@ -93,6 +93,7 @@ public partial class Main
 				var w = u.Wrecks.FirstOrDefault(x => x.Id == c.Id);
 				if (w is not null) { SelectTarget(new NavTarget(u.PlayerSector, w.Position, c.Name, 12f), null, quiet: true); _hud.Toast($"Ziel: {c.Name} · {c.Info}"); }
 				break;
+			default: break;
 		}
 	}
 

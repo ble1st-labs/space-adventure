@@ -62,6 +62,7 @@ public partial class Main
 			case CarrierFightersLost fl when fl.Count > 0 && (fl.Carrier == u.PlayerShip || fl.Carrier == LastCarrierId):
 				_hud.Alert($"Mit dem Träger gingen {fl.Count} Bordjäger im Hangar verloren.", 6f);
 				return true;
+			default: break;
 		}
 		return false;
 	}

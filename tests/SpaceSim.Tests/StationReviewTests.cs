@@ -139,6 +139,7 @@ public class StationReviewTests
             case "abklingzeit": u.LastStationRetireTick = u.Tick - u.Rules.RetireCooldownTicks + 100; break;
             case "kritisch": u.RemoveStation(TitanWorksDelta, "test"); u.Rules.MaxStations -= 1; break;   // letzte Titanhütte
             case "regel_aus": u.Rules.StationRetireActive = false; break;
+            default: break;
         }
         var ev = Capture(u);
         Lifecycle(u);

@@ -111,6 +111,7 @@ public partial class SelfTest
 				Check(LawfulTarget.IsCrime(u, trader.Sector, trader.Owner), "Polizei: Angriff auf rechtschaffenen Händler bleibt Verbrechen");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

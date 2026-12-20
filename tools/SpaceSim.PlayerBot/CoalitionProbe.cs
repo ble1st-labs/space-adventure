@@ -29,6 +29,7 @@ public sealed class CoalitionProbe
             case CoalitionDissolved d: Dissolved++; Log.Add($"[{_u.Tick}] {d.Message}"); break;
             case CoalitionWarDeclared w: JointWars++; Log.Add($"[{_u.Tick}] {w.Message}"); break;
             case CoalitionJoinedWar j: Joins++; Log.Add($"[{_u.Tick}] {j.Message}"); break;
+            default: break;
         }
     }
 

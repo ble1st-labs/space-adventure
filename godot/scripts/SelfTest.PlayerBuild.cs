@@ -154,6 +154,7 @@ public partial class SelfTest
 				Check(site is not null && _m.TestView.StationModelNodes().Any(n => n.Id == site.Id), "Bauen: Baustelle in der Sektoransicht");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

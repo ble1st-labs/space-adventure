@@ -77,6 +77,7 @@ public partial class SelfTest
 				_r33Step = 0;
 				return false;
 			}
+			default: break;
 		}
 		// Faktoren 1,3 und 1,15 (je ein Block ab Bild 30 und 70), danach Safe Area
 		if (f is 30 or 70)

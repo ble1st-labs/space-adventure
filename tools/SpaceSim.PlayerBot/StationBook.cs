@@ -27,6 +27,7 @@ public sealed class StationBook
                 case MineDelivered m when _r.TryGetValue(m.To, out var r): r.InUnits += m.Amount; r.InValue += m.Revenue; break;
                 case PlayerSold s when _r.TryGetValue(s.Station, out var r): r.InUnits += s.Units; r.InValue += s.Revenue; break;
                 case GoodsExported g when _r.TryGetValue(g.Station, out var r): r.Exported += g.Amount; break;
+                default: break;
             }
         };
     }

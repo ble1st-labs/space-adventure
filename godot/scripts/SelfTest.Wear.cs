@@ -67,6 +67,7 @@ public partial class SelfTest
 				_m.TestCloseCommand();
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

@@ -88,6 +88,7 @@ public static class TutorialRules
             case TutorialChecks.Mine: return (stats?.OreMined ?? 0) - s.BaseOre >= MathF.Max(1f, step.Amount) - 1e-6;
             case TutorialChecks.Command: return v.CommandOpen;
             case TutorialChecks.Help: return v.HelpOpen;
+            default: break;
         }
         return false;
     }

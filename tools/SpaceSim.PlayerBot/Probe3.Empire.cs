@@ -40,6 +40,7 @@ public static class ProbeEmpire
                 case PlayerSectorTaxCollected pt: Add("Steuer fremde Zahler", pt.Amount); break;
                 case TaxCollected tc when tc.Treasury == u.PlayerActor: Add("Steuer gesamt (inkl. eigene Stationen)", tc.Amount); break;
                 case StationCashMoved cm when u.Stations.TryGetValue(cm.Station, out var s) && s.Owner == u.PlayerActor: Add("Umbuchung Station", -cm.Amount); break;
+                default: break;
             }
         };
         float w0 = u.PlayerWallet.Credits;

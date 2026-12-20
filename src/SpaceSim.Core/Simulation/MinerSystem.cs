@@ -46,6 +46,7 @@ public sealed class MinerSystem : ISimSystem
                     }
                     break;
                 case MinePhase.Mining: Mine(u, ship); break;
+                default: break;
             }
         }
     }

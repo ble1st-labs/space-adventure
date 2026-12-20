@@ -43,6 +43,7 @@ public sealed class GasCollectorSystem : ISimSystem
                     }
                     break;
                 case MinePhase.Mining: Collect(u, ship, gas, dt); break;
+                default: break;
             }
         }
     }

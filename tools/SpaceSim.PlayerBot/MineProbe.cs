@@ -27,6 +27,7 @@ static class MineProbe
                 case MineDelivered md: mineRev += md.Revenue; deliveries++; break;
                 case TradeCompleted tc: tradeRev += tc.Revenue; break;
                 case GoodsExported ge: { var k = u.Goods[ge.Good].Name; exp[k] = exp.GetValueOrDefault(k) + ge.Amount; break; }
+                default: break;
             }
         };
         var runner = new SimulationRunner();

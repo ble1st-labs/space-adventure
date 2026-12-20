@@ -97,6 +97,7 @@ public partial class SelfTest
 				_anOre = 0f;
 				_m.TestStartMining();
 				return false;
+			default: break;
 		}
 		if (_anOffAt < 0 && f > 452 && f < 2500)
 		{
@@ -159,6 +160,7 @@ public partial class SelfTest
 						if (!_m.HudRef.Flight.TestBayLineFits(place, d, "Raketen")) bad.Add(place + " / " + d);
 				Check(bad.Count == 0, $"alle Schachttexte passen ({string.Join(", ", bad)})");
 				return true;
+			default: break;
 		}
 		return false;
 	}

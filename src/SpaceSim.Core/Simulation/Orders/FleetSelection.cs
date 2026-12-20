@@ -173,6 +173,7 @@ public static class FleetSelection
             case CommandKinds.Tow:   // Abschleppen (15b): Ziele des Anführers; Schiffe ohne Strahl lehnen den Befehl einzeln ab (Gründe in der Ergebniszeile)
                 foreach (var t in FleetTargets.Tow(u, selection.FirstOrDefault(s => s.Stats.TractorRange > 0f) ?? lead)) options.Add(new(t.Label, t.Sub, t.Command));
                 break;
+            default: break;
         }
         return options;
     }

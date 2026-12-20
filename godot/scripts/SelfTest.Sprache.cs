@@ -86,6 +86,7 @@ public partial class SelfTest
 				Check(System.Math.Abs(_m.Session.U.PlayerWallet.Credits - _spCredits) < 1e6, "SP: Kasse von der Sprache unberührt");
 				LanguageSettings.Set(_spStart);   // Ausgangslage wiederherstellen (bei --lang=en bleibt es Englisch)
 				return true;
+			default: break;
 		}
 		return false;
 	}

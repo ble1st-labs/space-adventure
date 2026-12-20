@@ -56,6 +56,7 @@ public sealed class NavyProbe
                 _lostByModel[m] = _lostByModel.GetValueOrDefault(m) + 1;
                 E($"Spielerschiff zerstört: {m} #{sd.Ship.Value} ({sd.Detail}) in S{sd.Sector.Value}");
                 break;
+            default: break;
         }
     }
     public void OnTick()

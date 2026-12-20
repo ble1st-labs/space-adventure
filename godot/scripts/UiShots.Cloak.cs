@@ -36,6 +36,7 @@ public partial class UiShots
 			}
 			case 600_106: _m.TestSetCam(150f, 32f, 16f); _stage = 600_107; _wait = 10; break;
 			case 600_107: GD.Print($"[ui-shots] Durchsicht {_m.TestPlayerTransparency:0.00} cloaked={u.Ships[u.PlayerShip].Cloaked}"); Capture("99b-mit-tarnung.png"); _stage = 999_999; _wait = 5; break;
+			default: break;
 		}
 	}
 }

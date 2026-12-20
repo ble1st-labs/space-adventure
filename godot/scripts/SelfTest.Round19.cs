@@ -85,6 +85,7 @@ public partial class SelfTest
 				Check(!_m.HudRef.TestAlertRect.Intersects(_m.HudRef.Flight.ReverseLabelRect), $"Warnkasten überdeckt „RÜCK · max 20 %“ nicht ({_m.HudRef.TestAlertRect} / {_m.HudRef.Flight.ReverseLabelRect})");
 				_m.HudRef.HideAlert();
 				return true;
+			default: break;
 		}
 		return false;
 	}

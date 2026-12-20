@@ -78,6 +78,7 @@ public sealed class H2Measure
                     var dk = (d.Faction.Value, U.Tick / Math.Max(1, U.Rules.DayTicks)); _donDay[dk] = _donDay.GetValueOrDefault(dk) + 1;
                     break;
                 }
+            default: break;
         }
         if (e is StandingChanged st && Math.Abs(st.To - st.From) > 0f)
         {

@@ -311,6 +311,7 @@ public class OpenPointsTests
                     Add(cs.Holder, -cs.Amount); break;   // Kauf über die gewichtete Ziehung (FleetSystem.Expand) bucht nur die Ziehung
                 case ShipRetired { ToOwner: true } sr: Add(sr.Owner, sr.Credits); break;
                 case ConstructionAbandoned ab when u.Stations.TryGetValue(ab.Site, out var st) && st.Site is { InvestorActor: > 0 } bs: Add(new ActorId(bs.InvestorActor), ab.Refund); break;
+                default: break;
             }
         };
         new SimulationRunner().Run(u, 20_000);

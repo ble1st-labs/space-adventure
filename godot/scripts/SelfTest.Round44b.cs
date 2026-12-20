@@ -228,6 +228,7 @@ public partial class SelfTest
 				if (t > 70 + 60 * 40) { Check(false, $"R44g: Auto-Mining im Zeitraffer verankerte nicht (Kontakt {_m.TestContactState}, Anker {me.AnchorRock}, Status {_m.TestMinerStatus})"); _m.TestSetFast(false); return true; }
 				return false;
 			}
+			default: break;
 		}
 		return true;
 	}

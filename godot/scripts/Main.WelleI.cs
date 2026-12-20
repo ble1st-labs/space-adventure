@@ -29,6 +29,7 @@ public partial class Main
 				TestWelleIText = sb.Message;
 				_hud.Toast(sb.Message, 5f);
 				return true;
+			default: break;
 		}
 		return false;
 	}

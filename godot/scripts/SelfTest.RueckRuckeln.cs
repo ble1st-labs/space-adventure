@@ -40,6 +40,7 @@ public partial class SelfTest
 				_m.TestNoChaseFix = true; _rrDir = 0; _rrLast = _m.TestChaseFocus.Focus;
 				return false;
 			}
+			default: break;
 		}
 		if (f > 40 && f <= 160) Track(ref _rrFlipsOld, false);
 		if (f == 170) { _m.TestNoChaseFix = false; _rrDir = 0; _rrLast = _m.TestChaseFocus.Focus; }

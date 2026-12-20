@@ -180,6 +180,7 @@ public sealed partial class PreviewIcon : Control
 			case Shape.Wormhole: DrawDashedLine(new Vector2(2, c.Y), new Vector2(Size.X - 2, c.Y), UniversePreviewMap.WormColor, 2f, 4f); break;
 			case Shape.Nebula: UniversePreviewMap.NebulaHalo(this, c, r); DrawCircle(c, r, Color.FromHtml(FactionPalette.Unowned)); DrawCircle(c + new Vector2(r * 0.7f, r * 0.7f), 3f, new Color(0.55f, 0.85f, 1f)); break;
 			case Shape.Swatch: DrawCircle(c, r, Tint); break;
+			default: break;
 		}
 	}
 }

@@ -114,6 +114,7 @@ public sealed class EscortMission : IMissionType
             case ShipRemoved sr when sr.Ship == EscortOf(m):
                 MissionRules.Fail(u, m, sr.Reason == "destroyed" ? "Schützling zerstört" : "Schützling verschwunden");
                 break;
+            default: break;
         }
     }
 

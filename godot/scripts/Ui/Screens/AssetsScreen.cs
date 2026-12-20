@@ -77,6 +77,7 @@ public sealed partial class AssetsScreen : CommandScreen, ISessionScreen
 			case "stations": BuildStations(inner, u); break;   // eigene Stationen: Kasse, Lager, Produktion, Umbuchung
 			case "contracts": EmptyTab(inner, "Du besitzt noch keine Verträge."); break;
 			case "storage": EmptyTab(inner, "Du besitzt noch kein Lager."); break;
+			default: break;
 		}
 
 		// ── Detailfenster eines Schiffs (Overlay) ──

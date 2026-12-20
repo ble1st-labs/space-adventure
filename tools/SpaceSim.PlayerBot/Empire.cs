@@ -564,6 +564,7 @@ public sealed partial class Empire
             case WarState.Marching:
             case WarState.Siege:
                 return Campaign(mil);
+            default: break;
         }
         return false;
     }

@@ -64,6 +64,7 @@ public partial class SelfTest
 				Check(Commands.Commanded(u, u.PlayerActor) <= 2, $"WH2: nach 200 Takten weiter in der Grenze ({Commands.Commanded(u, u.PlayerActor)})");
 				return true;
 			}
+			default: break;
 		}
 		return f > 16;
 	}

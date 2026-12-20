@@ -103,6 +103,7 @@ public partial class SelfTest
 				Check(fl.TestGroupSub(Group("Sprung")).StartsWith("lädt"), $"SP: Taste zeigt „lädt“ ({fl.TestGroupSub(Group("Sprung"))})");
 				_m.TestSetFast(true);   // Zeitraffer: 15 s Laden in 1,5 s
 				return false;
+			default: break;
 		}
 		if (f > 42 && _jcJumpFrame < 0)
 		{

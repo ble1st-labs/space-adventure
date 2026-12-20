@@ -165,6 +165,7 @@ public partial class SelfTest
 				hud.Screens.Current?.Refresh();
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

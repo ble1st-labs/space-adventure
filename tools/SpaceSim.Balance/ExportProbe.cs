@@ -27,6 +27,7 @@ sealed class ExportProbe
             case MineDelivered md when u.Stations.TryGetValue(md.To, out var c) && u.Ships.TryGetValue(md.Ship, out var s):
                 Note(u, u.Goods[md.Good].Key, _minedIn.TryGetValue(md.Ship, out var ms0) ? ms0 : s.Sector, c.Sector, md.Amount, c);
                 break;
+            default: break;
         }
     };
 

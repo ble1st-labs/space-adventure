@@ -108,6 +108,7 @@ public partial class SelfTest
 				return false;
 			}
 			case 46: _m.TestCloseShipMenu(); return true;
+			default: break;
 		}
 		return false;
 	}

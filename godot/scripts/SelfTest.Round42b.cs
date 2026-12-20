@@ -169,6 +169,7 @@ public partial class SelfTest
 				_m.Session.RunTicks(2);
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

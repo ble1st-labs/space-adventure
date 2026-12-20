@@ -29,6 +29,7 @@ public partial class Main
 					? $"Deine Kasse ist im Minus — hält das an, endet der Krieg mit {u.ActorName(wb.Enemy)} wegen leerer Kasse."
 					: $"{u.ActorName(wb.Side)}: Kriegskasse unter der Rücklage — hält es an, bittet sie um Frieden.");
 				return true;
+			default: break;
 		}
 		return false;
 	}

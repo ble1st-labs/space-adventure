@@ -186,6 +186,7 @@ public partial class SelfTest
 				Check(u.Player.Treasury.Credits <= _bmCash - u.Rules.MercenaryFeePerDay + 0.5f, $"BM: Sold von der Kasse ({_bmCash:0} → {u.Player.Treasury.Credits:0})");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

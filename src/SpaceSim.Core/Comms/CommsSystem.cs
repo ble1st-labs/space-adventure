@@ -256,6 +256,7 @@ public sealed class CommsSystem : ISimSystem, ISimEventListener
             case MissionFailed mf:
                 Comms.Add(u, mf.Client, "mission_failed", new() { ["mission"] = mf.Mission.ToString(), ["reason"] = mf.Reason, ["message"] = mf.Message, ["deadline"] = DeadlineArg(u, mf.Mission) }, u.Rules.InboxMessageTicks);
                 break;
+            default: break;
         }
     }
 

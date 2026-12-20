@@ -13,6 +13,7 @@ public static class ProtoVariants
 			case 3: if (mode == "hud") { V3.Hud(root, d); } else V3.Dock(root, d); break;
 			case 4: if (mode == "hud") { V4.Hud(root, d); } else V4.Dock(root, d); break;
 			case 5: if (mode == "hud") { V5.Hud(root, d); } else V5.Dock(root, d); break;
+			default: break;
 		}
 	}
 

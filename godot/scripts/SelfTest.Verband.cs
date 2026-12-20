@@ -44,6 +44,7 @@ public partial class SelfTest
 				Check(_m.TestScreenOpen("cc.fleet"), "VB: Flotte offen");
 				Check(hud.CcFleet.TestSquadronsButton is not null, "VB: Flotte hat „Verbände & Mehrfachauswahl“");
 				return false;
+			default: break;
 		}
 		if (f == 95) { hud.HideAlert(); hud.Toast("", 0.01f); }   // eine Meldung der Vorstufe (Stationsalarm über allem) darf den Tipp nicht schlucken
 		if (f >= 96 && f < 100) { FoTap(f, 96, () => hud.CcFleet.TestSquadronsButton, "Verbände"); return false; }

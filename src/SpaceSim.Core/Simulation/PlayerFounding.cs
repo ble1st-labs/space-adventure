@@ -85,6 +85,7 @@ public static class PlayerFounding
             case GovernmentKind.SectorHq: u.Events.Publish(new PlayerSeatFounded(st.Id, st.Sector, cost)); break;
             case GovernmentKind.CompanySeat: u.Events.Publish(new CompanySeatFounded(u.PlayerActor, st.Id, st.Sector, cost)); break;
             case GovernmentKind.Office: u.Events.Publish(new OfficeFounded(u.PlayerActor, st.Id, st.Sector, cost)); break;
+            default: break;
         }
         if (SectorControl.Update(u, sec)) u.TouchAccess();
     }

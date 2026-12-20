@@ -82,6 +82,7 @@ public partial class SelfTest
 				Check(me.FlaresMissing >= 1f, "RL: ein Täuschkörper verbraucht");
 				return false;
 			}
+			default: break;
 		}
 		if (f > 26 && f < 400)
 		{

@@ -293,6 +293,7 @@ public class Runde42bTests
                             Assert.True(st.Market.Count > 0, "Eskorte an Handels-/Produktionsstation (Markt)");
                             if (!BountyMission.IsOfferStation(u, st)) escortAtTrade = true;
                             break;
+                        default: break;
                     }
                 }
                 Run(u, 100);

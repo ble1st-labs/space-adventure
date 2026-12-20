@@ -72,6 +72,7 @@ public partial class SelfTest
 				u.Player.Treasury.Credits = 5_000_000f;
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

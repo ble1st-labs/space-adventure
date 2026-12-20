@@ -759,6 +759,7 @@ public class Phase26Tests
                 case TradeCompleted tc: revenue += tc.Revenue; break;
                 case MineDelivered md: revenue += md.Revenue; break;
                 case ShipRepaired: repairs++; break;
+                default: break;
             }
         };
         var runner = new SimulationRunner();

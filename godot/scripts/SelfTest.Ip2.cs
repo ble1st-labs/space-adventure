@@ -123,6 +123,7 @@ public partial class SelfTest
 			case 86:
 				Check(u.Player.Name == "Sternenbund" && u.Player.Tag == "SB7", $"IP: Fraktion umbenannt ({u.Player.Name} [{u.Player.Tag}]; {hud.CcMyFaction.TestRenameMessage})");
 				return true;
+			default: break;
 		}
 		return false;
 	}

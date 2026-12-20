@@ -60,6 +60,7 @@ public sealed class CleanupMeasure
                 case SeatRelocated s: { Reseats++; SeatPaid += s.Paid; SeatWaived += s.Waived; SeatsPerFaction[s.Faction.Value] = SeatsPerFaction.GetValueOrDefault(s.Faction.Value) + 1; _ev.WriteLine($"{U.Tick};neues_hq;{s.Faction.Value};{U.Sectors[s.Sector].Name};{s.Station.Value};Notsitz;{s.Paid:0};{s.Waived:0}"); break; }
                 case StationDeparted d when U.StationTypes.TryGetValue(d.TypeKey, out var t) && t.Government is GovernmentKind.Headquarters or GovernmentKind.CompanySeat:
                     _ev.WriteLine($"{U.Tick};abgang;{d.Owner.Value};{U.Sectors[d.Sector].Name};{d.Station.Value} {d.Name};{d.Reason}/{d.Detail};;"); break;
+                default: break;
             }
         };
     }

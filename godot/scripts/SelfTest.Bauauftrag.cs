@@ -116,6 +116,7 @@ public partial class SelfTest
 				Check(PlayerShipOrders.Of(u).Count == 0, "BO: Auftrag erledigt");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

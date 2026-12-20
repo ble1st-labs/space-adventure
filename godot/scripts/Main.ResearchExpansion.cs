@@ -22,6 +22,7 @@ public partial class Main
 				TestResearchText = $"{u.ActorName(new SpaceSim.Core.Model.ActorId(r.Faction.Value))} hat die letzte Forschungsstation verloren — {p2.Name} fällt um {r.Lost:0} FP zurück.";
 				_hud.Info(TestResearchText);
 				return true;
+			default: break;
 		}
 		return false;
 	}

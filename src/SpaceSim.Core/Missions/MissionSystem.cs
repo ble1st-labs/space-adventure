@@ -556,6 +556,7 @@ public sealed class MissionSystem : ISimSystem, ISimEventListener
                     break;
                 case TraderBought tb when !(u.Ships.TryGetValue(tb.Ship, out var ts) && ts.Owner == u.PlayerActor):
                     continue;   // nur Käufe eigener Flottenschiffe zählen (wie Runde 41)
+                default: break;
             }
             t.OnEvent(u, m, e);
         }

@@ -59,6 +59,7 @@ public partial class SelfTest
 				Check(PlayerFuel.ThrottleCap(u, me) >= 1f, "RS: danach wieder volles Tempo");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

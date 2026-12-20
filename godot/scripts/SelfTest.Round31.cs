@@ -142,6 +142,7 @@ public partial class SelfTest
 				Check(UiScale.Factor == 1f && root.ContentScaleFactor == 1f, $"UI-Größe: zurück auf Faktor 1 ({root.ContentScaleFactor})");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

@@ -135,6 +135,7 @@ public partial class SelfTest
 				_m.TestCloseCommand();
 				if (_m.TestDocked) _m.TestUndock();
 				return true;
+			default: break;
 		}
 		return false;
 	}

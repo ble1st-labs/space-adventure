@@ -94,6 +94,7 @@ public partial class SelfTest
 				if (pe is not null) pe.DueTick = u.Tick;   // Überfall jetzt
 				return false;
 			}
+			default: break;
 		}
 		if (f > 72 && _kmFightFrame < 0)
 		{
@@ -213,6 +214,7 @@ public partial class SelfTest
 				Check(_m.Player.CollisionRadius <= Mathf.Max(Collision.ShipRadius, ShipModels.ScaleOf(me.ModelKey) * 0.6f) + 0.01f, $"Hitbox: Spieler-Kollisionskreis nicht größer als vorher ({_m.Player.CollisionRadius:0.0})");
 				return false;
 			}
+			default: break;
 		}
 		if (h < 50) return false;
 		// ── Teil 3: angedockt ruhige Kamera ──
@@ -293,6 +295,7 @@ public partial class SelfTest
 				Check(!_m.TestScreenOpen("ship.menu"), "Regal „Inventar“: Zurück führt in den Flug");
 				GetWindow().Size = new Vector2I(1280, 720);
 				return true;
+			default: break;
 		}
 		return false;
 	}

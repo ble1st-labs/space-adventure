@@ -45,6 +45,7 @@ public partial class GfxShots
 			case 350: _m.TestSetCam(30f, 55f, 120f); return;
 			case 400: Capture("a05-guertel-oben.png"); Measure("Gürtel", 40); return;
 			case 450: _m.TestMenu("new:mining"); return;
+			default: break;
 		}
 		if (_frame < 470) return;
 		// KI-Schürfer: warten, bis beide verankert sind (Core-Zustand „gehalten“), dann Nahaufnahmen

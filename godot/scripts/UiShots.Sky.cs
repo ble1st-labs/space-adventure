@@ -73,6 +73,7 @@ public partial class UiShots
 			case 599_033: SkyCapture(F("rueck-sehrflach"), sec); _m.TestCameraAction("cam_reset"); _stage = 599_014; _wait = 5; return;
 			case 599_014: _m.TestCameraAction("cam_free"); _m.TestSetCam(0f, 30f, 140f); _stage = 599_015; _wait = 20; return;
 			case 599_015: SkyCapture(F("weit"), sec); _skyIdx++; _stage = 599_010; _wait = 5; return;
+			default: break;
 		}
 	}
 

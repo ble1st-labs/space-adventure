@@ -141,6 +141,7 @@ public partial class SelfTest
 				Check(hud.CcFactions.TestFirmSeat.StartsWith("Firmensitz:") && hud.CcFactions.TestFirmSeat.Contains("1 Büro"), $"FS: Fraktionen-Detail nennt Sitz und Büro ({hud.CcFactions.TestFirmSeat})");
 				_m.TestCloseCommand();
 				return true;
+			default: break;
 		}
 		return false;
 	}

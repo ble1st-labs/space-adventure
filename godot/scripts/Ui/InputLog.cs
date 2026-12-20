@@ -155,6 +155,7 @@ public partial class InputLogNode : Node
 			case InputEventJoypadButton jb:
 				InputLog.Log($"gamepad Taste {jb.ButtonIndex} {(jb.Pressed ? "AB" : "AUF")} geraetId {jb.Device}");
 				break;
+			default: break;
 		}
 	}
 

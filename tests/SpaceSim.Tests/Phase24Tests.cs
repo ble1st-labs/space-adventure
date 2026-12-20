@@ -630,6 +630,7 @@ public class Phase24Tests
                 case EncounterEnded ee: ended++; shots += ee.Shots; break;
                 case CombatExited { Exit: CombatExit.Destroyed } cx: destroyedInCombat.Add(cx.Ship); break;
                 case ShipDeparted { Reason: DepartureReason.Destroyed } sd: departedDestroyed.Add(sd.Ship); break;
+                default: break;
             }
         };
         var runner = new SimulationRunner();

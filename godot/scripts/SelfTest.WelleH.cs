@@ -84,6 +84,7 @@ public partial class SelfTest
 			case 37:
 				Check(hud.TestAlert == "", "WH: „✕“ schließt die Alarmmeldung");
 				return true;
+			default: break;
 		}
 		return false;
 	}

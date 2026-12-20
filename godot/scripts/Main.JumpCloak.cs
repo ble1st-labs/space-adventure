@@ -78,6 +78,7 @@ public partial class Main
 			case CloakChanged cc when cc.Ship == u.PlayerShip:
 				JumpCloakMessage(cc.On ? $"Tarnung an (Tarnstärke {PlayerData.Stats.Cloak:0.#})" : cc.Reason == "off" ? "Tarnung aus" : $"Tarnung gebrochen: {Cloak.ReasonText(cc.Reason)}");
 				return true;
+			default: break;
 		}
 		return false;
 	}

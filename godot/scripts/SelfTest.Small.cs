@@ -208,6 +208,7 @@ public partial class SelfTest
 				_m.HudRef.Screens.Hide();
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

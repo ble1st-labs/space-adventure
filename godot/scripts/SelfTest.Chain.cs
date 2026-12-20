@@ -102,6 +102,7 @@ public partial class SelfTest
 					$"Stationsinfo zeigt die Exportcharge („{_m.HudRef.DockInfo.TestExport}“)");
 				_m.TestUndock();
 				return true;
+			default: break;
 		}
 		return false;
 	}

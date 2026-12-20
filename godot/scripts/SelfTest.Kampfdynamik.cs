@@ -97,6 +97,7 @@ public partial class SelfTest
 				Check(_kdMarkerSamples > 100 && meanDev < 1.5f && _kdMarkerDev < 6f, $"Kampfdynamik: Marker folgt der Bahn (Mittel {meanDev:0.00} m, höchstens {_kdMarkerDev:0.00} m)");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

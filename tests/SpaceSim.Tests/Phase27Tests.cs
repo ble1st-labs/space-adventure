@@ -586,6 +586,7 @@ public class Phase27Tests
                 case ShipDeparted sd: departed.Add(sd.Ship); break;
                 case ShipRemoved sr when !departed.Contains(sr.Ship) && sr.Reason != "dealer_stock":   // Schiffshändler: Überführung wird Vorrat (kein Abgang)
                 removedNotDeparted.Add(sr.Ship); break;
+                default: break;
             }
         };
         var runner = new SimulationRunner();

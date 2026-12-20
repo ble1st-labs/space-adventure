@@ -98,6 +98,7 @@ public partial class SelfTest
 				foreach (var e in u.PendingEncounters.Where(x => x.Target == u.PlayerShip).ToList()) u.PendingEncounters.Remove(e);
 				if (u.Fights.Of(u.PlayerShip) is { } fe && fe.Of(u.PlayerShip) is { Active: true } fp) SpaceSim.Core.Combat.Engage.Leave(u, fe, fp, CombatExit.Fled);
 				return true;
+			default: break;
 		}
 		return false;
 	}

@@ -982,6 +982,7 @@ public partial class FlightHud : Control, IScreen
 			case "comms": SetShelfOpen(false); CommsPressed?.Invoke(); break;
 			case "map": SetShelfOpen(false); MapPressed?.Invoke(); break;
 			case "cam": SetCamOpen(!_camOpen); break;
+			default: break;
 		}
 	}
 	public void SetShelfOpen(bool open)

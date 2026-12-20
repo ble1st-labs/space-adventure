@@ -30,6 +30,7 @@ public static class FinalUi2
 			case "assets": Assets(root, d); break;
 			case "asset": Assets(root, d); AssetDetail(root, d); break;
 			case "comms": Comms(root, d); break;
+			default: break;
 		}
 	}
 

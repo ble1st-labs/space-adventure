@@ -65,6 +65,7 @@ public partial class SelfTest
 				_wgWait = 0;
 				return false;
 			}
+			default: break;
 		}
 		if (f > 15 && f < 400)
 		{

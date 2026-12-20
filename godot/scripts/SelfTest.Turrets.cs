@@ -116,6 +116,7 @@ public partial class SelfTest
 				_m.TestFight.ClearTarget();
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

@@ -65,6 +65,7 @@ public sealed class Ledger
             case AmmoRearmed ar when ar.Payer == me && !ar.FromTreasury && !InBot: Add("Kosten Munition", -ar.Cost); break;
             case ShipRepaired sr when Mine(sr.Ship) && !sr.AtBase && !InBot: Add("Kosten Reparatur (Flotte)", -sr.Cost); break;
             case StationCashMoved sc when !InBot: Add("Umbuchung Station", -sc.Amount); break;
+            default: break;
         }
     }
 

@@ -156,6 +156,7 @@ public partial class SelfTest
 				if (_r20Ev is not null) u.Events.Raised -= _r20Ev.Add;
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

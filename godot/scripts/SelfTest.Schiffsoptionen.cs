@@ -116,6 +116,7 @@ public partial class SelfTest
 			case 98:
 				Check(!u.Ships[_soB].HomeChosen, "SO: „Automatisch“ nimmt die Wahl zurück");
 				return true;
+			default: break;
 		}
 		return false;
 	}

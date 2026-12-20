@@ -56,6 +56,7 @@ public partial class SelfTest
 			case 9: PressButton(cc, "Flotte", true); return false;
 			case 10: PressButton(cc, "Flotte", false); return false;
 			case 12: Check(_m.TestScreenOpen("cc.fleet"), "Welle A: Kommando → Flotte offen"); return false;
+			default: break;
 		}
 		int s0 = 14;
 		if (f >= s0 && f < s0 + 4) { FoTap(f, s0, () => FoRowButton(cc, FoRow(u, _waA)), "Schiff A"); return false; }

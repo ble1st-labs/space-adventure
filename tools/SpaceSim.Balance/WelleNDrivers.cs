@@ -73,6 +73,7 @@ sealed class WelleNStats
             case TraderFundBought: _fundBuys++; break;
             case TraderGrantPaid gp: _grants++; _grantSum += gp.Amount; break;   // Welle O (B4a)
             case StationCashMoved m when u.Stations.TryGetValue(m.Station, out var st) && st.Owner == u.PlayerActor: _operating += m.Amount; break;
+            default: break;
         }
     }
 

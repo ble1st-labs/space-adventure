@@ -76,6 +76,7 @@ for (int i = 0; i < args.Length; i++)
         case "--capfleet": Bot.CapFleet = true; break;
         case "--hunter": Hunter.On = true; break;
         case "--mix": Hunter.Mix = true; Hunter.MixAt = long.Parse(args[++i]); break;
+        default: break;
     }
 // Welle J: unbekannte Schalter abweisen (Test 5 lief mit „--dom“ unbemerkt in einen Krieg)
 {
@@ -370,6 +371,7 @@ if (Array.IndexOf(args, "--flowprobe") is var fpi && fpi >= 0)   // Test 60: War
             case GoodsExported g: { var k = u.Goods[g.Good].Name; var c = exp.GetValueOrDefault(k); exp[k] = (c.amt + g.Amount, c.rev + g.Revenue); break; }
             case ShipDeparted sd when sd.Role is ShipRole.Trader or ShipRole.Miner && sd.Reason == DepartureReason.Bankrupt: { if (sd.Role == ShipRole.Trader) { bankrupt++; } var bk = $"{sd.Role}/{(sd.Owner == u.FreeActor ? "frei" : u.Actors.TryGetValue(sd.Owner, out var bo) ? bo.Kind.ToString() : "weg")}"; bankByKind[bk] = bankByKind.GetValueOrDefault(bk) + 1; break; }
             case TraderGrantPaid gp: { grants++; grantSum += gp.Amount; var gk = u.Ships.TryGetValue(gp.Ship, out var gs) ? $"{gs.Role}/{(gs.Owner == u.FreeActor ? "frei" : u.Actors.TryGetValue(gs.Owner, out var go) ? go.Kind.ToString() : "?")}" : "?"; grantByKind[gk] = grantByKind.GetValueOrDefault(gk) + gp.Amount; break; }
+            default: break;
         }
     };
     var runner = new SimulationRunner(); runner.Run(u, n);

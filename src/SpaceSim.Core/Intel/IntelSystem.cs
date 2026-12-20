@@ -75,6 +75,7 @@ public sealed class IntelSystem : ISimSystem, ISimEventListener
             case MissionAccepted ma:
                 RevealMission(u, ma.Mission);
                 break;
+            default: break;
         }
     }
 

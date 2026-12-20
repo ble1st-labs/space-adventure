@@ -155,6 +155,7 @@ public partial class SelfTest
 				Check(yard is not null && GiantGuns.GiantDamage(u, yard, u.Modules["missile_launcher_s"]) == 0f, "Riesige Türme: Werfer unverändert");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

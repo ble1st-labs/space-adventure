@@ -99,6 +99,7 @@ public partial class GfxShots : Node
 			case 150: PlaceAtStation(0f, 22f, 30f, sunSide: false); break;
 			case 210: Capture("02-station-schattenseite.png"); break;
 			case 230: _m.TestMenu("new:combat"); break;
+			default: break;
 		}
 		if (_frame > 240 && _fightFrame < 0 && u.Fights.Of(u.PlayerShip) is not null)
 		{
@@ -117,6 +118,7 @@ public partial class GfxShots : Node
 				case 206: Capture("05-explosion-frueh.png"); break;
 				case 224: Capture("06-explosion-spaet.png"); break;
 				case 280: Finish(); break;
+				default: break;
 			}
 		}
 		if (_frame == 2400 && _fightFrame < 0) { _log.Add("kein Kampf nach 40 s"); Finish(); }

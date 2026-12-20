@@ -385,6 +385,7 @@ public class Phase22Tests
                 foreach (var st in Research.StationsOf(u, f)) st.Credits = 0f;
                 new ResearchSystem().Step(u, 1);
                 break;
+            default: break;
         }
         Assert.True(a.Treasury.Credits >= reserve - 0.01f, $"{fall}: Kasse {a.Treasury.Credits:0} unter Reserve {reserve:0}");
     }

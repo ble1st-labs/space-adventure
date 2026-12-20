@@ -32,6 +32,7 @@ public static class FleetOpsHash
                 mix(0xF118u); mix((ulong)t.Limits.Center.Value); mix((ulong)(uint)t.Limits.RadiusJumps); mixF(t.Limits.MaxBuyFactor); mixF(t.Limits.Reserve);
                 mix((ulong)t.Dest.Value); mix((ulong)t.From.Value); mix((ulong)(uint)t.Pax);
                 break;
+            default: break;
         }
     }
 }

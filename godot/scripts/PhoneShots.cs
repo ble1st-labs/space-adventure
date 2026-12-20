@@ -342,6 +342,7 @@ public partial class PhoneShots : Node
 		{
 			case 30: _m.TestMenu("new:combat"); return;   // Menüweg „Neues Spiel → Gefechtstest“ (BuildDefault ohne Seed)
 			case 150: Capture("01-warnphase.png"); return;
+			default: break;
 		}
 		if (_frame > 150 && _fightFrame < 0 && u.Fights.Of(u.PlayerShip) is not null) _fightFrame = _frame;
 		if (_fightFrame > 0)
@@ -356,6 +357,7 @@ public partial class PhoneShots : Node
 				case 94: Tap("", false); break;
 				case 120: Capture("03-nach-tipps.png"); break;
 				case 630: Capture("04-kampf-10s.png"); break;
+				default: break;
 			}
 			if (f > 630 && _endFrame < 0 && u.Fights.Of(u.PlayerShip) is null) _endFrame = _frame;
 			if (_endFrame > 0 && _frame - _endFrame == 90) Capture("05-nach-kampf.png");

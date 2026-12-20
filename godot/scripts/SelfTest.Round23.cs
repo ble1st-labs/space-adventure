@@ -126,6 +126,7 @@ public partial class SelfTest
 				Check(!a.Grow(10f).Intersects(c) && !a.Grow(10f).Intersects(ap), $"„Station angreifen“ mit Abstand zu Kontexttaste/Autopilot ({a} / {c} / {ap})");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

@@ -76,6 +76,7 @@ public partial class SelfTest
 				_m.TestUndock();
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

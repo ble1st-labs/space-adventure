@@ -38,6 +38,7 @@ public sealed class PlayerIncome
             // Welle D (1): Treibstoffkosten der eigenen Flotte (Kauf an Stationen und Notkauf) — eigene Reihe, keine Einnahme
             case FuelBought fb when Mine(fb.Ship): AddFuel(fb.Cost, false); break;
             case EmergencyRefuel er when Mine(er.Ship): AddFuel(er.Cost, true); break;
+            default: break;
         }
     }
 

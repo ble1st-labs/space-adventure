@@ -42,6 +42,7 @@ static class SiegeLoopProbe
                     durations.Add(u.Tick - t0); encStart.Remove(ee.Encounter);
                     if (shown < 140) { shown++; var en3 = u.Fights.Encounters.FirstOrDefault(f => f.Id == ee.Encounter); P($"[{u.Tick}]   Ende Enc{ee.Encounter} {ee.Outcome} Ticks {ee.Ticks} Teilnehmer: {(en3 is null ? "(weg)" : string.Join(", ", en3.Participants.Select(q => $"#{q.Ship.Value} S{q.Side} {q.Tactic} {q.Exit} aktiv {q.Active} own {q.Owner.Value} {(u.Ships.TryGetValue(q.Ship, out var qq) ? qq.ModelKey + " Rolle " + qq.Role + " Befehl " + qq.Command?.GetType().Name + " Sektor " + qq.Sector.Value + " Hülle " + (qq.Hull / qq.MaxHull).ToString("0.00") : "?")}")))} | {ee}"); }
                     break;
+                default: break;
             }
         };
         pilot.Runner.Run(u, ticks);

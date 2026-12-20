@@ -81,6 +81,7 @@ public partial class SelfTest
 				_m.TestCameraAction("cam_reset");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

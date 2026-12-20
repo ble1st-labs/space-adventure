@@ -228,6 +228,7 @@ public class ExportPlanetTests
                     if (u.Stations.TryGetValue(t.From, out var from) && !from.Produces(t.Good) && !BlackMarketNpc.IsFenceType(u, from)) fromNonProducer++;   // Hehlerware gesetzloser Händler (Schwarzmarkt NPC) zählt nicht als ehrlicher Einkauf
                     break;
                 case GoodsExported x: exportedBatches++; exportPaid += x.Paid; exportRevenue += x.Revenue; break;
+                default: break;
             }
         };
         var runner = new SimulationRunner();

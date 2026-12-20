@@ -407,6 +407,7 @@ public sealed partial class FleetScreen : CommandScreen, ISessionScreen
 				TestConvoyButton = go;
 				return y + 86f;
 			}
+			default: break;
 		}
 		var scroll = At(det, new KitScroll { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled, MouseFilter = MouseFilterEnum.Pass }, 14, y, 596, 124);
 		var grid = new GridContainer { Columns = 3, MouseFilter = MouseFilterEnum.Ignore };

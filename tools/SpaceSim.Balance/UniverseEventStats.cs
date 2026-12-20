@@ -26,6 +26,7 @@ sealed class UniverseEventStats
                 if (ws.ByNpc) { _npcUnits += ws.Units; if (ws.Module is not null) _npcModules++; } else _playerUnits += ws.Units;
                 break;
             case AsteroidDepleted ad when _rocks.Remove(ad.Asteroid): _rocksDepleted++; break;
+            default: break;
         }
     }
 

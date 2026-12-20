@@ -57,6 +57,7 @@ public static class GateModels
 		{
 			case GateState.Destroyed: return Look.Destroyed;
 			case GateState.Closed: return Look.Closed;
+			default: break;
 		}
 		if (u.Ships.TryGetValue(u.PlayerShip, out var me) && AccessInfo.ForGate(u, g, me).Denied) return Look.Denied;
 		return g.State == GateState.Restricted ? Look.Restricted : Look.Open;

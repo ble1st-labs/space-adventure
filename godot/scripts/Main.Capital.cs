@@ -33,6 +33,7 @@ public partial class Main
 				TestCapitalToast = "Schiff fertig: " + r.Text;
 				_hud.Toast(TestCapitalToast, 5f);
 				return true;
+			default: break;
 		}
 		return false;
 	}

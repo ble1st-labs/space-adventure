@@ -100,6 +100,7 @@ public partial class SelfTest
 				Check(!_m.TestTowActive, "Schlepp: Seil über der Reißlänge gerissen");
 				Check(_m.LastTowMessage.Contains("gerissen"), $"Schlepp: Meldung „{_m.LastTowMessage}“");
 				return true;
+			default: break;
 		}
 		return false;
 	}

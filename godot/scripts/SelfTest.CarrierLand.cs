@@ -60,6 +60,7 @@ public partial class SelfTest
 				Check(u.PlayerShip == _clSmall && u.Ships.ContainsKey(_clSmall), $"TL: Übernehmen — Person fliegt den Falken wieder ({u.PlayerShip.Value})");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

@@ -89,6 +89,7 @@ public partial class SelfTest
 				if (_gcEv is not null) u.Events.Raised -= _gcEv.Add;
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

@@ -117,6 +117,7 @@ public sealed class UniverseGeneratorOptions
             case "mittel": case "medium": p = UniversePreset.Mittel; return true;
             case "gross": case "groß": case "large": p = UniversePreset.Gross; return true;
             case "chaos": p = UniversePreset.Chaos; return true;
+            default: break;
         }
         p = default; return false;
     }

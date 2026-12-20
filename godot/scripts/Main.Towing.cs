@@ -174,6 +174,7 @@ public partial class Main
 				_mining.SetTow(null, null, false);
 				if (tr.Tower == _session.U.PlayerShip) { _hud.Toast(tr.Message, tr.Reason == "snapped" ? 4f : 3f); _sfx.Play(tr.Reason == "snapped" ? SfxId.Crack : SfxId.Click); }
 				return true;
+			default: break;
 		}
 		return false;
 	}

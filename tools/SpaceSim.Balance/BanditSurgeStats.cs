@@ -48,6 +48,7 @@ sealed class BanditSurgeStats
                 if (Bandits.IsEstablished(u, sf.Attacker)) _destroyedByBandits++;
                 if (Bandits.IsEstablished(u, sf.OldOwner)) _banditStationsLost++;
                 break;
+            default: break;
         }
     }
 

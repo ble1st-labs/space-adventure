@@ -70,6 +70,7 @@ public class HandelsketteTests
                 case AmmoRearmed a: ammoRearmed += a.Units; break;
                 case SpaceSim.Core.Events.MissileLaunched: missiles++; break;
                 case FuelBought fb: fuelBought[fb.Good] = fuelBought.GetValueOrDefault(fb.Good) + fb.Units; break;
+                default: break;
             }
         };
         new SimulationRunner().Run(u, 20000);

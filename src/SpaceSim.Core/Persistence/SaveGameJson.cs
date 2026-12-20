@@ -244,6 +244,7 @@ public static class SaveGameJson
                     case "chem_engine_s": fs["fuelUse"] = 0.002; break;
                     case "chem_engine_m": fs["fuelUse"] = 0.003; break;
                     case "chem_engine_s_mk2": fs["fuelUse"] = 0.0018; break;
+                    default: break;
                 }
         return root.ToJsonString();
     });

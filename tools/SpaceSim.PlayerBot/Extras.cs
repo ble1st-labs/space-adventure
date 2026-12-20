@@ -83,6 +83,7 @@ public sealed class Extras
                     case "outfitter":
                         line += $"; möglich: {offers.Count(o => o.Amount > 0)}";
                         break;
+                    default: break;
                 }
             }
             catch (Exception ex) { line += $"; AUSNAHME {ex.GetType().Name}: {ex.Message}"; }

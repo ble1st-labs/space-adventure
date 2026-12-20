@@ -21,6 +21,7 @@ public partial class Main
 				TestWelleJText = $"{SpaceSim.Core.Simulation.OrderMove.ShipName(u, fg.Ship)} folgt nicht mehr: {fg.Reason}.";
 				_hud.Toast(TestWelleJText, 5f);
 				return true;
+			default: break;
 		}
 		return false;
 	}

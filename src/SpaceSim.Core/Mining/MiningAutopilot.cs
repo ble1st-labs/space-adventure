@@ -110,6 +110,7 @@ public sealed class MiningAutopilot
                 Status = $"Verkaufe bei {buyer.Name}";
                 return none with { Nav = Navigator.ForStation(u, buyer.Id, ship.Id), DockAt = buyer.Id, Tractor = chunksNear };
             }
+            default: break;
         }
         return none;
     }

@@ -82,6 +82,7 @@ public partial class SelfTest
 				foreach (var w in u.Wars.ToList()) Wars.MakePeace(u, w, "selftest");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

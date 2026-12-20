@@ -144,6 +144,7 @@ public partial class SelfTest
 				_r43ModelIdx = -1;
 				return false;
 			}
+			default: break;
 		}
 		// Modellesung: Spieler und NPC je Modell
 		if (f > 95)

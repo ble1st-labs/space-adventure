@@ -35,6 +35,7 @@ public partial class SelfTest
 				Check(u.ShipModels.ContainsKey("pelikan") && u.ShipModels.ContainsKey("shuttle") && u.ShipClasses.ContainsKey("liner"), "PL: Pelikan, Pendler und Linienklasse im Inhalt");
 				u.Rules.PlayerRaids = false; u.PendingEncounters.Clear();
 				return false;
+			default: break;
 		}
 		// bis ein Linienschiff mit Fahrt unterwegs ist (höchstens 16000 Ticks), je Bild 1000 Ticks
 		if (f >= 7 && f < 40)

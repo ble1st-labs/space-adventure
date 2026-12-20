@@ -66,6 +66,7 @@ public partial class UiShots
 			case 597_006:
 				_m.TestMenu("cam_reset");
 				_stage = 999_999; _wait = 5; break;
+			default: break;
 		}
 	}
 }

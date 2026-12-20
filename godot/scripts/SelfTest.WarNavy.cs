@@ -39,6 +39,7 @@ public partial class SelfTest
 			case 9: PressButton(cc, "Flotte", true); return false;
 			case 10: PressButton(cc, "Flotte", false); return false;
 			case 12: Check(_m.TestScreenOpen("cc.fleet"), "Nachtrag 1c: Kommando → Flotte offen"); return false;
+			default: break;
 		}
 		// ── Liefern: M → „Liefern“ → Schalter prüfen → umschalten → Route ──
 		int s0 = 14;

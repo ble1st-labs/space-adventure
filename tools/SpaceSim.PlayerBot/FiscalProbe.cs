@@ -36,6 +36,7 @@ public sealed class FiscalProbe
                 Log.Add($"[{_u.Tick}] Büro geschlossen {_u.ActorName(c.Owner)} in {(_u.Sectors.TryGetValue(c.Sector, out var s2) ? s2.Name : "?")}: {c.Reason}");
                 break;
             case PlayerSectorTaxCollected t: TaxIn += t.Amount; break;
+            default: break;
         }
     }
 

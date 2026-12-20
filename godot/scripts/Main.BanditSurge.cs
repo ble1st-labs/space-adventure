@@ -58,6 +58,7 @@ public partial class Main
 				_hud.Info(cs.Text);
 				TestBanditSurgeText = cs.Text;
 				return true;
+			default: break;
 		}
 		return false;
 	}

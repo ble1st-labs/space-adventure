@@ -201,6 +201,7 @@ public partial class SelfTest
 				GetWindow().Size = new Vector2I(1280, 720);
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

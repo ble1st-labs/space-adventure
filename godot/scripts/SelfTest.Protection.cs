@@ -46,6 +46,7 @@ public partial class SelfTest
 				_pcArmedAt = Time.GetTicksMsec();
 				Check(Protection.Of(u, _pcUnion) is null, "PC: erster Tipp auf „Schutzvertrag schließen“ führt noch nicht aus (zwei Tipps)");
 				return false;
+			default: break;
 		}
 		return false;
 	}

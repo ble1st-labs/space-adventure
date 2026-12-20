@@ -188,6 +188,7 @@ public partial class Main
 			case Key.Q: _placeRot = PlayerBuilding.NormalizeRotation(_placeRot - 15f); UpdatePlacement(0f); return true;
 			case Key.E: _placeRot = PlayerBuilding.NormalizeRotation(_placeRot + 15f); UpdatePlacement(0f); return true;
 			case Key.Enter: case Key.KpEnter: ConfirmPlacement(); return true;
+			default: break;
 		}
 		return false;
 	}
@@ -234,6 +235,7 @@ public partial class Main
 			case ConstructionCompleted cc when u.Stations.TryGetValue(cc.Station, out var st) && st.Owner == u.PlayerActor && u.Rules.PlayerBuilding:
 				_hud.Alert($"Deine Station {st.Name} ist fertig ({u.Sectors[st.Sector].Name}). Kasse und Lager unter „Besitz“ → Stationen.", 8f);
 				return true;
+			default: break;
 		}
 		return false;
 	}

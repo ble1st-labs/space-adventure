@@ -22,6 +22,7 @@ public sealed class StationAudit
                 case StationRemoved r: _removed.Add(r.Station); break;
                 case StationOwnerChanged o: _ownerEv.Add(o.Station); OwnerEvents++;
                     _w.WriteLine($"{u.Tick};wechsel_ereignis;{o.Station.Value};{o.Name};{Sec(o.Sector)};;{o.From.Value};{o.To.Value};{o.Reason}"); break;
+                default: break;
             }
         };
         Snapshot();

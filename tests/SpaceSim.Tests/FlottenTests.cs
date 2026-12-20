@@ -497,6 +497,7 @@ public class FlottenTests
                 case ShipDeparted sd when !own.Contains(sd.Ship) && sd.Role == ShipRole.Trader:
                     if (sd.Reason == DepartureReason.Bankrupt) { run.NpcBankrupt++; } else if (sd.Reason == DepartureReason.Unprofitable) run.NpcUnprofitable++;
                     break;
+                default: break;
             }
         };
         var runner = new SimulationRunner();
@@ -517,6 +518,7 @@ public class FlottenTests
                         case TradeOrder to when (to.Buy.Value != 0 && !u.Stations.ContainsKey(to.Buy)) || !u.Stations.ContainsKey(to.Sell): run.Violations.Add($"#{id.Value} Handelsauftrag zu einer verschwundenen Station"); break;
                         case TradeOrder when s.Phase == TradePhase.Idle: run.Violations.Add($"#{id.Value} Handelsauftrag im Leerlauf"); break;
                         case MineOrder mo when mo.DeliverTo.Value != 0 && !u.Stations.ContainsKey(mo.DeliverTo): run.Violations.Add($"#{id.Value} Schürfauftrag zu einer verschwundenen Station"); break;
+                        default: break;
                     }
             }
         }

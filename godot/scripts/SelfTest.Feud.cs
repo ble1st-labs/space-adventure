@@ -134,6 +134,7 @@ public partial class SelfTest
 				u.Feuds.Clear();
 				_m.TestCloseCommand();
 				return true;
+			default: break;
 		}
 		return false;
 	}

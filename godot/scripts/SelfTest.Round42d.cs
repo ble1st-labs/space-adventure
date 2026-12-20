@@ -173,6 +173,7 @@ public partial class SelfTest
 				_m.TestSetFast(false);
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

@@ -82,6 +82,7 @@ public partial class SelfTest
 				return false;
 			}
 			case 90: return true;
+			default: break;
 		}
 		return false;
 	}

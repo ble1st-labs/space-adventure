@@ -113,6 +113,7 @@ public partial class SelfTest
 			case 9: PressButton(cc, "Flotte", true); return false;
 			case 10: PressButton(cc, "Flotte", false); return false;
 			case 12: Check(_m.TestScreenOpen("cc.fleet"), "Flottenbefehle: Kommando → Flotte offen"); return false;
+			default: break;
 		}
 		// ── Angreifen: Schiff A → „Angreifen“ → Ziel T (drei Tipps) ──
 		int s0 = 14;

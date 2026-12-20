@@ -20,6 +20,7 @@ static class TreasuryProbe
                 case TaxCollected t when t.Treasury == id: inc["Steuer"] = inc.GetValueOrDefault("Steuer") + t.Amount; break;
                 case TreasuryIncome ti when ti.Actor == id: inc["+" + ti.Purpose] = inc.GetValueOrDefault("+" + ti.Purpose) + ti.Amount; break;
                 case TreasuryUpkeep tu when tu.Actor == id: inc["-" + tu.Purpose] = inc.GetValueOrDefault("-" + tu.Purpose) - tu.Amount; break;
+                default: break;
             }
         };
         int members = u.Actors.Values.Count(x => x.Membership is { } m && m.Value == actor && x.Id != id);

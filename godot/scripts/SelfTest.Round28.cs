@@ -40,6 +40,7 @@ public partial class SelfTest
 				_r28I = 0;
 				return false;
 			}
+			default: break;
 		}
 		// fünf Zeilen nacheinander per echtem Tipp öffnen (Index 1, 5, 3, letzte, 0), je 40 Bilder Abstand; dazwischen laufen Ticks
 		int[] order = { 1, 5, 3, _r28Goods.Count - 1, 0 };
@@ -131,6 +132,7 @@ public partial class SelfTest
 				return false;
 			}
 			case 40: _m.TestUndock(); return true;
+			default: break;
 		}
 		return false;
 	}
