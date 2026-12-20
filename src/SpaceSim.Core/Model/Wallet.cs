@@ -27,7 +27,7 @@ public sealed class Treasury : ICreditAccount
         get => _credits;
         set
         {
-            if (Journal is { } j && value != _credits) { float d = value - _credits; _credits = value; j.Moved(d, value); return; }
+            if (Journal is { } j && MathF.Abs(value - _credits) > 0f) { float d = value - _credits; _credits = value; j.Moved(d, value); return; }
             _credits = value;
         }
     }

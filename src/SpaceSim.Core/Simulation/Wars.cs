@@ -555,7 +555,7 @@ public static class Wars
                 if (route.Count < hops) { hops = route.Count; side = half; }
             }
             if (side is null) continue;
-            if (value > bestValue || (value == bestValue && hops < bestHops)) { best = side; bestValue = value; bestHops = hops; }
+            if (value > bestValue || (MathF.Abs(value - bestValue) <= 0f && hops < bestHops)) { best = side; bestValue = value; bestHops = hops; }
         }
         return best;
     }

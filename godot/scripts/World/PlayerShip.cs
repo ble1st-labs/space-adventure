@@ -153,7 +153,7 @@ public partial class PlayerShip : Node3D
 
 		bool thrust = dir.LengthSquared() > 1e-4f && Mathf.Abs(throttle) > 0.001f;
 		float turnVis = 0f;
-		if (turn != 0f)
+		if (MathF.Abs(turn) > 0f)
 		{
 			float dh = Handling.Sized ? HeadingChangeNow(turn, delta) : HeadingChange(turn, delta);
 			Heading += dh;

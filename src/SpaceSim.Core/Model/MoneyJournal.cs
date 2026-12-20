@@ -93,7 +93,7 @@ public sealed class MoneyJournal
     /// <summary>Wird vom Setter der Kasse gerufen.</summary>
     public void Moved(float amount, float balanceAfter)
     {
-        if (amount == 0f || float.IsNaN(amount)) return;
+        if (MathF.Abs(amount) <= 0f || float.IsNaN(amount)) return;
         if (!Started) { Opening = balanceAfter - amount; Started = true; }
         long tick = Clock();
         var (cat, text, source) = MoneyAttribution.Resolve(amount, TraceFile is not null || TraceAll || TraceOther);

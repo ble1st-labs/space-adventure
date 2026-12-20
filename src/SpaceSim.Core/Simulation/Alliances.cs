@@ -49,7 +49,7 @@ public static class Alliances
     /// <summary>Beide Richtungen der Beziehung verschieben (mit der Spielerfraktion über <see cref="PlayerStanding.Change"/>, sonst direkt).</summary>
     public static void ChangeRelation(Universe u, FactionId a, FactionId b, float delta, string reason)
     {
-        if (delta == 0f || a == b) return;
+        if (MathF.Abs(delta) <= 0f || a == b) return;
         if (u.IsPlayerFaction(a)) { PlayerStanding.Change(u, b, delta, reason); return; }
         if (u.IsPlayerFaction(b)) { PlayerStanding.Change(u, a, delta, reason); return; }
         Relations.Set(u, a, b, Relations.Effective(u, a, b) + delta);

@@ -235,7 +235,7 @@ public static class SaveGameJson
         }
         // Erzmix nach v17: Metallasteroid 4,0 Eisen / 1,0 Titan und 65 Schürfer — im Stand v17 3,5 / 1,5 und 55
         foreach (var a in root["asteroidClasses"]?.AsArray() ?? new System.Text.Json.Nodes.JsonArray())
-            if ((string?)a?["key"] == "metal_rock" && a?["yields"] is System.Text.Json.Nodes.JsonObject ay && (float?)ay["iron_ore"] == 4.0f) { ay["iron_ore"] = 3.5; ay["titanium_ore"] = 1.5; }
+            if ((string?)a?["key"] == "metal_rock" && a?["yields"] is System.Text.Json.Nodes.JsonObject ay && (float?)ay["iron_ore"] is { } ayIron && MathF.Abs(ayIron - 4.0f) <= 0f) { ay["iron_ore"] = 3.5; ay["titanium_ore"] = 1.5; }
         if (root["rules"] is System.Text.Json.Nodes.JsonObject rm && (int?)rm["maxMiners"] == 65) rm["maxMiners"] = 55;
         foreach (var m in root["modules"]?.AsArray() ?? new System.Text.Json.Nodes.JsonArray())
             if (m?["stats"] is System.Text.Json.Nodes.JsonObject fs && fs["fuelUse"] is not null)

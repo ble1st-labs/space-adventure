@@ -393,7 +393,7 @@ public sealed class TraderSystem : ISimSystem
                     // deckte, und verloren bei jeder Fahrt Geld bis zur Pleite (Lauf M: 215 Händler-Pleiten in 144 h)
                     float upkeep = upkeepPerTick * (toBuy + toSell);
                     float score = (profit - fuelCost - risk - upkeep) / (toBuy + toSell);
-                    if (score > bestScore || (best is not null && score == bestScore && (gi_, bi, si).CompareTo((bestG, bestBi, bestSi)) < 0))
+                    if (score > bestScore || (best is not null && MathF.Abs(score - bestScore) <= 0f && (gi_, bi, si).CompareTo((bestG, bestBi, bestSi)) < 0))
                     {
                         bestScore = score; best = new TradeOrder(buy.Id, sell.Id, good.Id);
                         bestG = gi_; bestBi = bi; bestSi = si;

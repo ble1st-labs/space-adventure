@@ -318,7 +318,7 @@ public static class EndgameEconomy
     public static string Line(Universe u)
     {
         float m = Median(u);
-        return $"{TraderGrantQ.Label(u)} Median-Kasse {(m == float.MaxValue ? 0 : m):0} Cr, Fonds {TraderFund.Balance(u):0} Cr";
+        return $"{TraderGrantQ.Label(u)} Median-Kasse {(m >= float.MaxValue ? 0 : m):0} Cr, Fonds {TraderFund.Balance(u):0} Cr";
     }
 }
 

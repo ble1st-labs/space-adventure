@@ -122,7 +122,7 @@ public class WirtschaftsabwehrTests
         float shortest = float.MaxValue;
         foreach (int slot in PlayerGunnery.WeaponSlots(u, me))
             if (Gunnery.WeaponAt(u, me, slot) is { } wm && !Missiles.IsMissile(wm)) shortest = MathF.Min(shortest, wm.Stat("range"));
-        float standoff = target.Radius + MathF.Max(12f, 0.7f * (shortest == float.MaxValue ? 40f : shortest));
+        float standoff = target.Radius + MathF.Max(12f, 0.7f * (shortest >= float.MaxValue ? 40f : shortest));
         bool fell = false;
         for (int i = 0; i < maxSeconds * SimClock.TicksPerSecond; i++)
         {

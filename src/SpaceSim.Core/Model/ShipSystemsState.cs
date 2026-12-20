@@ -77,7 +77,7 @@ public sealed class ShipSystemsState
 
     /// <summary>Alles auf Standard (voll, ausgeglichen, unbeschädigt)? Dann wird nichts gespeichert.</summary>
     public bool IsDefault =>
-        ShieldMissing == 0f && ChargeMissing == 0f && AmmoMissing == 0f && MissilesMissing == 0f && Mode == PowerMode.Balanced && ShieldPauseUntil == 0 && AllIntact && Burning.Count == 0 && Heat == 0f && !HeatLocked
+        MathF.Abs(ShieldMissing) <= 0f && MathF.Abs(ChargeMissing) <= 0f && MathF.Abs(AmmoMissing) <= 0f && MathF.Abs(MissilesMissing) <= 0f && Mode == PowerMode.Balanced && ShieldPauseUntil == 0 && AllIntact && Burning.Count == 0 && Heat == 0f && !HeatLocked
         && SectorMissing is null && Focus == ShieldFocus.Balanced && TurretDelta is null;
 
     /// <summary>Alle Slots im Zustand 1?</summary>

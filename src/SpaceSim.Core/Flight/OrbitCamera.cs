@@ -191,7 +191,7 @@ public sealed class OrbitCamera
     /// <summary>Schwenken um Delta-Winkel: Yaw läuft volle 360°, Pitch wird geklemmt.</summary>
     public void Orbit(float dYawDeg, float dPitchDeg)
     {
-        if (dYawDeg != 0f && Mode == CameraMode.Free) _yawTouched = true;   // Spielereingabe: die Heck-Bindung wird beim nächsten UpdateRear neu bewertet
+        if (MathF.Abs(dYawDeg) > 0f && Mode == CameraMode.Free) _yawTouched = true;   // Spielereingabe: die Heck-Bindung wird beim nächsten UpdateRear neu bewertet
         YawDeg = Wrap360(YawDeg + dYawDeg);
         PitchDeg = Clamp(PitchDeg + dPitchDeg, MinPitchDeg, MaxPitchDeg);
     }

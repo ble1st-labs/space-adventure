@@ -1020,19 +1020,19 @@ public partial class UiCheck : Node
 			sb.Append($"{"Bildschirm",-22}");
 			foreach (var z in Sizes) sb.Append($" | {KeyOf(z),-22}");
 			sb.AppendLine();
-			foreach (var state in _results.Where(r => r.Factor == f).Select(r => r.State).Distinct())
+			foreach (var state in _results.Where(r => MathF.Abs(r.Factor - f) <= 0f).Select(r => r.State).Distinct())
 			{
 				sb.Append($"{state,-22}");
 				foreach (var z in Sizes)
 				{
-					var r = _results.FirstOrDefault(x => x.State == state && x.Key == KeyOf(z) && x.Factor == f);
+					var r = _results.FirstOrDefault(x => x.State == state && x.Key == KeyOf(z) && MathF.Abs(x.Factor - f) <= 0f);
 					sb.Append(r is null ? $" | {"–",-44}" : $" | {$"Ü{r.Overlaps} K{r.Truncated} T7 {r.Small7}/{r.Interactive} T5 {r.Small5} A{r.Outside}{(r.TextOverlaps > 0 ? $" T{r.TextOverlaps}" : "")}{(r.ClippedCount > 0 ? $" C{r.ClippedCount}" : "")}{(r.MessageCovers > 0 ? $" M{r.MessageCovers}" : "")}{(r.ShipCovered > 0 ? " S!" : "")}{(r.Content < 0 ? "" : $" B{r.Content * 100:0}%")}{(float.IsNaN(r.MinMm) ? "" : $" {r.MinMm:0.0}mm")}{(float.IsNaN(r.MinFont) ? "" : $" S{r.MinFont:0}")}{(r.Unstable ? " ?!" : "")}{(MathF.Abs(r.Effective - r.Factor) > 0.005f ? $" ({r.Effective:0.00})" : "")}",-44}");
 				}
 				sb.AppendLine();
 			}
 		}
 		sb.AppendLine("\nEinzelbefunde (Faktor 1, 2340×1080):");
-		foreach (var r in _results.Where(x => x.Factor == 1f && x.Key == "2340x1080"))
+		foreach (var r in _results.Where(x => MathF.Abs(x.Factor - 1f) <= 0f && x.Key == "2340x1080"))
 			foreach (var n in r.Notes.Take(8)) sb.AppendLine($"  {r.State}: {n}");
 		string txt = System.IO.Path.Combine(_dir, "ui-check.txt");
 		System.IO.File.WriteAllText(txt, sb.ToString());

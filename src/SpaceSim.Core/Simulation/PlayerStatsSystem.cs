@@ -59,7 +59,7 @@ public sealed class PlayerStatsSystem : ISimSystem, ISimEventListener
         var st = me.Stats;
         double baseW = st?.LastWallet ?? _wallet ?? wallet;
         int baseS = st?.LastSector ?? _sector ?? sector;
-        if (wallet != baseW)
+        if (Math.Abs(wallet - baseW) > 0)
         {
             st = Ensure(u);
             if (wallet > baseW) st.Earned += wallet - baseW; else st.Spent += baseW - wallet;

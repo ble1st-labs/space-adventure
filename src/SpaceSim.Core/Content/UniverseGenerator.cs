@@ -942,7 +942,7 @@ public static class UniverseGenerator
                 UniverseResources.Rich => (1.3f, 0.75f, 1.3f, 1.3f),
                 _ => (1f, 1f, 1f, 1f),
             };
-            if (ore != 1f) foreach (var ac in _d.AsteroidClasses) ac.OreFactor *= ore;
+            if (MathF.Abs(ore - 1f) > 0f) foreach (var ac in _d.AsteroidClasses) ac.OreFactor *= ore;
             _d.Sectors.Clear();
             foreach (var c in _cells.Concat(_jumpCells))
             {

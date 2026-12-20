@@ -110,7 +110,7 @@ public static class TurretTracking
             float step = TurnRate(u.Rules, m) * seconds;
             float next = MathF.Abs(diff) <= step ? want : cur + MathF.Sign(diff) * step;
             if (arc >= 360f) next = FiringArc.Normalize180(next);
-            if (next == cur) continue;
+            if (MathF.Abs(next - cur) <= 0f) continue;
             if (delta is null || slot >= delta.Length)
             {
                 var grown = new float[ship.Fit.Count];

@@ -25,7 +25,7 @@ public sealed class Ledger
 
     void Add(string k, double v)
     {
-        if (v == 0) return;
+        if (Math.Abs(v) <= 0) return;
         _explained += v;
         Sources[k] = Sources.GetValueOrDefault(k) + v; Window[k] = Window.GetValueOrDefault(k) + v;
     }

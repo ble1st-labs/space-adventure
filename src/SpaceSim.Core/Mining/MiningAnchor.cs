@@ -71,7 +71,7 @@ public static class MiningAnchor
 
     /// <summary>Runde 18: Grund eines Abrisses durch Steuerung — „turn“ (Wendetaste) vor „thrust“ (Regler/Rückwärts über der Schwelle); null = hält.</summary>
     public static string? SteeringBreak(EconomyRules r, float throttle, float turn) =>
-        turn != 0f ? "turn" : MathF.Abs(throttle) > r.AnchorBreakThrottle ? "thrust" : null;
+        MathF.Abs(turn) > 0f ? "turn" : MathF.Abs(throttle) > r.AnchorBreakThrottle ? "thrust" : null;
 
     /// <summary>Hüllentreffer: die Trossen reißen.</summary>
     public static void OnHullHit(Universe u, Ship ship) { if (ship.AnchorRock != 0) Release(u, ship, ship.Sector, "hit"); }

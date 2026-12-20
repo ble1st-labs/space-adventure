@@ -119,7 +119,7 @@ public static class Hit
     public static HitResult ScaleForShip(in HitResult h, Ship target, EconomyRules r)
     {
         float f = r.ShipDamageFactor * (target.Stats.Mass >= r.StrafeHeavyMass ? r.HeavyShipDamageFactor : 1f);
-        return !h.Hit || f == 1f ? h : h with { ShieldDamage = h.ShieldDamage * f, ArmorAbsorbed = h.ArmorAbsorbed * f, HullDamage = h.HullDamage * f };
+        return !h.Hit || MathF.Abs(f - 1f) <= 0f ? h : h with { ShieldDamage = h.ShieldDamage * f, ArmorAbsorbed = h.ArmorAbsorbed * f, HullDamage = h.HullDamage * f };
     }
 
     /// <summary>Signatur (Zielgröße) einer Klassengröße aus den Regeln.</summary>

@@ -151,7 +151,7 @@ public static class TradeActions
         float cost = bk.Money;
         ship.Cargo[good] = ship.Cargo.GetValueOrDefault(good) + n;
         if (ship.IsPlayer) u.Events.Publish(new PlayerBought(ship.Id, station.Id, good, n, cost));
-        var outcome = n < MathF.Floor(units) ? (n == stock ? BuyOutcome.OutOfStock : n == afford ? BuyOutcome.NoCredits : BuyOutcome.NoSpace) : BuyOutcome.Ok;
+        var outcome = n < MathF.Floor(units) ? (MathF.Abs(n - stock) <= 0f ? BuyOutcome.OutOfStock : MathF.Abs(n - afford) <= 0f ? BuyOutcome.NoCredits : BuyOutcome.NoSpace) : BuyOutcome.Ok;
         return new BuyResult(n, cost, outcome, bk.Ledgered, bk.LedgerPrice);
     }
 
@@ -258,7 +258,7 @@ public static class TradeActions
             float time = Travel.Estimate(u, ship.Sector, ship.Position, st.Sector, st.DockPoint(ship.Id), ship);
             if (float.IsPositiveInfinity(time)) continue;
             float score = n * e.Price / (time + 10f);
-            if (score > bestScore || (score == bestScore && best is not null && st.Id.Value < best.Id.Value)) { bestScore = score; best = st; }
+            if (score > bestScore || (MathF.Abs(score - bestScore) <= 0f && best is not null && st.Id.Value < best.Id.Value)) { bestScore = score; best = st; }
         }
         return best;
     }

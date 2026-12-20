@@ -37,7 +37,7 @@ public sealed class ProductionSystem : ISimSystem
             if (wear <= 0f) _due.Clear();
             foreach (var (r, _, _, _) in _due)
             {
-                if (wear != 1f)
+                if (MathF.Abs(wear - 1f) > 0f)
                 {
                     if (!HasInputs(st, r, wear)) { starved = true; continue; }
                     if (ProductionDemand.Saturated(u, st, r, demand)) continue;

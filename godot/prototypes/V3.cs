@@ -53,7 +53,7 @@ public static class V3
 		foreach (var (name, ang, col) in items)
 		{
 			var pos = center + Vector2.FromAngle(Mathf.DegToRad(ang)) * 156f;
-			var b = B(name, 74, 74, ang == 172f ? new Color(0.35f, 0.25f, 0.08f, 0.95f) : null, 16, col, 37, ang == 172f ? Orange : null);
+			var b = B(name, 74, 74, System.MathF.Abs(ang - 172f) <= 0f ? new Color(0.35f, 0.25f, 0.08f, 0.95f) : null, 16, col, 37, System.MathF.Abs(ang - 172f) <= 0f ? Orange : null);
 			At(root, b, pos.X - 37, pos.Y - 37);
 		}
 		At(root, B("Andocken", 112, 112, new Color(0.15f, 0.5f, 0.3f, 0.95f), 20, null, 56, Green), center.X - 56, center.Y - 56);
