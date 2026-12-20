@@ -84,6 +84,25 @@ public class FelsRaeumungTests
         var rock = Rock(u, sec, spot);
         Assert.Equal(PlacementBlock.Rock, StationPlacement.Check(u, sec, spot, 15f).Block);
         ConstructionRules.StartSite(u, u.StationTypes["farm"], sec.Id, spot, sec.Owner, u.StationTypes["farm"].BuildCost, null, null);
-        Assert.Contains(rock, sec.Asteroids);   // Regel aus: der Fels bleibt (wie bisher — der Platz war gesperrt, der Bau hier erzwingt ihn trotzdem nicht weg)
+        Assert.Contains(rock, sec.Asteroids);   // Regel aus: der Fels bleibt (Rücknahmekette der älteren Tests)
+    }
+
+    [Fact]
+    public void Direktbau_OhneBaustelle_RaeumtDieFelsenImWeg()
+    {
+        // Codacy-Fund am PR: jeder Direktbau (Sitz, Vorposten, Banditen, Werft-Rettung …) muss denselben Weg räumen wie die Baustelle
+        var u = World();
+        var sec = u.Sectors.Values.First();
+        var spot = StationLifecycleSystem.FindFreeSpot(u, sec, 15f)!.Value;
+        var rock = Rock(u, sec, spot);
+        FirmSeats.Build(u, sec.Owner, u.StationTypes["office"], sec, spot, 0f);
+        Assert.DoesNotContain(rock, sec.Asteroids);
+
+        var off = World(rockClearing: false);
+        var offSec = off.Sectors.Values.First();
+        var offSpot = StationLifecycleSystem.FindFreeSpot(off, offSec, 15f)!.Value;
+        var offRock = Rock(off, offSec, offSpot);
+        FirmSeats.Build(off, offSec.Owner, off.StationTypes["office"], offSec, offSpot, 0f);
+        Assert.Contains(offRock, offSec.Asteroids);
     }
 }

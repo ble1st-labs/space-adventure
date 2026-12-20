@@ -107,6 +107,7 @@ public static class BanditSeatLoss
             var id = u.NewStationId();
             string fname = u.Factions.TryGetValue(new FactionId(a.Id.Value), out var fac) ? fac.Name : u.ActorName(a.Id);
             var st = StationFactory.Create(u, id, t, $"{t.Name} – {fname}", sec.Id, spot, a.Id);
+            ConstructionRules.ClearRocks(u, sec, st.Position, st.Radius);   // Felsräumung
             st.BankruptcyProtected = true;
             st.Credits = 0f;
             u.AddStation(st);

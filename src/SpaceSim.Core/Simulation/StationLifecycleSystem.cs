@@ -209,7 +209,7 @@ public sealed class StationLifecycleSystem : ISimSystem
         var id = u.NewStationId();
         var station = StationFactory.Create(u, id, type, StationFactory.BuiltName(u, type, sector.Id), sector.Id, spot.Value, owner);
         station.Credits = ConstructionRules.NewStationCredits;
-        if (rules.RockClearing) ConstructionRules.ClearRocks(u, sector, station.Position, station.Radius);   // Felsräumung: auch beim Direktbau (Baustellen aus)
+        ConstructionRules.ClearRocks(u, sector, station.Position, station.Radius);   // Felsräumung: auch beim Direktbau (Baustellen aus)
         account.Credits -= cost;
         investor.Invested(cost);   // Phase 22
         u.AddStation(station);
