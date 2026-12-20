@@ -38,6 +38,8 @@ public class WelleATests
             // Maßstab: der Fehler der alten Regel (Spieltest, 543/543) wurde in der Welt vor den größeren Stationen gemessen
             var def = WorldBuilder.Parse(WorldBuilder.DefaultWorldJson());
             SkalierungTests.RevertScale(def);
+            SektorgroesseTests.RevertSektorgroesse(def);   // Sektorgröße: der Fehler wurde in der Welt der Runde 44 gemessen (Wege ×1,5 lassen die Belagerung im 600-Tick-Fenster erst beginnen)
+            FelsRaeumungTests.RevertFelsRaeumung(def);   // Felsräumung: ebenfalls in der Welt davor gemessen
             TestWorlds.RevertWaterStart(def);   // zweites Wasserwerk Alpha: die Meldehäufigkeit wurde ohne die Station gemessen
             StationsabstandTests.RevertStationSpread(def);   // Stationsabstand: die Meldehäufigkeit wurde mit den alten Stationspositionen gemessen
             def.Rules!.ShipVariants = false;
