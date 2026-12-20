@@ -57,7 +57,7 @@ public partial class PhoneShots : Node
 		if (_frame > 903 && _frame < 1500)
 		{
 			var np = _m.TestPlayerNodePos;
-			if (_frame > 904) { float d = np.DistanceTo(_specLast); if (d > _specMax) _specMax = d; if (d > 0.05f) _specSteps.Add(d); }
+			if (_frame > 904) { float d = np.DistanceTo(_specLast); if (d > _specMax) { _specMax = d; } if (d > 0.05f) { _specSteps.Add(d); } }
 			_specLast = np;
 			if (_frame % 60 == 0)
 			{
@@ -135,7 +135,7 @@ public partial class PhoneShots : Node
 				if (_frame > 2100 && _ropeModels.Count > 0)
 				{
 					int k = (_frame - 2101) / 200, ph = (_frame - 2101) % 200;
-					if (k >= _ropeModels.Count) { if (ph == 0) Finish(); break; }
+					if (k >= _ropeModels.Count) { if (ph == 0) { Finish(); } break; }
 					var me0 = u.Ships[u.PlayerShip];
 					string key = _ropeModels[k].Replace("warmup:", "");
 					bool warm = _ropeModels[k].StartsWith("warmup:");

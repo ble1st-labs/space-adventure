@@ -1091,7 +1091,7 @@ public class Phase28Tests
         var u = Standard();
         u.Rules.InterceptRatePerTick = 0f;   // Runde 12: keine zufällige Streife fängt den späten Kaperer in einem eigenen Gefecht ab (pfadabhängig)
         u.Rules.StationGunsActive = false;   // Runde 12: das Hauptquartier (sechs Geschütze, Raketen 110 m) beendete das erste Gefecht vor dem späten Überfall
-        if (againstRaiders) foreach (var cop in SecuritySystem.PoliceOf(u, u.Sectors[u.PlayerSector].Owner)) { if (cop.Transit is not null) u.FinishTransit(cop); if (cop.Command is not null) Commands.Cancel(u, cop); if (Squadrons.Get(u, cop) is { } csq) Squadrons.Disband(u, csq); Place(u, cop, new SectorId(2), new Vec2(0f, 0f)); cop.NextThinkTick = u.Tick + 100_000; }   // Runde 12: die stärkere Streife (dritter Laser) half sofort, der erste Kaperer floh vor dem späten Überfall
+        if (againstRaiders) { foreach (var cop in SecuritySystem.PoliceOf(u, u.Sectors[u.PlayerSector].Owner)) { if (cop.Transit is not null) u.FinishTransit(cop); } if (cop.Command is not null) { Commands.Cancel(u, cop); } if (Squadrons.Get(u, cop) is { } csq) { Squadrons.Disband(u, csq); } Place(u, cop, new SectorId(2), new Vec2(0f, 0f)); cop.NextThinkTick = u.Tick + 100_000; }   // Runde 12: die stärkere Streife (dritter Laser) half sofort, der erste Kaperer floh vor dem späten Überfall
         new SimulationRunner().Step(u);
         var me = u.Ships[u.PlayerShip];
         var sector = u.Sectors[me.Sector];
@@ -1103,13 +1103,13 @@ public class Phase28Tests
         var spot = start + new Vec2(0f, -dd);
         Place(u, me, me.Sector, CombatSpace.Clear(u, me.Sector, spot));
         var raiders = u.ShipsById().Where(ThreatMap.IsRaider).Take(2).ToList();
-        foreach (var r in raiders) { if (r.Command is not null) Commands.Cancel(u, r); if (Squadrons.Get(u, r) is { } sq) Squadrons.Disband(u, sq); Place(u, r, me.Sector, me.Position + new Vec2(0f, -30f)); r.NextThinkTick = u.Tick + 100_000; }
+        foreach (var r in raiders) { if (r.Command is not null) { Commands.Cancel(u, r); } if (Squadrons.Get(u, r) is { } sq) { Squadrons.Disband(u, sq); } Place(u, r, me.Sector, me.Position + new Vec2(0f, -30f)); r.NextThinkTick = u.Tick + 100_000; }
         Encounter fight;
         if (againstRaiders) fight = Engage.StartRaid(u, raiders[0], me, sector);
         else
         {
             var cops = SecuritySystem.PoliceOf(u, sector.Owner).Take(1).ToList();
-            foreach (var c in cops) { if (c.Command is not null) Commands.Cancel(u, c); Place(u, c, me.Sector, me.Position + new Vec2(20f, 0f)); }
+            foreach (var c in cops) { if (c.Command is not null) { Commands.Cancel(u, c); } Place(u, c, me.Sector, me.Position + new Vec2(20f, 0f)); }
             fight = Engage.StartArrest(u, cops, me, sector);
         }
         var late = raiders[1];

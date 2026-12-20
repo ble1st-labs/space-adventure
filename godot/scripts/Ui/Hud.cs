@@ -1180,7 +1180,7 @@ public partial class Hud : CanvasLayer
 			var rect = new Rect2(Vector2.Zero, Size).Grow(-30f);
 			var col = new Color(1f, 0.9f, 0.3f);
 			// Runde 17: Zielring nie über HUD-Tasten (rechts über Laser/Geschütz gesehen)
-			if (rect.HasPoint(pos)) { if (!Occupied().Exists(r => r.Intersects(new Rect2(pos - new Vector2(24f, 24f), new Vector2(48f, 48f))))) DrawArc(pos, 22f, 0, Mathf.Tau, 32, col, 3f); return; }
+			if (rect.HasPoint(pos)) { if (!Occupied().Exists(r => r.Intersects(new Rect2(pos - new Vector2(24f, 24f), new Vector2(48f, 48f))))) { DrawArc(pos, 22f, 0, Mathf.Tau, 32, col, 3f); } return; }
 			var c = Size / 2f;
 			var dir = (pos - c).Normalized();
 			float t = Mathf.Min(Mathf.Abs(rect.Size.X / 2f / (dir.X == 0 ? 0.0001f : dir.X)), Mathf.Abs(rect.Size.Y / 2f / (dir.Y == 0 ? 0.0001f : dir.Y)));

@@ -47,7 +47,7 @@ public sealed partial class Empire
 
     void MapLine()
     {
-        if (U.Tick < _nextMapLine) return; _nextMapLine = U.Tick + 20000;
+        if (U.Tick < _nextMapLine) { return; } _nextMapLine = U.Tick + 20000;
         var me = U.PlayerFaction!.Value;
         var parts = U.Sectors.Values.OrderBy(s => s.Id.Value).Select(s => { var (pw, o, t) = Shares(s); return $"{s.Name.Replace("Sektor ", "")}:{(s.Owner == me ? "ICH" : s.Owner.Value == 0 ? "-" : s.Owner.Value.ToString())}({pw:0}/{t:0}{(s.Contested ? "!" : "")}{(s.Access.IsOpen ? "" : $"L{s.Access.EntryLevel}")})"; });
         DNote("KARTE " + string.Join(" ", parts) + $" | Stationen {PlayerBuilding.OwnEconomic(U).Count} Baustellen {PlayerBuilding.OwnSites(U).Count} Bauschiffe {Foremen().Count}");
@@ -65,7 +65,7 @@ public sealed partial class Empire
         if (Foremen().Count < DomForemen && Wallet > 90000f) { BuyForeman(); _domNext = U.Tick + 300; return true; }
         if (Foremen().Count == 0) { Dbg("keine Bauschiffe"); return false; }
         var me = U.PlayerFaction!.Value;
-        if (BanditFirst && !_banditDone) { if (BanditCampaign()) return true; if (!_banditDone && MilOn) return false; }
+        if (BanditFirst && !_banditDone) { if (BanditCampaign()) { return true; } if (!_banditDone && MilOn) { return false; } }
         // Ein Ziel nach dem anderen (sonst ärgern gleichzeitig umkämpfte Sektoren alle Fraktionen)
         Sector? tgt = null; int need = 0; string phase = "";
         if (_cur is { } cs && U.Sectors.TryGetValue(cs, out var csec))
@@ -97,10 +97,10 @@ public sealed partial class Empire
             }
             if (_cur is { } nc) { _curSince = U.Tick; DNote($"Neues Ziel: {U.Sectors[nc].Name} (Besitzer {U.Sectors[nc].Owner.Value})"); }
         }
-        if (_cur is null && (blocked.Count == 0 || _banditPeaceFail && blocked.Keys.All(k => Bandit(k)))) { if (BanditCampaign()) return true; }
+        if (_cur is null && (blocked.Count == 0 || _banditPeaceFail && blocked.Keys.All(k => Bandit(k)))) { if (BanditCampaign()) { return true; } }
         if (_cur is null && blocked.Count == 0 && DomSeats()) { Dbg("DomSeats"); return true; }
         if (_cur is null) Dbg($"kein Ziel, blockiert {blocked.Count}, done {_done.Count}");
-        if (_cur is null) { if (blocked.Count > 0) return Repair(blocked.OrderByDescending(k => Relations.Effective(U, U.PlayerActor, new ActorId(k.Key.Value))).First().Key); return false; }
+        if (_cur is null) { if (blocked.Count > 0) { return Repair(blocked.OrderByDescending(k => Relations.Effective(U, U.PlayerActor, new ActorId(k.Key.Value))).First().Key); } return false; }
         tgt = U.Sectors[_cur.Value];
         {
             var (pw, o, t) = Shares(tgt);
@@ -135,7 +135,7 @@ public sealed partial class Empire
             need = Math.Min(need, Diverse ? 3 : 1);
             maxSites = Math.Min(maxSites, sites.Count(s => s.Sector != tgt.Id) + (Diverse ? 3 : 1));
             if (need <= 0 && Diverse) return false;   // Test 55: nicht als erledigt markieren, solange der Sektor nicht mir gehört (offene Baustellen/Grenze)
-            if (need <= 0) { if (DomSeats()) return true; _done.Add(tgt.Id); _cur = null; return false; }
+            if (need <= 0) { if (DomSeats()) { return true; } _done.Add(tgt.Id); _cur = null; return false; }
             }
         }
         if (Diverse && U.Tick >= _dbgNext) { _dbgNext = U.Tick + 20000; DNote($"DBG Ziel {tgt.Name} need {need} phase '{phase}' Baustellen {sites.Count} max {maxSites} pw {Shares(tgt).pw:0} Kasse {Wallet:0} eigene dort {PlayerBuilding.OwnEconomic(U).Count(s => s.Sector == tgt.Id)}"); }
@@ -167,7 +167,7 @@ public sealed partial class Empire
 
     bool Diplo()
     {
-        if (U.Tick < _nextDiplo) return false; _nextDiplo = U.Tick + 500;
+        if (U.Tick < _nextDiplo) { return false; } _nextDiplo = U.Tick + 500;
         if (U.PlayerFaction is not { } me) return false;
         bool acted = false;
         foreach (var w in U.Wars.Where(w => w.Involves(me) && U.IsNpcFaction(w.Other(me))).ToList())
@@ -219,7 +219,7 @@ public sealed partial class Empire
         float before = Relations.Effective(U, U.PlayerActor, new ActorId(f.Value));
         bool did = B.X.Missions();
         B.X.MinRate = 6.0;
-        if (did) { RepairJobs++; _repLast = U.Tick; float after = Relations.Effective(U, U.PlayerActor, new ActorId(f.Value)); if (RepairJobs % 5 == 0) DNote($"Beziehungsarbeit {f.Value}: {RepairJobs} Aufträge, Beziehung {_repRel0:0.00}→{after:0.00}"); return true; }
+        if (did) { RepairJobs++; _repLast = U.Tick; float after = Relations.Effective(U, U.PlayerActor, new ActorId(f.Value)); if (RepairJobs % 5 == 0) { DNote($"Beziehungsarbeit {f.Value}: {RepairJobs} Aufträge, Beziehung {_repRel0:0.00}→{after:0.00}"); } return true; }
         // nichts angenommen: warten, bis die Station neue Angebote hat
         P.Run(300); _repFail[f] = U.Tick - 2400; if (Bandit(f) && ++_repFails >= 600) { _banditPeaceFail = true; DNote("Banditen: keine Aufträge — Kampagne"); } return true;
     }

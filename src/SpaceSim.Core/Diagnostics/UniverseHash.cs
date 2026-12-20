@@ -136,14 +136,14 @@ public static class UniverseHash
         foreach (var a in u.Actors.Values.OrderBy(a => a.Id.Value))
         {
             Mix((ulong)a.Id.Value); Mix((ulong)a.Kind);
-            if (includePlayerPolitics || a.Id != u.PlayerActor) Mix((ulong)(a.Membership?.Value ?? -1)); MixF(a.Treasury.Credits); Mix(a.ShipsUseTreasury ? 1UL : 0UL);
+            if (includePlayerPolitics || a.Id != u.PlayerActor) { Mix((ulong)(a.Membership?.Value ?? -1)); } MixF(a.Treasury.Credits); Mix(a.ShipsUseTreasury ? 1UL : 0UL);
             MixF(a.Personality.Aggression); MixF(a.Personality.Greed); MixF(a.Personality.Cooperation); MixF(a.Personality.Lawfulness);
             foreach (var (k, v) in a.Relations.OrderBy(k => k.Key.Value)) { Mix((ulong)k.Value); MixF(v); }
         }
         foreach (var f in u.Factions.Values.OrderBy(f => f.Id.Value))
         {
             if (Skip(f.Id)) continue;
-            foreach (var (k, v) in f.Relations.OrderBy(k => k.Key.Value)) { if (Skip(k)) continue; Mix((ulong)k.Value); MixF(v); }
+            foreach (var (k, v) in f.Relations.OrderBy(k => k.Key.Value)) { if (Skip(k)) { continue; } Mix((ulong)k.Value); MixF(v); }
         }
         Mix((ulong)u.PlayerActor.Value); Mix((ulong)u.FreeActor.Value); Mix((ulong)u.NextActorId);
         Mix((ulong)u.PlayerShip.Value);   // Phase 5c: aktives Schiff kann wechseln (Kauf, Hangar)
@@ -249,16 +249,16 @@ public static class UniverseHash
             }
         }
         // Phase 28: Kriege und Friedensschlüsse (ohne Krieg mischt nichts). Runde 40: Waffenstillstand/Angebots-Tick/Tribut nur, wenn gesetzt.
-        foreach (var w in u.Wars) { Mix(0x2805u); Mix((ulong)w.A.Value); Mix((ulong)w.B.Value); Mix((ulong)w.Since); MixF(w.Weariness); MixF(w.LossA); MixF(w.LossB); Mix((ulong)w.Sieges); if (w.Blockades != 0) Mix((ulong)w.Blockades + 0x3104u); if (w.CeasefireUntil != 0) Mix((ulong)w.CeasefireUntil + 0x4001u); if (w.LastOfferTick != 0) Mix((ulong)w.LastOfferTick + 0x4002u); if (w.TributePaid != 0f) MixF(w.TributePaid + 4000f); if (w.Join) Mix(0x4503u); if (w.ShipsLostA != 0 || w.ShipsLostB != 0) { Mix(0x7701u); Mix((ulong)w.ShipsLostA); Mix((ulong)w.ShipsLostB); } if (w.MediationBonus != 0f) MixF(w.MediationBonus + 6000f); if (w.LastMediationTick != 0) Mix((ulong)w.LastMediationTick + 0x6001u); if (w.BrokeSinceA != 0 || w.BrokeSinceB != 0) { Mix(0xF301u); Mix((ulong)w.BrokeSinceA); Mix((ulong)w.BrokeSinceB); } if (w.ProgressTick != 0) Mix((ulong)w.ProgressTick + 0x1E14u); }
+        foreach (var w in u.Wars) { Mix(0x2805u); Mix((ulong)w.A.Value); Mix((ulong)w.B.Value); Mix((ulong)w.Since); MixF(w.Weariness); MixF(w.LossA); MixF(w.LossB); Mix((ulong)w.Sieges); if (w.Blockades != 0) { Mix((ulong)w.Blockades + 0x3104u); } if (w.CeasefireUntil != 0) { Mix((ulong)w.CeasefireUntil + 0x4001u); } if (w.LastOfferTick != 0) { Mix((ulong)w.LastOfferTick + 0x4002u); } if (w.TributePaid != 0f) { MixF(w.TributePaid + 4000f); } if (w.Join) { Mix(0x4503u); } if (w.ShipsLostA != 0 || w.ShipsLostB != 0) { Mix(0x7701u); Mix((ulong)w.ShipsLostA); Mix((ulong)w.ShipsLostB); } if (w.MediationBonus != 0f) { MixF(w.MediationBonus + 6000f); } if (w.LastMediationTick != 0) { Mix((ulong)w.LastMediationTick + 0x6001u); } if (w.BrokeSinceA != 0 || w.BrokeSinceB != 0) { Mix(0xF301u); Mix((ulong)w.BrokeSinceA); Mix((ulong)w.BrokeSinceB); } if (w.ProgressTick != 0) { Mix((ulong)w.ProgressTick + 0x1E14u); } }
         foreach (var (k, t) in u.PeaceSince.OrderBy(k => k.Key.A).ThenBy(k => k.Key.B)) { Mix(0x2806u); Mix((ulong)k.A); Mix((ulong)k.B); Mix((ulong)t); }
         // Nachtrag 2b: Ende der letzten Seeschlacht je Sektor und Paar (ohne Seeschlacht mischt nichts)
         foreach (var (k, t) in u.NavalEnded.OrderBy(k => k.Key.Sector).ThenBy(k => k.Key.A).ThenBy(k => k.Key.B)) { Mix(0x2B01u); Mix((ulong)k.Sector); Mix((ulong)k.A); Mix((ulong)k.B); Mix((ulong)t); }
         // Runde 45: Bündnisse und Bündnisenden (ohne Bündnis mischt nichts; ohne Spielerpolitik ohne die Paare mit der Spielerfraktion)
-        foreach (var al in u.Alliances) { if (Skip(al.A) || Skip(al.B)) continue; Mix(0x4501u); Mix((ulong)al.A.Value); Mix((ulong)al.B.Value); Mix((ulong)al.Since); }
-        foreach (var (k, t) in u.AllianceEnded.OrderBy(k => k.Key.A).ThenBy(k => k.Key.B)) { if (Skip(new FactionId(k.A)) || Skip(new FactionId(k.B))) continue; Mix(0x4502u); Mix((ulong)k.A); Mix((ulong)k.B); Mix((ulong)t); }
+        foreach (var al in u.Alliances) { if (Skip(al.A) || Skip(al.B)) { continue; } Mix(0x4501u); Mix((ulong)al.A.Value); Mix((ulong)al.B.Value); Mix((ulong)al.Since); }
+        foreach (var (k, t) in u.AllianceEnded.OrderBy(k => k.Key.A).ThenBy(k => k.Key.B)) { if (Skip(new FactionId(k.A)) || Skip(new FactionId(k.B))) { continue; } Mix(0x4502u); Mix((ulong)k.A); Mix((ulong)k.B); Mix((ulong)t); }
         // Ausbau Punkt 6: Fehden, Fehdenenden, Regierungskrisen (ohne mischt nichts; ohne Spielerpolitik ohne die Paare mit der Spielerfraktion)
-        foreach (var fd in u.Feuds) { if (Skip(fd.A) || Skip(fd.B)) continue; Mix(0x6002u); Mix((ulong)fd.A.Value); Mix((ulong)fd.B.Value); Mix((ulong)fd.Since); Mix((ulong)fd.Until); Mix(fd.ByPlayer ? 1u : 0u); Mix((ulong)fd.LastRaidTick); Mix((ulong)fd.Raids); }
-        foreach (var (k, t) in u.FeudEnded.OrderBy(k => k.Key.A).ThenBy(k => k.Key.B)) { if (Skip(new FactionId(k.A)) || Skip(new FactionId(k.B))) continue; Mix(0x6003u); Mix((ulong)k.A); Mix((ulong)k.B); Mix((ulong)t); }
+        foreach (var fd in u.Feuds) { if (Skip(fd.A) || Skip(fd.B)) { continue; } Mix(0x6002u); Mix((ulong)fd.A.Value); Mix((ulong)fd.B.Value); Mix((ulong)fd.Since); Mix((ulong)fd.Until); Mix(fd.ByPlayer ? 1u : 0u); Mix((ulong)fd.LastRaidTick); Mix((ulong)fd.Raids); }
+        foreach (var (k, t) in u.FeudEnded.OrderBy(k => k.Key.A).ThenBy(k => k.Key.B)) { if (Skip(new FactionId(k.A)) || Skip(new FactionId(k.B))) { continue; } Mix(0x6003u); Mix((ulong)k.A); Mix((ulong)k.B); Mix((ulong)t); }
         foreach (var (f, t) in u.Crises.OrderBy(k => k.Key)) { Mix(0x6004u); Mix((ulong)f); Mix((ulong)t); }
         // Ausbau Punkt 3: Schutzverträge (Spielerpolitik), Konvois (ohne Konvoi mischt nichts)
         Persistence.BlueprintMercCodec.Mix(u, includePlayerPolitics, Mix, MixF, MixString);   // Baupläne (Spielerpolitik), Söldner — nur wenn vorhanden
@@ -299,7 +299,7 @@ public static class UniverseHash
         foreach (var (k, l) in u.Ledger.OrderBy(kv => kv.Key.Actor).ThenBy(kv => kv.Key.Station).ThenBy(kv => kv.Key.Good))
         { Mix(0x3001u); Mix((ulong)k.Actor); Mix((ulong)k.Station); Mix((ulong)k.Good); MixF(l.BoughtQty); MixF(l.BoughtPrice); MixF(l.BoughtStockBefore); MixF(l.SoldQty); MixF(l.SoldPrice); MixF(l.SoldStockBefore); Mix(l.BoughtOpen ? 1u : 0u); Mix(l.SoldOpen ? 1u : 0u); Mix((ulong)l.LastTick);
           if (l.MissingQty > 0f) { Mix(0x3601u); MixF(l.MissingQty); MixF(l.MissingSeen); } }   // Runde 36: nur wenn gesetzt
-        foreach (var e in u.PendingEncounters) { Mix((ulong)e.Kind); Mix((ulong)e.Source.Value); Mix((ulong)e.Target.Value); Mix((ulong)e.Sector.Value); Mix((ulong)e.DueTick); if (e.Station.Value != 0) Mix((ulong)e.Station.Value); if (e.Stalled) Mix(0x4A11UL); }
+        foreach (var e in u.PendingEncounters) { Mix((ulong)e.Kind); Mix((ulong)e.Source.Value); Mix((ulong)e.Target.Value); Mix((ulong)e.Sector.Value); Mix((ulong)e.DueTick); if (e.Station.Value != 0) { Mix((ulong)e.Station.Value); } if (e.Stalled) { Mix(0x4A11UL); } }
         // Phase 12: Befehle (Art, Parameter, Fortschritt, Notfall), Verhaltensregel, Verband, Liegeplatz, Leihschiff; Verbände
         foreach (var sh in u.Ships.Values.OrderBy(x => x.Id.Value))
         {
@@ -312,16 +312,16 @@ public static class UniverseHash
                 switch (c)
                 {
                     case GoToCommand g: Mix((ulong)g.Sector.Value); Mix((ulong)g.Station.Value); MixF(g.Position.X); MixF(g.Position.Y); break;
-                    case PatrolCommand p: foreach (var x in p.Sectors) Mix((ulong)x.Value); break;
+                    case PatrolCommand p: foreach (var x in p.Sectors) { Mix((ulong)x.Value); } break;
                     case GuardCommand gd: Mix((ulong)gd.Station.Value); break;
                     case EscortCommand ec: Mix((ulong)ec.Target.Value); break;
                     case FollowCommand fc: Mix((ulong)fc.Target.Value); break;
-                    case TradeCommand tc: Mix((ulong)tc.Limits.Center.Value); Mix((ulong)(uint)tc.Limits.RadiusJumps); MixF(tc.Limits.MaxBuyFactor); MixF(tc.Limits.Reserve); if (tc.Limits.AllowLoss) Mix(0xA110u); break;
-                    case MineCommand mc: Mix((ulong)mc.Limits.Center.Value); Mix((ulong)(uint)mc.Limits.RadiusJumps); MixF(mc.Limits.MaxBuyFactor); MixF(mc.Limits.Reserve); if (mc.Limits.AllowLoss) Mix(0xA110u); break;
+                    case TradeCommand tc: Mix((ulong)tc.Limits.Center.Value); Mix((ulong)(uint)tc.Limits.RadiusJumps); MixF(tc.Limits.MaxBuyFactor); MixF(tc.Limits.Reserve); if (tc.Limits.AllowLoss) { Mix(0xA110u); } break;
+                    case MineCommand mc: Mix((ulong)mc.Limits.Center.Value); Mix((ulong)(uint)mc.Limits.RadiusJumps); MixF(mc.Limits.MaxBuyFactor); MixF(mc.Limits.Reserve); if (mc.Limits.AllowLoss) { Mix(0xA110u); } break;
                     case BuildCommand bc: Mix((ulong)bc.Site.Value); break;
                     case LurkCommand lc: Mix((ulong)lc.Sector.Value); MixF(lc.Spot.X); MixF(lc.Spot.Y); Mix((ulong)lc.Until); break;   // Phase 27
                     case PursueCommand pc: Mix((ulong)pc.Target.Value); MixF(pc.Lead); Mix((ulong)pc.Until); break;
-                    case AssaultCommand ac: Mix((ulong)ac.Sector.Value); Mix((ulong)ac.Station.Value); if (ac.Gate.Value != 0) Mix((ulong)ac.Gate.Value + 0x3105u); break;   // Phase 28
+                    case AssaultCommand ac: Mix((ulong)ac.Sector.Value); Mix((ulong)ac.Station.Value); if (ac.Gate.Value != 0) { Mix((ulong)ac.Gate.Value + 0x3105u); } break;   // Phase 28
                     default: FleetOpsHash.Mix(c, Mix, MixF); break;   // Flottenbefehle (nur Spielerschiffe tragen sie)
                 }
             }

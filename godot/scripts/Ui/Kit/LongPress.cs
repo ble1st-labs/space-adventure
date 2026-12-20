@@ -21,7 +21,7 @@ public sealed class LongPress
 	/// <summary>Zeigerereignis der Karte (lokale Lage); true = Ereignis schlucken (Loslassen nach dem Auslösen).</summary>
 	public bool Input(bool pressed, bool motion, Vector2 pos)
 	{
-		if (motion) { if (_down && !_fired && pos.DistanceTo(_at) > Slop) _down = false; return _fired && _down; }
+		if (motion) { if (_down && !_fired && pos.DistanceTo(_at) > Slop) { _down = false; } return _fired && _down; }
 		if (pressed) { _down = true; _fired = false; _at = pos; _held = 0f; return false; }
 		bool swallow = _fired && _down;
 		_down = false; _fired = false;

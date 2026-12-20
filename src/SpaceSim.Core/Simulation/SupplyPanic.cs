@@ -21,7 +21,7 @@ public sealed class SupplyPanicSystem : ISimSystem
     {
         var rules = u.Rules;
         var parts = MapParts.Of(u);
-        if (!rules.SupplyPanicActive || !parts.IsSplit) { if (u.PanicSince.Count > 0) u.PanicSince.Clear(); return; }
+        if (!rules.SupplyPanicActive || !parts.IsSplit) { if (u.PanicSince.Count > 0) { u.PanicSince.Clear(); } return; }
 
         var current = new HashSet<(int, GoodId)>();
         var needs = new Dictionary<int, List<(GoodId Good, float Weight)>>();

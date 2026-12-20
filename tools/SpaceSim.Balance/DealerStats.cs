@@ -29,10 +29,10 @@ sealed class DealerStats
     {
         switch (e)
         {
-            case DealerOrderPlaced p: _placed++; _orderSum += p.Price; if (_log.Count < 12) _log.Add($"{u.Tick} {Name(u, p.Dealer)} bestellt {p.Model} bei {Name(u, p.Yard)} ({p.Price:0} Cr)"); break;
+            case DealerOrderPlaced p: _placed++; _orderSum += p.Price; if (_log.Count < 12) { _log.Add($"{u.Tick} {Name(u, p.Dealer)} bestellt {p.Model} bei {Name(u, p.Yard)} ({p.Price:0} Cr)"); } break;
             case DealerShipFinished: _finished++; break;
             case DealerShipDelivered: _delivered++; break;
-            case DealerFerryLost l: _lost++; if (_log.Count < 20) _log.Add($"{u.Tick} Überführung {l.Model} für {Name(u, l.Dealer)} verloren"); break;
+            case DealerFerryLost l: _lost++; if (_log.Count < 20) { _log.Add($"{u.Tick} Überführung {l.Model} für {Name(u, l.Dealer)} verloren"); } break;
             case DealerOrderEnded x: _ended++; _endReasons[x.Reason] = _endReasons.GetValueOrDefault(x.Reason) + 1; break;
             case DealerShipSold s: _sold++; _soldSum += s.Price; break;
         }

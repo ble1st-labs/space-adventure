@@ -84,7 +84,7 @@ public partial class SelfTest
 				if (e is not null) KamTap(e.GetGlobalRect().GetCenter(), true);
 				return false;
 			}
-			case 70: if (_m.HudRef.Command.TestEntry("fast") is { } e2) KamTap(e2.GetGlobalRect().GetCenter(), false); return false;
+			case 70: if (_m.HudRef.Command.TestEntry("fast") is { } e2) { KamTap(e2.GetGlobalRect().GetCenter(), false); } return false;
 			case 72:
 			{
 				Check(!_m.TestFast, "Menü: Tipp auf „Zeitraffer“ schaltet im Gefecht nicht ein");
@@ -112,7 +112,7 @@ public partial class SelfTest
 			if (k == 120)
 			{
 				foreach (var fe in u.Fights.Encounters.ToList()) foreach (var p in fe.Participants.Where(x => x.Active).ToList()) Engage.Leave(u, fe, p, CombatExit.Fled);
-				foreach (var r in u.ShipsById().Where(ThreatMap.IsRaider).Where(r => r.Sector == u.PlayerSector).ToList()) { if (r.Transit is not null) u.FinishTransit(r); u.MoveShip(r, new SectorId(11)); }
+				foreach (var r in u.ShipsById().Where(ThreatMap.IsRaider).Where(r => r.Sector == u.PlayerSector).ToList()) { if (r.Transit is not null) { u.FinishTransit(r); } u.MoveShip(r, new SectorId(11)); }
 				u.PendingEncounters.Clear();
 				u.Rules.PlayerRaids = false;
 				_m.TestFight.SetTarget(default);

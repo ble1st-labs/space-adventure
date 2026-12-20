@@ -138,7 +138,7 @@ public partial class SelfTest
 				Check(_m.HudRef.Flight.TestTargetLinesComplete, $"Zielkarte vollständig ({_m.HudRef.Flight.TestTargetCombat})");
 				// Kampfende: alle Kaperer weg
 				foreach (var fe in u.Fights.Encounters.ToList()) foreach (var p in fe.Participants.Where(x => x.Active).ToList()) Engage.Leave(u, fe, p, CombatExit.Fled);
-				foreach (var r in u.ShipsById().Where(ThreatMap.IsRaider).Where(r => r.Sector == u.PlayerSector).ToList()) { if (r.Transit is not null) u.FinishTransit(r); u.MoveShip(r, new SectorId(11)); }
+				foreach (var r in u.ShipsById().Where(ThreatMap.IsRaider).Where(r => r.Sector == u.PlayerSector).ToList()) { if (r.Transit is not null) { u.FinishTransit(r); } u.MoveShip(r, new SectorId(11)); }
 				u.PendingEncounters.Clear();
 				_m.TestFight.SetTarget(default);
 				return false;

@@ -92,12 +92,12 @@ public static class Loc
 		string r = Lookup(s, out bool found);
 		if (_cache.Count > 30000) _cache.Clear();
 		_cache[s] = r;
-		if (!ReferenceEquals(r, s) && r != s && !_exact.ContainsKey(r)) { if (_produced.Count > 60000) _produced.Clear(); _produced.Add(r); }
-		if (Record && HasLetters(s)) { if (found) _hits.Add(s); else _misses.Add(s); }
+		if (!ReferenceEquals(r, s) && r != s && !_exact.ContainsKey(r)) { if (_produced.Count > 60000) { _produced.Clear(); } _produced.Add(r); }
+		if (Record && HasLetters(s)) { if (found) { _hits.Add(s); } else _misses.Add(s); }
 		return r;
 	}
 
-	static bool HasLetters(string s) { foreach (var ch in s) if (char.IsLetter(ch)) return true; return false; }
+	static bool HasLetters(string s) { foreach (var ch in s) { if (char.IsLetter(ch)) return true; } return false; }
 
 	static string Lookup(string s, out bool found)
 	{

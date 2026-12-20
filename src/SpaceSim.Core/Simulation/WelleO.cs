@@ -64,7 +64,7 @@ public static class TreatyAnnex
 {
     public const string Reason = "treaty";
 
-    public static int SectorsOf(Universe u, FactionId f) { int n = 0; foreach (var s in u.Sectors.Values) if (s.Owner == f) n++; return n; }
+    public static int SectorsOf(Universe u, FactionId f) { int n = 0; foreach (var s in u.Sectors.Values) { if (s.Owner == f) n++; } return n; }
 
     /// <summary>Kommt die Fraktion überhaupt für einen Vertrag in Frage (Schalter, KI-Staat/-Gilde, keine Banditen, 1..max Sektoren)? Für die Anzeige.</summary>
     public static bool Candidate(Universe u, FactionId f)

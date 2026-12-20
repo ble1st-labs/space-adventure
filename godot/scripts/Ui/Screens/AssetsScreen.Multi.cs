@@ -42,12 +42,12 @@ public sealed partial class AssetsScreen
 	/// <summary>Selbsttest/ui-check: Mehrfachwahl ein-/ausschalten wie der Schalter.</summary>
 	public void TestSetMulti(bool on) { _tab = "ships"; _detailShip = null; SetMulti(on); }
 	/// <summary>Selbsttest/ui-check: Schiffe vorwählen.</summary>
-	public void TestMultiSelect(IEnumerable<ShipId> ids) { foreach (var id in ids) _msel.Add(id.Value); Invalidate(); }
+	public void TestMultiSelect(IEnumerable<ShipId> ids) { foreach (var id in ids) { _msel.Add(id.Value); } Invalidate(); }
 
 	KitButton MBtn(Control parent, string key, string label, string sub, float x, float y, float w, float h, Action act)
 	{
 		var b = At(parent, new KitButton(label, new Vector2(w, h)) { FontSize = 15, Sub = sub }, x, y);
-		b.Pressed += () => { if (b.State == KitButtonState.Disabled) return; act(); Invalidate(); };
+		b.Pressed += () => { if (b.State == KitButtonState.Disabled) { return; } act(); Invalidate(); };
 		_mButtons[key] = b;
 		return b;
 	}
@@ -100,7 +100,7 @@ public sealed partial class AssetsScreen
 			b.Sub = Fit1(sq + (active ? "aktiv" : Commands.Describe(u, s)), 13, rowW - 24f);
 			b.Detail = Fit1($"{StateText(s, active, s.DockedAt.Value != 0, u)} · Hülle {(int)MathF.Round(s.Hull / MathF.Max(1f, s.MaxHull) * 100f)} %", 12, rowW - 24f);
 			var id = s.Id;
-			b.Pressed += () => { if (!_msel.Add(id.Value)) _msel.Remove(id.Value); _mPending = null; Invalidate(); };
+			b.Pressed += () => { if (!_msel.Add(id.Value)) { _msel.Remove(id.Value); } _mPending = null; Invalidate(); };
 			_mRows[id.Value] = b;
 			list.AddChild(b);
 		}

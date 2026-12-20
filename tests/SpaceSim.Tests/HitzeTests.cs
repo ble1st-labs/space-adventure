@@ -42,7 +42,7 @@ public class HitzeTests
     static int Draws(ulong before, ulong after)
     {
         var r = new DeterministicRng(0) { State = before };
-        for (int i = 0; i <= 10; i++) { if (r.State == after) return i; r.NextDouble(); }
+        for (int i = 0; i <= 10; i++) { if (r.State == after) { return i; } r.NextDouble(); }
         return -1;
     }
 
@@ -202,7 +202,7 @@ public class HitzeTests
         // Duell zweier Wächter: kein NPC erreicht die Sperre
         var sector = u.Sectors.Values.OrderBy(x => x.Id.Value).First(x => x.Id != u.PlayerSector && !x.Nebula).Id;
         var a = NewShip(u, "warden"); var b = NewShip(u, "warden", ShipRole.Pirate);
-        foreach (var x in new[] { a, b }) { if (x.Sector != sector) u.MoveShip(x, sector); x.Position = new Vec2(0f, 300f); x.Hull = 1e6f; }
+        foreach (var x in new[] { a, b }) { if (x.Sector != sector) { u.MoveShip(x, sector); } x.Position = new Vec2(0f, 300f); x.Hull = 1e6f; }
         var e = Engage.Begin(u, EncounterCause.Intercept, sector);
         Engage.Join(u, e, a, 0, CombatTactics.Police, 0f);
         Engage.Join(u, e, b, 1, CombatTactics.Raider, 20f);

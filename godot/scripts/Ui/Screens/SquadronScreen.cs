@@ -51,7 +51,7 @@ public sealed partial class SquadronScreen : CommandScreen, ISessionScreen
 	public void TestChoose(string kind) => Choose(Ctx.U, kind);
 
 	/// <summary>Wählt Schiffe vor (aus der Flotte).</summary>
-	public void Preselect(IEnumerable<ShipId> ids) { _sel.Clear(); foreach (var id in ids) _sel.Add(id.Value); _leader = null; _pending = null; _message = ""; }
+	public void Preselect(IEnumerable<ShipId> ids) { _sel.Clear(); foreach (var id in ids) { _sel.Add(id.Value); } _leader = null; _pending = null; _message = ""; }
 
 	protected override string HeaderInfo(Universe u, string playerSector) => $"Verbände & Mehrfachauswahl · aktuell: {playerSector}";
 
@@ -109,7 +109,7 @@ public sealed partial class SquadronScreen : CommandScreen, ISessionScreen
 			b.Sub = Fit(sq + (s.Id == u.PlayerShip ? "aktiv" : Commands.Describe(u, s)), 13, rowW - 24f);
 			b.Detail = Fit($"{Where(u, s)} · Hülle {Hull(s)} %", 12, rowW - 24f);
 			var id = s.Id;
-			b.Pressed += () => { if (!_sel.Add(id.Value)) _sel.Remove(id.Value); _pending = null; Invalidate(); };
+			b.Pressed += () => { if (!_sel.Add(id.Value)) { _sel.Remove(id.Value); } _pending = null; Invalidate(); };
 			_shipButtons[id.Value] = b;
 			list.AddChild(b);
 		}
@@ -246,7 +246,7 @@ public sealed partial class SquadronScreen : CommandScreen, ISessionScreen
 	KitButton Btn(Control parent, string key, string label, string sub, float x, float y, float w, Action act)
 	{
 		var b = At(parent, new KitButton(label, new Vector2(w, 64)) { FontSize = 15, Sub = sub }, x, y);
-		b.Pressed += () => { if (b.State == KitButtonState.Disabled) return; act(); Invalidate(); };
+		b.Pressed += () => { if (b.State == KitButtonState.Disabled) { return; } act(); Invalidate(); };
 		_buttons[key] = b;
 		return b;
 	}

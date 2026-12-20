@@ -107,7 +107,7 @@ public static class UiKit
 		{
 			if (!Pointer.TryRead(e, out _, out var pos, out bool pressed, out bool motion)) return;
 			var at = row.GetGlobalTransformWithCanvas() * pos;
-			if (motion) { if (down is { } d0 && (d0.DistanceTo(at) > KitScroll.Deadzone || KitScroll.Swiping)) down = null; return; }
+			if (motion) { if (down is { } d0 && (d0.DistanceTo(at) > KitScroll.Deadzone || KitScroll.Swiping)) { down = null; } return; }
 			if (pressed) { down = at; return; }
 			bool fire = down is { } d && d.DistanceTo(at) <= KitScroll.Deadzone && !KitScroll.Swiping && new Rect2(Vector2.Zero, row.Size).HasPoint(pos);
 			down = null;

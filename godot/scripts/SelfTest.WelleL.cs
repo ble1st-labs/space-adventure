@@ -26,7 +26,7 @@ public partial class SelfTest
 		string prefix = _wlPhase < 2 ? "Ausweisen" : "Wirklich";
 		if (_wlPhase is 0 or 2)
 		{
-			if (FdButton(hud, prefix) is not { } b || R45Visible(hud, b) is not { } || HqVisible(b) is not { } at2) { if (f == 120) Fail($"WL: „{prefix}“ nie sichtbar"); return; }
+			if (FdButton(hud, prefix) is not { } b || R45Visible(hud, b) is not { } || HqVisible(b) is not { } at2) { if (f == 120) { Fail($"WL: „{prefix}“ nie sichtbar"); } return; }
 			_wlAt = at2; Tap(_wlAt, true); _wlPressAt = f; _wlPhase++;
 			return;
 		}

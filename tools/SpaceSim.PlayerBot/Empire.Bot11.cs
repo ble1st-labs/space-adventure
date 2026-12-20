@@ -45,7 +45,7 @@ public sealed partial class Empire
             if (amt > 0f && Donations.Issue(U, tf, amt) is null)
             {
                 var dr = P.Book("Spende", () => C.Execute(U, $"donate:{tf.Value}:{amt:0}"));
-                if (dr.Success) { _vtDon[tf] = _vtDon.GetValueOrDefault(tf) + 1; TreatyDonations++; TreatyDonated += amt; _vtNext = U.Tick + 300; if (_vtDon[tf] % 5 == 1) TreatyLog.Add($"[{U.Tick}] Vertragsweg F{tf.Value}: Spende {amt:0}, Beziehung {pickRel:0.00}→{Math.Min(Relations.Effective(U, (ActorId)tf, U.PlayerActor), Relations.Effective(U, U.PlayerActor, (ActorId)tf)):0.00} (Schwelle {TreatyP.MinRelation(U):0.00})"); return true; }
+                if (dr.Success) { _vtDon[tf] = _vtDon.GetValueOrDefault(tf) + 1; TreatyDonations++; TreatyDonated += amt; _vtNext = U.Tick + 300; if (_vtDon[tf] % 5 == 1) { TreatyLog.Add($"[{U.Tick}] Vertragsweg F{tf.Value}: Spende {amt:0}, Beziehung {pickRel:0.00}→{Math.Min(Relations.Effective(U, (ActorId)tf, U.PlayerActor), Relations.Effective(U, U.PlayerActor, (ActorId)tf)):0.00} (Schwelle {TreatyP.MinRelation(U):0.00})"); } return true; }
             }
         }
         // Tageslimit der Spende erreicht: Aufträge dieser Fraktion (Beziehungsarbeit), höchstens alle 3000 Ticks

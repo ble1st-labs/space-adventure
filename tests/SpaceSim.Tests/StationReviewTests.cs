@@ -445,7 +445,7 @@ static class RunnerTestExtensions
     /// <summary>Läuft Tick für Tick, bis die Bedingung gilt (höchstens <paramref name="max"/> Ticks).</summary>
     public static bool RunUntilTest(this SimulationRunner r, Universe u, Func<bool> done, int max)
     {
-        for (int i = 0; i < max; i++) { if (done()) return true; r.Step(u); }
+        for (int i = 0; i < max; i++) { if (done()) { return true; } r.Step(u); }
         return done();
     }
 }

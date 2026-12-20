@@ -133,7 +133,7 @@ public static class TurretTracking
     public static void StepPlayer(Universe u, Ship ship, float headingDeg, Vec2? to, float seconds)
     {
         if (!u.Rules.TurretTracking) return;
-        if (ship.DockedAt.Value != 0 || ship.Sector != u.PlayerSector) { if (ship.Systems.TurretDelta is not null) Reset(ship); return; }
+        if (ship.DockedAt.Value != 0 || ship.Sector != u.PlayerSector) { if (ship.Systems.TurretDelta is not null) { Reset(ship); } return; }
         Advance(u, ship, headingDeg, ship.Position, to, seconds);
     }
 

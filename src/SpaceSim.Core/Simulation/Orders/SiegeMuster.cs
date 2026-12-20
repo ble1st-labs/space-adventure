@@ -88,7 +88,7 @@ public static class SiegeMuster
                 return Norm(entry.Position - t.Position);
         }
         float x = 0f, y = 0f; int n = 0;
-        foreach (var s in group) { var (sec, pos) = ThreatMap.Where(u, s); if (sec != t.Sector) continue; x += pos.X; y += pos.Y; n++; }
+        foreach (var s in group) { var (sec, pos) = ThreatMap.Where(u, s); if (sec != t.Sector) { continue; } x += pos.X; y += pos.Y; n++; }
         return n > 0 ? Norm(new Vec2(x / n, y / n) - t.Position) : new Vec2(1f, 0f);
     }
 

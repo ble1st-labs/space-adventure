@@ -69,7 +69,7 @@ public static class Capitulation
     {
         if (e is null) return (0, 1);
         int d = 0, a = 0;
-        foreach (var p in e.Participants) { if (!p.Active) continue; if (p.Side == 1) d++; else a++; }
+        foreach (var p in e.Participants) { if (!p.Active) { continue; } if (p.Side == 1) { d++; } else a++; }
         return (d, Math.Max(1, a));
     }
 

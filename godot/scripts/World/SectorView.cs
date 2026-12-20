@@ -76,7 +76,7 @@ public partial class SectorView : Node3D
 	public List<Label3D> Labels()
 	{
 		var list = new List<Label3D>();
-		void Walk(Node n) { foreach (var c in n.GetChildren()) { if (c is Label3D l) list.Add(l); Walk(c); } }
+		void Walk(Node n) { foreach (var c in n.GetChildren()) { if (c is Label3D l) { list.Add(l); } Walk(c); } }
 		if (_root is not null) Walk(_root);
 		return list;
 	}
@@ -272,7 +272,7 @@ public partial class SectorView : Node3D
 		{
 			var r = _rocks[id];
 			bool split = false;
-			if (_holdRock.TryGetValue(id, out var holdUntil)) { if (nowS < holdUntil) continue; _holdRock.Remove(id); split = true; }   // gespaltener Fels: erst nach dem Aufbau bersten
+			if (_holdRock.TryGetValue(id, out var holdUntil)) { if (nowS < holdUntil) { continue; } _holdRock.Remove(id); split = true; }   // gespaltener Fels: erst nach dem Aufbau bersten
 			if (split) AsteroidSplitBurst?.Invoke(r.Pos, r.Radius);
 			AsteroidGone?.Invoke(r.Pos, r.Radius);
 			SpawnBreakup(r.Pos, r.Radius, r.Col);   // Runde 43: leer abgebaut → zerbricht sichtbar

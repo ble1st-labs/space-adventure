@@ -24,7 +24,7 @@ public partial class SelfTest
 	bool WoTap(Control screen, Func<Ui.Kit.KitButton, bool> pick, int k, string what)
 	{
 		Ui.Kit.KitButton? Find() => Buttons(screen).FirstOrDefault(b => b.IsVisibleInTree() && b.State != Ui.Kit.KitButtonState.Disabled && pick(b));
-		if (k <= 3) { _woPressed = false; if (Find() is { } b0) HqVisible(b0); return false; }
+		if (k <= 3) { _woPressed = false; if (Find() is { } b0) { HqVisible(b0); } return false; }
 		if (k is 4 or 5 && !_woPressed)
 		{
 			var b = Find();

@@ -263,7 +263,7 @@ public sealed class SmugglerSystem : ISimSystem
         }
         ship.Order = null;
         if (HasCargo(ship)) { RestSale(u, ship); return; }
-        if (!Plan(u, ship) && !CoverTrade(u, ship)) { if (ship.IdleSince < 0) ship.IdleSince = u.Tick; ship.NextThinkTick = u.Tick + 100; }
+        if (!Plan(u, ship) && !CoverTrade(u, ship)) { if (ship.IdleSince < 0) { ship.IdleSince = u.Tick; } ship.NextThinkTick = u.Tick + 100; }
     }
 
     static void Drop(Universe u, Ship ship) { ship.Order = null; ship.Phase = TradePhase.Idle; ship.NextThinkTick = u.Tick + 50; }

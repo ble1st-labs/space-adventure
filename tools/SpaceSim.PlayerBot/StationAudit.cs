@@ -27,11 +27,11 @@ public sealed class StationAudit
         Snapshot();
     }
     string Sec(SectorId s) => _u.Sectors.TryGetValue(s, out var x) ? x.Name : s.Value.ToString();
-    void Snapshot() { _seen.Clear(); foreach (var st in _u.Stations.Values) _seen[st.Id] = (st.Owner, st.Name, st.Sector, st.TypeKey); }
+    void Snapshot() { _seen.Clear(); foreach (var st in _u.Stations.Values) { _seen[st.Id] = (st.Owner, st.Name, st.Sector, st.TypeKey); } }
     long _next;
     public void OnTick()
     {
-        if (_u.Tick < _next) return; _next = _u.Tick + 5;
+        if (_u.Tick < _next) { return; } _next = _u.Tick + 5;
         foreach (var (id, old) in _seen)
         {
             if (!_u.Stations.TryGetValue(id, out var st))

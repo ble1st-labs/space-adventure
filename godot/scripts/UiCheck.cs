@@ -243,7 +243,7 @@ public partial class UiCheck : Node
 				tr.TestOpenRow(g);
 			}, 20);
 			Add("dock-menue-toast", () => { _m.HudRef.DockTrade.TestShipOpen = false;  _m.TestOpenCommand(); _m.HudRef.Toast(UiScale.ShortText() + " — zweite Zeile zum Messen des Umbruchs über dem offenen Menü", 30f); }, 12);
-			Add("kz-open", () => { _m.TestCloseCommand(); if (_m.TestDocked) _m.TestUndock(); _m.HudRef.Toast("", 0.01f); }, 20);   // der 30-s-Prüftoast aus „dock-menue-toast“ gilt nur dort (lief je nach Bildrate bis ins Schiffsmenü/den Ladebildschirm)
+			Add("kz-open", () => { _m.TestCloseCommand(); if (_m.TestDocked) { _m.TestUndock(); } _m.HudRef.Toast("", 0.01f); }, 20);   // der 30-s-Prüftoast aus „dock-menue-toast“ gilt nur dort (lief je nach Bildrate bis ins Schiffsmenü/den Ladebildschirm)
 			foreach (var (id, _, _) in SpaceAdventure.Ui.Screens.CommandAreas.All)
 				Add("kz-" + id, () => { _m.TestOpenCcArea(id); }, 12);
 			// Geldverlauf: volle Liste (alle Kategorien, lange Gegenstellen, Großbeträge, Schulden) und gefilterte Stunde
@@ -291,7 +291,7 @@ public partial class UiCheck : Node
 					if (_m.TestDocked) _m.TestUndock();
 					var ids = new List<SpaceSim.Core.Model.ShipId>();
 					foreach (var s0 in w.Ships.Values.Where(x => x.IsPlayer && x.Id != w.PlayerShip).Take(3)) ids.Add(s0.Id);
-					while (ids.Count < 3) { var sp = SpaceSim.Core.Simulation.DebugSpawn.SpawnShip(w, "pip", out _); if (sp is null) break; ids.Add(sp.Id); }
+					while (ids.Count < 3) { var sp = SpaceSim.Core.Simulation.DebugSpawn.SpawnShip(w, "pip", out _); if (sp is null) { break; } ids.Add(sp.Id); }
 					_m.TestOpenCcArea(SpaceAdventure.Ui.Screens.CommandAreas.Assets);
 					var a = _m.HudRef.CcAssets;
 					a.TestSetMulti(true); a.TestMultiSelect(ids);

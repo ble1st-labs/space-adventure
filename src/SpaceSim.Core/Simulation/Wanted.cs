@@ -134,7 +134,7 @@ public static class Wanted
                 if (u.Tick - w.LastCrimeTick < r.WantedMinTicks) continue;
                 int before = Level(r, w.Heat);
                 w.Heat -= r.WantedDecayPerTick * dt;
-                if (w.Heat <= 0f) { a.Wanted.Remove(f); if (before != 0) u.Events.Publish(new WantedChanged(a.Id, f, before, 0)); continue; }
+                if (w.Heat <= 0f) { a.Wanted.Remove(f); if (before != 0) { u.Events.Publish(new WantedChanged(a.Id, f, before, 0)); } continue; }
                 int after = Level(r, w.Heat);
                 if (after != before) u.Events.Publish(new WantedChanged(a.Id, f, before, after));
             }

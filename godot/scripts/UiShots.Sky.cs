@@ -66,7 +66,7 @@ public partial class UiShots
 				_stage = 599_030; _wait = 120; return;
 			}
 			// flache Rückansicht: Höhe 45 → 15 (drei Stufen tiefer), Abstand 35
-			case 599_030: for (int i = 0; i < 3; i++) _m.TestCameraAction("chase_down"); _stage = 599_031; _wait = 90; return;
+			case 599_030: for (int i = 0; i < 3; i++) { _m.TestCameraAction("chase_down"); } _stage = 599_031; _wait = 90; return;
 			case 599_031: SkyCapture(F("rueck-flach"), sec); _m.TestSetChase(120f, 15f); _stage = 599_032; _wait = 90; return;
 			// steile Rückansicht (Höhe 120 / Abstand 15, fast senkrecht): der Himmel neigt sich mit, der Planet bleibt oben vorn
 			case 599_032: SkyCapture(F("rueck-steil"), sec); _m.TestSetChase(15f, 100f); _stage = 599_033; _wait = 90; return;
@@ -122,7 +122,7 @@ public partial class UiShots
 			else
 			{
 				lums.Sort();
-				float mean = 0f; foreach (var l in lums) mean += l; mean /= lums.Count;
+				float mean = 0f; foreach (var l in lums) { mean += l; } mean /= lums.Count;
 				line = $"{file}\tNeigung {pitch:0.0}°\tPlanet {100.0 * lums.Count / all:0.0} % des Bildes\tmittlere Leuchtdichte {mean:0.0}\t90 % {lums[(int)(0.9f * (lums.Count - 1))]:0.0}\tmax {lums[^1]:0}\tBildmitte {(centre ? "IM Planeten" : "frei")}\tScheibe x {minX:0.00}–{maxX:0.00} (Mitte {sx / lums.Count:0.00}), y {minY:0.00}–{maxY:0.00} (Mitte {sy / lums.Count:0.00}; 0 = oben)";
 			}
 			GD.Print("[sky-messung] " + line);

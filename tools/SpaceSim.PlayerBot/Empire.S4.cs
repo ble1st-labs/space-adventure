@@ -86,7 +86,7 @@ public sealed partial class Empire
     /// <summary>Logistik und Wachen; wird vom Bot in jedem Schritt und in der Belagerungsschleife aufgerufen.</summary>
     void S4Tick()
     {
-        if (!S4 || U.Tick < _s4Next || U.PlayerFaction is not { } me) return; _s4Next = U.Tick + 50;
+        if (!S4 || U.Tick < _s4Next || U.PlayerFaction is not { } me) { return; } _s4Next = U.Tick + 50;
         // 1) Nachschubfahrten
         foreach (var kv in _resup.ToList())
         {
@@ -94,8 +94,8 @@ public sealed partial class Empire
             if (s.DockedAt == st.Id)
             {
                 LoadUp(s, st);
-                if (AmmoFrac(s) < AmmoReturn) { _dry[s.Id] = U.Tick + 8000; DryVisits++; if (DryVisits <= 25) S4Note($"Nachschub leer bei {st.Name}: #{s.Id.Value} {s.ModelKey} bleibt bei {AmmoFrac(s):0.00} (Regal {AmmoStock(st):0})"); _resup.Remove(kv.Key); if (s.Command is not null) Commands.Cancel(U, s, "Regal leer"); }
-                else if (AmmoFrac(s) > 0.6f || U.Tick - (s.CommandSince) > 40000) { _resup.Remove(kv.Key); if (s.Command is not null) Commands.Cancel(U, s, "nachgeladen"); }
+                if (AmmoFrac(s) < AmmoReturn) { _dry[s.Id] = U.Tick + 8000; DryVisits++; if (DryVisits <= 25) { S4Note($"Nachschub leer bei {st.Name}: #{s.Id.Value} {s.ModelKey} bleibt bei {AmmoFrac(s):0.00} (Regal {AmmoStock(st):0})"); } _resup.Remove(kv.Key); if (s.Command is not null) { Commands.Cancel(U, s, "Regal leer"); } }
+                else if (AmmoFrac(s) > 0.6f || U.Tick - (s.CommandSince) > 40000) { _resup.Remove(kv.Key); if (s.Command is not null) { Commands.Cancel(U, s, "nachgeladen"); } }
                 else { _supFail[st.Id] = U.Tick; var alt = SupplyFor(s); if (alt is not null && alt.Id != st.Id) { _resup[kv.Key] = alt.Id; Commands.Give(U, s, new GoToCommand(alt.Sector, alt.DockPoint(s.Id), alt.Id), out _, ignoreCapacity: !U.Rules.FleetCapacityHonest); } else _resup.Remove(kv.Key); }
             }
             else if (s.Command is null && s.Transit is null) Commands.Give(U, s, new GoToCommand(st.Sector, st.DockPoint(s.Id), st.Id), out _, ignoreCapacity: !U.Rules.FleetCapacityHonest);
@@ -115,8 +115,8 @@ public sealed partial class Empire
         foreach (var kv in _garrison.ToList())
         {
             if (!U.Ships.TryGetValue(kv.Key, out var g)) { _garrison.Remove(kv.Key); continue; }
-            if (!U.Stations.TryGetValue(kv.Value, out var st) || st.Owner != U.PlayerActor) { _garrison.Remove(kv.Key); if (g.Command is GuardCommand) Commands.Cancel(U, g, "Station nicht mehr mein"); continue; }
-            if (U.Sectors[st.Sector].Owner == me) { _garrison.Remove(kv.Key); GuardsReleased++; if (g.Command is GuardCommand) Commands.Cancel(U, g, "Sektor gekippt"); S4Note($"Wache #{g.Id.Value} entlassen: Sektor {U.Sectors[st.Sector].Name} gehört mir"); }
+            if (!U.Stations.TryGetValue(kv.Value, out var st) || st.Owner != U.PlayerActor) { _garrison.Remove(kv.Key); if (g.Command is GuardCommand) { Commands.Cancel(U, g, "Station nicht mehr mein"); } continue; }
+            if (U.Sectors[st.Sector].Owner == me) { _garrison.Remove(kv.Key); GuardsReleased++; if (g.Command is GuardCommand) { Commands.Cancel(U, g, "Sektor gekippt"); } S4Note($"Wache #{g.Id.Value} entlassen: Sektor {U.Sectors[st.Sector].Name} gehört mir"); }
         }
     }
 
@@ -163,7 +163,7 @@ public sealed partial class Empire
             _s4csv = new StreamWriter(Path.Combine(S4Out, "s4zeit.csv")) { AutoFlush = true };
             _s4csv.WriteLine("tick;kasse;schiffe;kampf;gross;sektoren;eigeneStationen;kriege;feind;rel1;rel2;rel3;rel4;sperren;nachschub_unterwegs;wachen;nachschubfahrten;nachgeladen;trocken;regal_munition;mun_mittel;verluste;einfluss_je_sektor");
         }
-        if (U.Tick < _s4csvNext) return; _s4csvNext = U.Tick + 10000;
+        if (U.Tick < _s4csvNext) { return; } _s4csvNext = U.Tick + 10000;
         float shelf = U.StationsById().Where(x => !x.IsBuildSite && U.StationTypes[x.TypeKey].Services.Contains("rearm")).Sum(AmmoStock);
         var own = PlayerFleet.Owned(U);
         var wars = U.Wars.Where(w => w.Involves(me)).Select(w => w.Other(me).Value).ToList();

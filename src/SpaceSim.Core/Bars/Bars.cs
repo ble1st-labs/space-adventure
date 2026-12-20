@@ -72,7 +72,7 @@ public static class Bars
     public static bool Reveal(Universe u, Station st, int field)
     {
         if (OpenTicket(u) is not { } t || t.Station != st.Id) return false;
-        if (field < 0) { if (t.AllRevealed) return false; t.Revealed = (1 << Scratchcard.Fields) - 1; return true; }
+        if (field < 0) { if (t.AllRevealed) { return false; } t.Revealed = (1 << Scratchcard.Fields) - 1; return true; }
         if (field >= Scratchcard.Fields || t.IsRevealed(field)) return false;
         t.Revealed |= 1 << field;
         return true;

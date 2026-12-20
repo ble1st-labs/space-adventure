@@ -194,21 +194,21 @@ public sealed class Hunter
             if (!U.Ships.ContainsKey(prey.Id)) return true;
             if (prey.Sector == P.Me.Sector) break;
         }
-        var me = P.Me; if (me.DockedAt.Value != 0) P.Undock(); me = P.Me;
+        var me = P.Me; if (me.DockedAt.Value != 0) { P.Undock(); } me = P.Me;
         for (int round = 0; round < 14 && U.Ships.ContainsKey(prey.Id); round++)
         {
             me = P.Me;
             if (me.Hull < me.MaxHull * 0.3f) { _why = $"Hülle {me.Hull:0}"; return false; }
             var pos = PlayerCombat.PositionOf(U, prey.Id);
-            if (pos is null || pos.Value.Sector != me.Sector) { if (!P.GoToSector(prey.Sector, out _)) return false; P.Run(60); continue; }
+            if (pos is null || pos.Value.Sector != me.Sector) { if (!P.GoToSector(prey.Sector, out _)) { return false; } P.Run(60); continue; }
             if (me.DockedAt.Value != 0) { P.Undock(); me = P.Me; }
             var dir = pos.Value.Pos - me.Position;
             if (dir.Length > 60f)
             {
                 if (!P.FlyTo(pos.Value.Pos - dir.Normalized() * 40f)) { P.Fight(400); continue; }
-                me = P.Me; pos = PlayerCombat.PositionOf(U, prey.Id); if (pos is null) continue; dir = pos.Value.Pos - me.Position;
+                me = P.Me; pos = PlayerCombat.PositionOf(U, prey.Id); if (pos is null) { continue; } dir = pos.Value.Pos - me.Position;
             }
-            foreach (var sl in PlayerGunnery.WeaponSlots(U, me)) { var gs = PlayerGunnery.TryFire(U, me, sl, prey.Id, FiringArc.Bearing(dir.Length > 0.01f ? dir.Normalized() : new Vec2(0, -1))); shots++; if (gs.Result == GunResult.Fired) fired++; else _why = gs.Result + ":" + gs.Message; }
+            foreach (var sl in PlayerGunnery.WeaponSlots(U, me)) { var gs = PlayerGunnery.TryFire(U, me, sl, prey.Id, FiringArc.Bearing(dir.Length > 0.01f ? dir.Normalized() : new Vec2(0, -1))); shots++; if (gs.Result == GunResult.Fired) { fired++; } else _why = gs.Result + ":" + gs.Message; }
             P.Step(); P.Fight(400);
         }
         if (!U.Ships.ContainsKey(prey.Id)) return true;

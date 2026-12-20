@@ -68,7 +68,7 @@ public class Phase32Tests
         var (u, ship, sector, rock, pos, dir) = PlayerAtRock();
         var ev = Capture(u);
         var chunks = new OreChunks(seed: 3);
-        void Anchor() { for (int i = 0; i < 40; i++) chunks.Contact(u, ship, sector, pos, dir, 0.05f); Assert.Equal(AnchorState.Held, MiningAnchor.State(u, ship)); }
+        void Anchor() { for (int i = 0; i < 40; i++) { chunks.Contact(u, ship, sector, pos, dir, 0.05f); } Assert.Equal(AnchorState.Held, MiningAnchor.State(u, ship)); }
         Anchor();
         MiningAnchor.Release(u, ship, sector.Id, "released");
         Assert.Equal(0, ship.AnchorRock);

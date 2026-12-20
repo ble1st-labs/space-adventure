@@ -47,7 +47,7 @@ public sealed partial class HelpScreen : CommandScreen, ISessionScreen
 	public KitButton? TestTopic(string key) => _topicButtons.TryGetValue(key, out var b) && IsInstanceValid(b) && b.IsInsideTree() ? b : null;
 	public LineEdit? TestSearch => _search;
 	/// <summary>Selbsttest: Suche wie getippt setzen (filtert die Liste sofort).</summary>
-	public void TestSetQuery(string q) { _query = q; if (_search is not null && IsInstanceValid(_search)) _search.Text = q; FillList(); }
+	public void TestSetQuery(string q) { _query = q; if (_search is not null && IsInstanceValid(_search)) { _search.Text = q; } FillList(); }
 	public KitScroll? TestAreaScroll => _inner?.GetParent() as KitScroll;
 
 	protected override void BuildContent(Control inner)

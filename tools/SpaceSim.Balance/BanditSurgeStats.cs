@@ -18,7 +18,7 @@ sealed class BanditSurgeStats
     {
         switch (e)
         {
-            case BanditExpanded be: _expanded++; if (be.Taken) _taken++; Log(u, $"t{u.Tick} Ausbau {u.Sectors[be.Sector].Name}{(be.Taken ? " (übernommen)" : "")}"); break;
+            case BanditExpanded be: _expanded++; if (be.Taken) { _taken++; } Log(u, $"t{u.Tick} Ausbau {u.Sectors[be.Sector].Name}{(be.Taken ? " (übernommen)" : "")}"); break;
             case BanditsMerged bm: _merged++; Log(u, $"t{u.Tick} Zusammenschluss {u.ActorName(bm.Absorbed)} → {u.ActorName(bm.Absorber)}"); break;
             case BanditCampaignStarted bc:
                 _campaigns++;

@@ -62,7 +62,7 @@ sealed class WelleNStats
 
     public void On(Universe u, SimEvent e)
     {
-        if (_from < 0) { if (e is YardRescued) _rescued++; return; }
+        if (_from < 0) { if (e is YardRescued) { _rescued++; } return; }
         switch (e)
         {
             case TradeCompleted tc when u.Ships.TryGetValue(tc.Ship, out var s) && s.Controller == Controller.Ai: _trips++; break;

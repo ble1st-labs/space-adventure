@@ -83,7 +83,7 @@ public class SchwarzmarktNpcTests
     {
         var (u, ship, _, food) = Setup(lawfulness);
         int discards = 0, trades = 0;
-        u.Events.Raised += e => { if (e is CargoDiscarded cd && cd.Ship == ship.Id) discards++; if (e is BlackMarketNpcTrade) trades++; };
+        u.Events.Raised += e => { if (e is CargoDiscarded cd && cd.Ship == ship.Id) { discards++; } if (e is BlackMarketNpcTrade) { trades++; } };
         new TraderSystem().Step(u, 1);
         Assert.Equal(1, discards);
         Assert.Equal(0, trades);

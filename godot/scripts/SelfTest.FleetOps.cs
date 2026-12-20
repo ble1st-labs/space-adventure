@@ -230,9 +230,9 @@ public partial class SelfTest
 			TapNode(w, true);
 			return false;
 		}
-		if (f == s7 + 3) { if (_p28Press is { } p) Tap(p, false); return false; }
+		if (f == s7 + 3) { if (_p28Press is { } p) { Tap(p, false); } return false; }
 		if (f == s7 + 5) { TapNode(_m.HudRef.Flight.TestWingAttack, true); return false; }
-		if (f == s7 + 6) { if (_p28Press is { } p) Tap(p, false); return false; }
+		if (f == s7 + 6) { if (_p28Press is { } p) { Tap(p, false); } return false; }
 		if (f == s7 + 8)
 		{
 			int n = new[] { _foA, _foC, _foD }.Count(id => u.Ships[id].Command is AttackCommand ac && ac.Ship == _foT);

@@ -82,7 +82,7 @@ public partial class SelfTest
 				BmVisible(edit);
 				return false;
 			}
-			case 64: { var e = hud.ShipMenu.TestBlueprintEdit; if (e is not null) Tap(e.GetGlobalRect().GetCenter(), true); return false; }
+			case 64: { var e = hud.ShipMenu.TestBlueprintEdit; if (e is not null) { Tap(e.GetGlobalRect().GetCenter(), true); } return false; }
 			case 66:
 			{
 				var e = hud.ShipMenu.TestBlueprintEdit;
@@ -128,8 +128,8 @@ public partial class SelfTest
 				if (hud.DockShipyard.TestBuyButton($"blueprint:{_bmBp}") is { } rb) BmVisible(rb);
 				return false;
 			}
-			case 116: if (_bmRetried) TapKit(hud.DockShipyard.TestBuyButton($"blueprint:{_bmBp}"), true, "Kaufen (Bauplan)"); return false;
-			case 118: if (_bmRetried) TapKit(hud.DockShipyard.TestBuyButton($"blueprint:{_bmBp}"), false, "Kaufen (Bauplan)"); return false;
+			case 116: if (_bmRetried) { TapKit(hud.DockShipyard.TestBuyButton($"blueprint:{_bmBp}"), true, "Kaufen (Bauplan)"); } return false;
+			case 118: if (_bmRetried) { TapKit(hud.DockShipyard.TestBuyButton($"blueprint:{_bmBp}"), false, "Kaufen (Bauplan)"); } return false;
 			case 119:
 				if (_bmRetried) { BmBoughtChecks(u, hud); _m.TestOpenCcArea(Ui.Screens.CommandAreas.Comms); }
 				return false;
@@ -147,7 +147,7 @@ public partial class SelfTest
 				_bmTreasury = guild.Treasury.Credits;
 				return false;
 			}
-			case 134: { var b = hud.CcComms.TestMercButton($"merc:hire:{_bmGuild.Value}:3"); if (b is not null) BmVisible(b); return false; }
+			case 134: { var b = hud.CcComms.TestMercButton($"merc:hire:{_bmGuild.Value}:3"); if (b is not null) { BmVisible(b); } return false; }
 			case 136:
 			{
 				var b = hud.CcComms.TestMercButton($"merc:hire:{_bmGuild.Value}:3");

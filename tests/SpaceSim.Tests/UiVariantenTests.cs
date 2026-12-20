@@ -40,7 +40,7 @@ public class UiVariantenTests
                                     foreach (bool fire in new[] { false, true })
                                     {
                                         var l = FlightHudLayout.Compute(w / f, h / f, s, groups, bays, ex, fire, true, true, v, ctx);
-                                        if (l.Overflow != 0) { bad++; if (bad < 8) _out.WriteLine($"{v} {w}x{h} f{f} g{groups} b{bays} ex{ex} fire{fire} {ctx}: Überlauf {l.Overflow} {Why(l)}"); continue; }
+                                        if (l.Overflow != 0) { bad++; if (bad < 8) { _out.WriteLine($"{v} {w}x{h} f{f} g{groups} b{bays} ex{ex} fire{fire} {ctx}: Überlauf {l.Overflow} {Why(l)}"); } continue; }
                                         foreach (var (it, r) in l.Rects)
                                             if (!l.Hidden(it) && r.W > 0f && FlightHudLayout.IsInteractive(it) && (r.W < FlightHudLayout.Tap - 0.01f || r.H < FlightHudLayout.Tap - 0.01f))
                                             { bad++; _out.WriteLine($"{v}: {it} zu klein {r}"); }

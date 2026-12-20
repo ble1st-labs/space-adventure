@@ -746,7 +746,7 @@ public class SecurityTests
         {
             switch (e)
             {
-                case RaidResolved r: raids++; loot += r.LootValue; if (r.Police.Value != 0) policeActs++; if (r.VictimDestroyed) lost++; break;
+                case RaidResolved r: raids++; loot += r.LootValue; if (r.Police.Value != 0) { policeActs++; } if (r.VictimDestroyed) { lost++; } break;
                 case RaiderIntercepted: policeActs++; break;
                 case TradeCompleted t: trade += t.Revenue; break;
             }

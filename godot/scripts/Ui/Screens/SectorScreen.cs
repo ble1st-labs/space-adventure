@@ -258,7 +258,7 @@ public sealed partial class SectorScreen : CommandScreen, ISessionScreen
 		if (!Knowledge.KnowsSector(u, sel)) return false;   // Ausbau Punkt 16: kein Autopilot zu Unbekanntem
 		if (_selStation is { } sid && u.Stations.TryGetValue(sid, out var st))
 		{
-			if (st.Sector != u.PlayerSector) { if (!u.IsReachable(u.PlayerSector, st.Sector, PlayerProfile(u))) return false; nav = Navigator.ForSector(u, st.Sector, u.PlayerShip); return true; }
+			if (st.Sector != u.PlayerSector) { if (!u.IsReachable(u.PlayerSector, st.Sector, PlayerProfile(u))) { return false; } nav = Navigator.ForSector(u, st.Sector, u.PlayerShip); return true; }
 			nav = Navigator.ForStation(u, sid, u.PlayerShip); dock = sid; return true;
 		}
 		if (_selGate is { } gid && u.Gates.TryGetValue(gid, out var g))
@@ -441,7 +441,7 @@ public sealed partial class SectorScreen : CommandScreen, ISessionScreen
 			{
 				var p = c + new Vector2(MathF.Cos(i * Mathf.Tau / n) * sx, MathF.Sin(i * Mathf.Tau / n)) * r;
 				if (rect.HasPoint(p)) pts.Add(p);
-				else { if (pts.Count >= 2) DrawPolyline(pts.ToArray(), col, width, true); pts.Clear(); }
+				else { if (pts.Count >= 2) { DrawPolyline(pts.ToArray(), col, width, true); } pts.Clear(); }
 			}
 			if (pts.Count >= 2) DrawPolyline(pts.ToArray(), col, width, true);
 		}

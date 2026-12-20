@@ -102,7 +102,7 @@ public sealed partial class FactionsScreen : CommandScreen, ISessionScreen
 			row.AddThemeStyleboxOverride("panel", Box(isSel ? new Color(0.14f, 0.24f, 0.42f, 0.95f) : Card, isSel ? Cyan : null, 8, isSel ? 2 : 0, 8));
 			row.CustomMinimumSize = new Vector2(388, 84);
 			var id = a.Id;
-			UiKit.OnTap(row, () => { Selected = id; if (narrow) _detailOpen = true; Invalidate(); });   // Runde 37: Wisch wählt nichts; schmal öffnet das Detail
+			UiKit.OnTap(row, () => { Selected = id; if (narrow) { _detailOpen = true; } Invalidate(); });   // Runde 37: Wisch wählt nichts; schmal öffnet das Detail
 			float rel = Relations.Effective(u, a.Id, u.PlayerActor);
 			row.AddChild(new ActorRow(a, ColorOf(u, a.Id), rel, isSel));
 			list.AddChild(row);

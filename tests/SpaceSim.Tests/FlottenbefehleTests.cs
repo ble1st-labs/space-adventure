@@ -61,7 +61,7 @@ public class FlottenbefehleTests
     static bool RunUntil(Universe u, Func<bool> done, int max)
     {
         var r = new SimulationRunner();
-        for (int i = 0; i < max; i++) { if (done()) return true; r.Step(u); }
+        for (int i = 0; i < max; i++) { if (done()) { return true; } r.Step(u); }
         return done();
     }
 
@@ -175,7 +175,7 @@ public class FlottenbefehleTests
         var yard = St(u, 18);
         var trader = Npc(u, "mule", yard, yard.Position + new Vec2(100f, 0f));
         var ships = Enumerable.Range(0, 24).Select(_ => Own(u, "falcon", yard)).ToList();
-        foreach (var s in ships) { if (Commands.CapacityIssue(u, s) is not null) break; Give(u, s, new HoldCommand()); }
+        foreach (var s in ships) { if (Commands.CapacityIssue(u, s) is not null) { break; } Give(u, s, new HoldCommand()); }
         var last = ships.First(s => s.Command is null);
         Assert.False(Commands.Give(u, last, new AttackCommand(trader.Id, default, default, trader.Sector), out var m));
         Assert.Contains("Befehlskapazität", m);

@@ -34,9 +34,9 @@ public partial class SiteTransfer : Node3D
 	/// <summary>Selbsttest: Zahl der bisher gestarteten Übertragungen.</summary>
 	public int Started { get; private set; }
 	/// <summary>Selbsttest: laufende Übertragungen, die vor der <paramref name="serial"/>-ten gestartet wurden (spätere — etwa Polier-Pulse — zählen nicht).</summary>
-	public int ActiveStartedBefore(int serial) { int n = 0; foreach (var s in _streams) if (s.Serial < serial) n++; return n; }
+	public int ActiveStartedBefore(int serial) { int n = 0; foreach (var s in _streams) { if (s.Serial < serial) n++; } return n; }
 	/// <summary>Selbsttest: Zahl der Kisten, die in allen laufenden Übertragungen unterwegs sind.</summary>
-	public int CrateCount { get { int n = 0; foreach (var s in _streams) n += s.Crates.Count; return n; } }
+	public int CrateCount { get { int n = 0; foreach (var s in _streams) { n += s.Crates.Count; } return n; } }
 
 	/// <summary>Startet eine Übertragung <paramref name="from"/> → <paramref name="to"/> (Weltpunkte), <paramref name="crates"/> Kisten über <paramref name="seconds"/>.</summary>
 	public void Add(Vector3 from, Vector3 to, float seconds, int crates)
@@ -86,7 +86,7 @@ public partial class SiteTransfer : Node3D
 		{
 			var s = _streams[i];
 			double k = (now - s.T0) / s.Dur;
-			if (k >= 1.0) { s.Beam.QueueFree(); foreach (var c in s.Crates) c.QueueFree(); _streams.RemoveAt(i); continue; }
+			if (k >= 1.0) { s.Beam.QueueFree(); foreach (var c in s.Crates) { c.QueueFree(); } _streams.RemoveAt(i); continue; }
 			float fade = (float)Mathf.Min(Mathf.Min(k * 6.0, (1.0 - k) * 6.0), 1.0);   // Strahl blendet ein und aus
 			PlaceBeam(s.Beam, s.From, s.To, Mathf.Max(0.05f, fade) * (0.8f + 0.2f * Mathf.Sin((float)now * 18f)));
 			int n = s.Crates.Count;

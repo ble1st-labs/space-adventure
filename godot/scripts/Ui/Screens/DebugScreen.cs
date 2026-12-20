@@ -53,7 +53,7 @@ public sealed partial class DebugScreen : CommandScreen, ISessionScreen
 		float colW = narrow ? iw - 24f : (iw - 48f) / 3f;
 		Column(inner, 12f, top, colW, narrow ? colH / 3f - 8f : colH, "Schiffe (eigene, gratis)",
 			DebugSpawn.ShipModels(u).Select(m => (m.Key, m.Name, u.ShipClasses.TryGetValue(m.ClassKey, out var c) ? c.Name : "")).ToList(),
-			key => { var s = DebugSpawn.SpawnShip(u, key, out var msg); _message = msg; if (s is not null) _target = s.Id; Invalidate(); });
+			key => { var s = DebugSpawn.SpawnShip(u, key, out var msg); _message = msg; if (s is not null) { _target = s.Id; } Invalidate(); });
 		Column(inner, narrow ? 12f : 24f + colW, narrow ? top + colH / 3f : top, colW, narrow ? colH / 3f - 8f : colH, "Stationen (eigene, fertig)",
 			DebugSpawn.StationTypes(u).Select(t => (t.Key, t.Name, t.Size.ToString())).ToList(),
 			key => { DebugSpawn.SpawnStation(u, key, out var msg); _message = msg; Invalidate(); });

@@ -248,7 +248,7 @@ public sealed class SecuritySystem : ISimSystem
     public static void Assign(Universe u, FactionId f, List<Ship> police)
     {
         var terr = Territory(u, f);
-        if (terr.Count == 0) { foreach (var p in police) p.DutySector = default; return; }
+        if (terr.Count == 0) { foreach (var p in police) { p.DutySector = default; } return; }
         var quota = Quotas(u, terr, police.Count);
         var count = terr.ToDictionary(s => s.Id, _ => 0);
         var free = new List<Ship>();

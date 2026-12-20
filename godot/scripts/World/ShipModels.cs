@@ -49,7 +49,7 @@ public sealed class HardpointSet
 	/// <summary>Zahl der gebundenen Stellungen.</summary>
 	public int Count => _byIndex.Count;
 	/// <summary>Zahl der Stellungen mit drehbarem Turm-Node.</summary>
-	public int TurretCount { get { int n = 0; foreach (var b in _byIndex.Values) if (b.Turret && b.Aims) n++; return n; } }
+	public int TurretCount { get { int n = 0; foreach (var b in _byIndex.Values) { if (b.Turret && b.Aims) n++; } return n; } }
 
 	/// <summary>Stellungen an ein instanziertes Modell (<paramref name="model"/> = Szenenwurzel, Modellraum = ihr lokaler Raum) binden.</summary>
 	public static HardpointSet Bind(Node3D model, IEnumerable<HardpointDef> defs)

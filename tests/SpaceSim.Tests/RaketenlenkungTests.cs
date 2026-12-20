@@ -87,7 +87,7 @@ public class RaketenlenkungTests
     static int Draws(ulong before, ulong after)
     {
         var r = new DeterministicRng(0) { State = before };
-        for (int i = 0; i <= 10; i++) { if (r.State == after) return i; r.NextDouble(); }
+        for (int i = 0; i <= 10; i++) { if (r.State == after) { return i; } r.NextDouble(); }
         return -1;
     }
 

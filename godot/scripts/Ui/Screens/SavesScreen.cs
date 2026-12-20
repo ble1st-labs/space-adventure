@@ -172,7 +172,7 @@ public sealed partial class SavesScreen : Control
 	public List<string> TestTexts()
 	{
 		var list = new List<string>();
-		void Walk(Node n) { foreach (var c in n.GetChildren()) { if (c is Label l && !l.IsQueuedForDeletion()) list.Add(l.Text); Walk(c); } }
+		void Walk(Node n) { foreach (var c in n.GetChildren()) { if (c is Label l && !l.IsQueuedForDeletion()) { list.Add(l.Text); } Walk(c); } }
 		Walk(this);
 		return list;
 	}

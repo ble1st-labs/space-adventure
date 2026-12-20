@@ -76,7 +76,7 @@ public partial class SelfTest
 			case 14: case 16: case 18:
 			{
 				var b = R45Button(hud.CcComms, "Bündnis vorschlagen");
-				if (b is null) { if (f == 18) Fail("45: Taste „Bündnis vorschlagen“ fehlt oder aus"); return false; }
+				if (b is null) { if (f == 18) { Fail("45: Taste „Bündnis vorschlagen“ fehlt oder aus"); } return false; }
 				if (R45Visible(hud, b) is { } at) { _r45At = at; }
 				return false;
 			}

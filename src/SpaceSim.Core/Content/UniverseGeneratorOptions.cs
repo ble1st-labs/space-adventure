@@ -230,7 +230,7 @@ public sealed class UniverseGeneratorOptions
         b.Add(Checksum(b));
         var raw = Base32(b);
         var sb = new StringBuilder();
-        for (int i = 0; i < raw.Length; i++) { if (i > 0 && i % 4 == 0) sb.Append('-'); sb.Append(raw[i]); }
+        for (int i = 0; i < raw.Length; i++) { if (i > 0 && i % 4 == 0) { sb.Append('-'); } sb.Append(raw[i]); }
         return sb.ToString();
     }
 

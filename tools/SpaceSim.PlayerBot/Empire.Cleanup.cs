@@ -65,7 +65,7 @@ public sealed class CleanupMeasure
     }
     public void OnTick()
     {
-        if (U.Tick < _next) return; _next = U.Tick + 10000;
+        if (U.Tick < _next) { return; } _next = U.Tick + 10000;
         if (U.PlayerFaction is not { } me) return;
         var npcIds = U.NpcFactionIds();
         int npcSt = U.Stations.Values.Count(x => x.Owner != U.PlayerActor && !x.IsBuildSite && !StationProtection.IsHideout(U, x) && npcIds.Contains(new FactionId(x.Owner.Value)));

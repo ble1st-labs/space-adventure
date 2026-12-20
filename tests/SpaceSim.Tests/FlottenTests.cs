@@ -314,7 +314,7 @@ public class FlottenTests
         for (int i = 0; i < 8000; i++)
         {
             runner.Step(u);
-            if (i % 50 == 0 && tr.Transit is null && es.Transit is null) { samples++; if (tr.Sector == es.Sector) together++; trSectors.Add(tr.Sector); }
+            if (i % 50 == 0 && tr.Transit is null && es.Transit is null) { samples++; if (tr.Sector == es.Sector) { together++; } trSectors.Add(tr.Sector); }
         }
         int trades = ev.OfType<TradeCompleted>().Count(t => t.Ship == tr.Id);
         Row("trade", tr, trades > 0 && tr.Command is TradeCommand, $"{trades} Verkäufe in {trSectors.Count} Sektoren");
@@ -464,7 +464,7 @@ public class FlottenTests
             {
                 case TradeCompleted t when own.Contains(t.Ship):
                     { var c = perShip[t.Ship]; perShip[t.Ship] = (c.Rev + t.Revenue, c.Cost, c.Trips + 1, c.Refused); inSum += t.Revenue; run.Revenue += t.Revenue; run.Trips++;
-                      if (limits.TryGetValue(t.Ship, out var l) && !AutoLimitRules.InRange(u, l, u.Stations.TryGetValue(t.To, out var to) ? to.Sector : default) && t.To.Value != 0) run.Violations.Add($"#{t.Ship.Value} verkaufte außerhalb des Radius"); break; }
+                      if (limits.TryGetValue(t.Ship, out var l) && !AutoLimitRules.InRange(u, l, u.Stations.TryGetValue(t.To, out var to) ? to.Sector : default) && t.To.Value != 0) { run.Violations.Add($"#{t.Ship.Value} verkaufte außerhalb des Radius"); } break; }
                 case TradeCompleted nt when !own.Contains(nt.Ship): run.NpcTradeRevenue += nt.Revenue; run.NpcTradeUnits += nt.Amount; break;
                 case PlayerSold ps when own.Contains(ps.Ship):
                     { var c = perShip[ps.Ship]; perShip[ps.Ship] = (c.Rev + ps.Revenue, c.Cost, c.Trips + 1, c.Refused); inSum += ps.Revenue; run.Revenue += ps.Revenue; break; }
@@ -483,7 +483,7 @@ public class FlottenTests
                         break;
                     }
                 case TraderBuyRefused rf when own.Contains(rf.Ship):
-                    { var c = perShip[rf.Ship]; perShip[rf.Ship] = (c.Rev, c.Cost, c.Trips, c.Refused + 1); run.Refused++; if (rf.Reason == "price_limit") run.RefusedPrice++; else run.RefusedLoss++; break; }
+                    { var c = perShip[rf.Ship]; perShip[rf.Ship] = (c.Rev, c.Cost, c.Trips, c.Refused + 1); run.Refused++; if (rf.Reason == "price_limit") { run.RefusedPrice++; } else run.RefusedLoss++; break; }
                 case BerthFeePaid bf when bf.Actor == u.PlayerActor: outSum += bf.Amount; run.Berth += bf.Amount; break;
                 case FleetUpkeepPaid fu when fu.Actor == u.PlayerActor: outSum += fu.Amount; run.Upkeep += fu.Amount; break;
                 case FleetLevyPaid fl: outSum += fl.Levy; break;   // Welle B: Abgabe auf den Flottengewinn (aus der Spielerkasse)
@@ -493,9 +493,9 @@ public class FlottenTests
                 case AmmoRearmed ar when own.Contains(ar.Ship) && ar.Payer == u.PlayerActor: outSum += ar.Cost; break;
                 case CargoDiscarded cd when own.Contains(cd.Ship): run.Discarded++; break;
                 case CargoJettisoned cj when own.Contains(cj.Ship): run.Discarded++; break;
-                case RaidResolved rr when own.Contains(rr.Victim): run.Raids++; if (rr.AttackerWon) run.RaidLoss += rr.LootValue; break;
+                case RaidResolved rr when own.Contains(rr.Victim): run.Raids++; if (rr.AttackerWon) { run.RaidLoss += rr.LootValue; } break;
                 case ShipDeparted sd when !own.Contains(sd.Ship) && sd.Role == ShipRole.Trader:
-                    if (sd.Reason == DepartureReason.Bankrupt) run.NpcBankrupt++; else if (sd.Reason == DepartureReason.Unprofitable) run.NpcUnprofitable++;
+                    if (sd.Reason == DepartureReason.Bankrupt) { run.NpcBankrupt++; } else if (sd.Reason == DepartureReason.Unprofitable) run.NpcUnprofitable++;
                     break;
             }
         };

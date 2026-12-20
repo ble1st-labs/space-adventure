@@ -36,7 +36,7 @@ public class FirmensitzTests
     {
         var free = u.ShipsById().Where(s => s.IsEconomyAi && s.Owner == u.FreeActor && s.Transit is null).Take(ships).ToList();
         Assert.Equal(ships, free.Count);
-        foreach (var s in free) { if (s.Sector != Alpha) u.MoveShip(s, Alpha); s.Credits = credits; }
+        foreach (var s in free) { if (s.Sector != Alpha) { u.MoveShip(s, Alpha); } s.Credits = credits; }
         var id = ActorRules.Promote(u, free[0]);
         foreach (var s in free) s.Owner = id;
         var a = u.Actors[id];
@@ -337,7 +337,7 @@ public class FirmensitzTests
     {
         var u = DemoUniverse.Create();
         int seats = 0, offices = 0;
-        u.Events.Raised += e => { if (e is CompanySeatFounded) seats++; if (e is OfficeFounded) offices++; };
+        u.Events.Raised += e => { if (e is CompanySeatFounded) { seats++; } if (e is OfficeFounded) { offices++; } };
         var run = new SimulationRunner();
         run.Run(u, 20_000);
         // Fehlerrunde 2: Zufallsfolge der Standardwelt hat sich verschoben (reparierende Arbeitsschiffe) — Sitz und Büro kommen in 20 000 Takten nicht mehr sicher, bis 60 000 schon

@@ -264,7 +264,7 @@ public class Runde32Tests
         float paid = b.Cost / b.Units;
         Tick(u);
         float total = 0f; int n = 0;
-        for (int i = 0; i < 20; i++) { var r = TradeActions.Sell(u, p, st, g, 1f); if (r.Sold.GetValueOrDefault(g) <= 0f) break; total += r.Revenue; n++; }
+        for (int i = 0; i < 20; i++) { var r = TradeActions.Sell(u, p, st, g, 1f); if (r.Sold.GetValueOrDefault(g) <= 0f) { break; } total += r.Revenue; n++; }
         Assert.True(n >= 15, $"nur {n} Stücke verkauft");
         Assert.True(total <= n * paid + 0.5f, $"Erlös {total} > {n} × {paid}");
     }

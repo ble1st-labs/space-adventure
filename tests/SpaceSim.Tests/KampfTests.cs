@@ -154,7 +154,7 @@ public class KampfTests
             // Drehsinn um den Kaperer (Kreuzprodukt Lage × Bewegung)
             var rel = pc.Pos - pr.Pos; var mv = pc.Pos - pc.PrevPos;
             float cross = rel.X * mv.Y - rel.Y * mv.X;
-            if (MathF.Abs(cross) > 1f) { if (lastCross != 0f && MathF.Sign(cross) != MathF.Sign(lastCross)) flips++; lastCross = cross; }
+            if (MathF.Abs(cross) > 1f) { if (lastCross != 0f && MathF.Sign(cross) != MathF.Sign(lastCross)) { flips++; } lastCross = cross; }
         }
         return (min, max, flips, UniverseHash.Compute(u));
     }

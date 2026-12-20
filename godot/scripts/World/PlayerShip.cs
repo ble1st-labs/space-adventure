@@ -82,7 +82,7 @@ public partial class PlayerShip : Node3D
 			_plumeNozzles = Locked ? 0 : EnginePlumes.Emit(Visual, BrakeShare > 0.1f ? 0f : _engineShown, delta);
 		}
 		else
-		Visual.SetEngine(Thrusting ? 1f : Mathf.Clamp(Velocity.Length() / MaxSpeed, 0.1f, 0.6f));
+		{ Visual.SetEngine(Thrusting ? 1f : Mathf.Clamp(Velocity.Length() / MaxSpeed, 0.1f, 0.6f)); }
 		Visual.Spin(spin, delta);
 		Visual.AnimateJaws(delta);
 	}

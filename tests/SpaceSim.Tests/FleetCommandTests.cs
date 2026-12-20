@@ -88,7 +88,7 @@ public class FleetCommandTests
     static bool RunUntil(Universe u, Func<bool> done, int max)
     {
         var r = new SimulationRunner();
-        for (int i = 0; i < max; i++) { if (done()) return true; r.Step(u); }
+        for (int i = 0; i < max; i++) { if (done()) { return true; } r.Step(u); }
         return done();
     }
 

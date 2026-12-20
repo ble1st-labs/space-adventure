@@ -33,8 +33,8 @@ public static class Probe3
                 {
                     if (u.IsPlayerFaction(sec.Owner)) continue;
                     int mine = 0, theirs = 0, gov = 0;
-                    foreach (var id in sec.Stations) { var st = u.Stations[id]; if (st.IsBuildSite) continue; var t = u.StationTypes[st.TypeKey]; bool eco = t.Government == GovernmentKind.None && !t.Hideout;
-                        if (st.Owner == u.PlayerActor) { if (eco) mine++; } else if (u.FactionOf(st) == sec.Owner) { if (eco) theirs++; else gov++; } }
+                    foreach (var id in sec.Stations) { var st = u.Stations[id]; if (st.IsBuildSite) { continue; } var t = u.StationTypes[st.TypeKey]; bool eco = t.Government == GovernmentKind.None && !t.Hideout;
+                        if (st.Owner == u.PlayerActor) { if (eco) { mine++; } } else if (u.FactionOf(st) == sec.Owner) { if (eco) { theirs++; } else gov++; } }
                     var inf = SectorControl.Compute(u, sec); float me = inf.Shares.GetValueOrDefault(u.PlayerFaction!.Value) * inf.Total, own = inf.Shares.GetValueOrDefault(sec.Owner) * inf.Total, rest = inf.Total - me - own;
                     float k = EconomyInfluence.Factor(u, sec);
                     // nötiges P: P/(P+own+rest) >= own/(P+own+rest) + margin  =>  P - own >= margin*(P+own+rest)
@@ -149,7 +149,7 @@ public static class Probe3
             Vec2? best = null; float bd = -1;
             var sec0 = u.Sectors[me.Sector]; float half = StationPlacement.HalfArea(sec0);
             for (float gx = -half; gx <= half; gx += 25f) for (float gy = -half; gy <= half; gy += 25f)
-            { var q = new Vec2(gx, gy); if (JumpDrive.ShadowAt(u, me.Sector, q) is not null) continue; float d = Vec2.Distance(q, me.Position); if (best is null || d < bd) { best = q; bd = d; } }
+            { var q = new Vec2(gx, gy); if (JumpDrive.ShadowAt(u, me.Sector, q) is not null) { continue; } float d = Vec2.Distance(q, me.Position); if (best is null || d < bd) { best = q; bd = d; } }
             if (best is { } b) { p.FlyTo(b); P($"Freier Punkt für den Sprung: {b.X:0},{b.Y:0} (Flug {bd:0} m)"); }
         }
         var hephaistos = u.Sectors.Values.First(s => s.Name.Contains("Hephaistos"));
@@ -175,7 +175,7 @@ public static class Probe3
             var ri = JumpDrive.Start(u, me, tgt.Id);
             P($"Start Sprung → {tgt.Name}: {ri ?? "lädt"}");
             if (ri is not null) continue;
-            string? res = null; u.Events.Raised += EvH; void EvH(object e) { if (e is ShipDriveJumped j && j.Ship == me.Id) res = "gesprungen: " + j.Message; if (e is JumpChargeAborted a && a.Ship == me.Id) res = "abgebrochen: " + a.Reason; if (e is CrimeReported c && c.Actor == u.PlayerActor) res += $" [Verbrechen {c.Crime} F{c.Faction.Value}]"; }
+            string? res = null; u.Events.Raised += EvH; void EvH(object e) { if (e is ShipDriveJumped j && j.Ship == me.Id) { res = "gesprungen: " + j.Message; } if (e is JumpChargeAborted a && a.Ship == me.Id) { res = "abgebrochen: " + a.Reason; } if (e is CrimeReported c && c.Actor == u.PlayerActor) { res += $" [Verbrechen {c.Crime} F{c.Faction.Value}]"; } }
             for (int i = 0; i < 200 && JumpDrive.Charging(me); i++) p.Step();
             u.Events.Raised -= EvH;
             P($"  Ergebnis: {res ?? "?"}; jetzt in {u.Sectors[me.Sector].Name}, Tarnung {me.Cloaked}, Kasse {wallet0:0}→{p.Wallet:0}, Tank {fuel0:0}→{me.TotalFuel:0}");
@@ -248,7 +248,7 @@ public static class Probe3
         P("Krieg: " + comms.Execute(u, "war:1").Message);
         foreach (var s in ws) Commands.Give(u, s, new AttackCommand(default, st.Id, default, st.Sector), out _, ignoreCapacity: true);
         var seen = new Dictionary<string, int>();
-        u.Events.Raised += e => { var n = e.GetType().Name; if (n is "ShotFired" or "ShotAtStation" or "StationShot" or "MissileLaunched" or "MissileResolved" or "CargoDropped" or "ModuleDamaged") return; seen[n] = seen.GetValueOrDefault(n) + 1; if (n.Contains("Fell") || n.Contains("Capitul") || n.Contains("Emergency") || n.Contains("Siege") || n.Contains("CommandEnded") || n.Contains("Alarm") || n.Contains("Peace") || n.Contains("War") || n.Contains("Tribut")) P($"   [{u.Tick}] {n}: {e}"); };
+        u.Events.Raised += e => { var n = e.GetType().Name; if (n is "ShotFired" or "ShotAtStation" or "StationShot" or "MissileLaunched" or "MissileResolved" or "CargoDropped" or "ModuleDamaged") { return; } seen[n] = seen.GetValueOrDefault(n) + 1; if (n.Contains("Fell") || n.Contains("Capitul") || n.Contains("Emergency") || n.Contains("Siege") || n.Contains("CommandEnded") || n.Contains("Alarm") || n.Contains("Peace") || n.Contains("War") || n.Contains("Tribut")) { P($"   [{u.Tick}] {n}: {e}"); } };
         for (int t = 0; t <= 4000; t++)
         {
             if (t % 500 == 0) P($"[{u.Tick}] Hülle Ziel {StationCombat.Hull(u, u.Stations[st.Id]):0}; " + string.Join(" ", ws.Where(s => u.Ships.ContainsKey(s.Id)).Select(s => $"#{s.Id.Value}:H{s.Hull / s.MaxHull:0.00}:Mag{s.AmmoLoaded:0}:{Cmd(s)}{(s.Emergency ? "!" : "")}:{u.Sectors[s.Sector].Name[7..]}")) + $" | verloren {ws.Count(s => !u.Ships.ContainsKey(s.Id))}");
@@ -303,7 +303,7 @@ public static class Probe3
         P($"[künstlich] {ws.Count} Kampfschiffe{(tankers.Count > 0 ? $" + {tankers.Count} Versorger" : "")} in {u.Sectors[st.Sector].Name} gestellt");
         P("Krieg: " + comms.Execute(u, $"war:{f.Value}").Message);
         foreach (var s in ws) Commands.Give(u, s, new AttackCommand(default, st.Id, default, st.Sector), out _, ignoreCapacity: true);
-        int supplied = 0, fell = 0; u.Events.Raised += e => { if (e is FleetSupplied) supplied++; if (e is StationFell sf && sf.Station == st.Id) fell++; };
+        int supplied = 0, fell = 0; u.Events.Raised += e => { if (e is FleetSupplied) { supplied++; } if (e is StationFell sf && sf.Station == st.Id) { fell++; } };
         long t0 = u.Tick; bool taken = false;
         for (int i = 0; i <= 12000; i++)
         {

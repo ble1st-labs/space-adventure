@@ -181,7 +181,7 @@ public static class FinalUi2
 				g.Text(gp + new Vector2(-60, ang < 0 ? -22 : 32), nm, 13, col, HorizontalAlignment.Center, 120);
 			}
 			// Stationen
-			void St(Vector2 p, string n, bool sel, Color col) { g.DrawRect(new Rect2(p - new Vector2(10, 10), new Vector2(20, 20)), new Color(0.06f, 0.1f, 0.2f)); g.DrawRect(new Rect2(p - new Vector2(10, 10), new Vector2(20, 20)), col, false, sel ? 4 : 2); if (sel) g.DrawArc(p, 22, 0, Mathf.Tau, 24, Cyan, 2, true); g.Text(p + new Vector2(-70, 36), n, 13, White, HorizontalAlignment.Center, 140); }
+			void St(Vector2 p, string n, bool sel, Color col) { g.DrawRect(new Rect2(p - new Vector2(10, 10), new Vector2(20, 20)), new Color(0.06f, 0.1f, 0.2f)); g.DrawRect(new Rect2(p - new Vector2(10, 10), new Vector2(20, 20)), col, false, sel ? 4 : 2); if (sel) { g.DrawArc(p, 22, 0, Mathf.Tau, 24, Cyan, 2, true); } g.Text(p + new Vector2(-70, 36), n, 13, White, HorizontalAlignment.Center, 140); }
 			St(new Vector2(280, 250), "Handelsstation Alpha", true, Terra);
 			St(new Vector2(450, 330), "Raffinerie Alpha-2", false, Terra);
 			St(new Vector2(190, 140), "Solarkraftwerk", false, Terra);

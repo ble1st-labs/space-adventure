@@ -51,7 +51,7 @@ public partial class CommandMenu : Control, IScreen
 	readonly System.Collections.Generic.Dictionary<string, string> _groupOf = new();
 	readonly System.Collections.Generic.HashSet<string> _openGroups = new();
 	/// <summary>UI-Umbau: eingeklappte Gruppe auf- oder zuklappen (Tasten „Einstellungen“ und „Entwickler“).</summary>
-	public void ToggleGroup(string g) { if (!_openGroups.Remove(g)) _openGroups.Add(g); ApplyGroups(); }
+	public void ToggleGroup(string g) { if (!_openGroups.Remove(g)) { _openGroups.Add(g); } ApplyGroups(); }
 	/// <summary>Selbsttest: Gruppe einer Taste öffnen, damit sie sichtbar ist.</summary>
 	public void OpenGroupFor(string key)
 	{
@@ -88,7 +88,7 @@ public partial class CommandMenu : Control, IScreen
 	public void SetFast(bool on) { _fastIsOn = on; ApplyFast(); }
 	bool _fastIsOn, _fastLocked;
 	/// <summary>Kamera/Hitbox-Runde: im Gefecht ist die Zeitraffer-Zeile gesperrt (ausgegraut, Grund „im Gefecht“).</summary>
-	public void SetFastLocked(bool locked) { if (_fastLocked == locked) return; _fastLocked = locked; ApplyFast(); }
+	public void SetFastLocked(bool locked) { if (_fastLocked == locked) { return; } _fastLocked = locked; ApplyFast(); }
 	void ApplyFast()
 	{
 		if (_fast is null) return;
@@ -98,7 +98,7 @@ public partial class CommandMenu : Control, IScreen
 	}
 	public bool TestFastLocked => _fastLocked;
 	/// <summary>HUD-Neu: ungelesene Comms an der Zeile „Kommando“.</summary>
-	public void SetCommsBadge(int unread) { if (_command is null) return; _command.Sub = unread > 0 ? $"Kommandozentrale · Comms: {unread}" : "Kommandozentrale"; }
+	public void SetCommsBadge(int unread) { if (_command is null) { return; } _command.Sub = unread > 0 ? $"Kommandozentrale · Comms: {unread}" : "Kommandozentrale"; }
 
 	/// <summary>Runde 12: Anzeige der Ton-Schalter (stumm = normal, an = grün).</summary>
 	public void SetAudioState()
@@ -157,7 +157,7 @@ public partial class CommandMenu : Control, IScreen
 	/// <summary>Runde 37: Systemtasten zu zweit je Zeile — nur die sichtbaren (ausgeblendeter „Notruf“ hinterlässt keine halbe Zeile).</summary>
 	void LayoutSystemRows()
 	{
-		foreach (var r in _systemRows) { foreach (var c in r.GetChildren()) r.RemoveChild(c); _list.RemoveChild(r); r.QueueFree(); }
+		foreach (var r in _systemRows) { foreach (var c in r.GetChildren()) { r.RemoveChild(c); } _list.RemoveChild(r); r.QueueFree(); }
 		_systemRows.Clear();
 		HBoxContainer? row = null;
 		foreach (var b in _systemButtons)

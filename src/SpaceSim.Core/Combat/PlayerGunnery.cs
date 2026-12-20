@@ -42,7 +42,7 @@ public static class PlayerGunnery
         foreach (int slot in WeaponSlots(u, ship))
         {
             var m = Gunnery.WeaponAt(u, ship, slot)!;
-            if (Missiles.IsMissile(m)) { if (Missiles.Loaded(u, ship) < 1f) rocketsOut = true; else still.Add("Raketen"); continue; }
+            if (Missiles.IsMissile(m)) { if (Missiles.Loaded(u, ship) < 1f) { rocketsOut = true; } else still.Add("Raketen"); continue; }
             var w = WeaponProfile.Of(m);
             if (!Gunnery.HasAmmo(u, ship, w)) { ammoOut = true; continue; }
             still.Add(w.AmmoPerShot > 0f ? "Massetr." : "Laser");

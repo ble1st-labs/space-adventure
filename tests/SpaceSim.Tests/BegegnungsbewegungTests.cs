@@ -187,7 +187,7 @@ public class BegegnungsbewegungTests
         var (sa, sb) = Pair(u, a, b, new Vec2(40f, 0f), new Vec2(-40f, 0f));
         var e = Engage.StartIntercept(u, sa, sb);
         int hits = 0; string outcome = "läuft";
-        u.Events.Raised += ev => { if (ev is ShotFired sf && sf.Hit) hits++; if (ev is EncounterEnded en && en.Encounter == e.Id) outcome = en.Outcome; };
+        u.Events.Raised += ev => { if (ev is ShotFired sf && sf.Hit) { hits++; } if (ev is EncounterEnded en && en.Encounter == e.Id) { outcome = en.Outcome; } };
         float start = Vec2.Distance(e.Of(sa.Id)!.Pos, e.Of(sb.Id)!.Pos), min = float.MaxValue, max = 0f;
         int moving = 0, quer = 0, passes = 0, t = 0;
         float d1 = float.NaN, d2 = float.NaN;

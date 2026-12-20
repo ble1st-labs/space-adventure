@@ -65,7 +65,7 @@ public sealed partial class MapPopup : Control
 			At(list, b, 0, ey);
 			if (!e.Enabled) b.State = KitButtonState.Disabled;
 			else if (e.Confirm) _confirm.Wire(b, e.Key, e.Text, () => e.Run(), e.Sub);
-			else { if (e.On) b.State = KitButtonState.On; var run = e.Run; b.Pressed += run; }
+			else { if (e.On) { b.State = KitButtonState.On; } var run = e.Run; b.Pressed += run; }
 			_buttons.Add(b);
 			ey += EntryH + Gap;
 		}

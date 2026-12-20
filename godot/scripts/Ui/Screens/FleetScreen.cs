@@ -71,7 +71,7 @@ public sealed partial class FleetScreen : CommandScreen, ISessionScreen
 	static readonly int[] DeliverAmounts = { 0, 10, 25, 50, 100, 200 };
 	static bool IsGroupKind(string? k) => k is CommandKinds.Rally or CommandKinds.Convoy;
 	/// <summary>Selbsttest: Schiff für Sammelpunkt/Konvoi mitnehmen (wie der Tipp auf „mit“).</summary>
-	public void TestToggleGroup(ShipId id) { if (!_group.Add(id.Value)) _group.Remove(id.Value); Invalidate(); }
+	public void TestToggleGroup(ShipId id) { if (!_group.Add(id.Value)) { _group.Remove(id.Value); } Invalidate(); }
 	/// <summary>Selbsttest: Zieloptionen der laufenden Zielwahl (Beschriftung).</summary>
 	public IReadOnlyList<string> TestTargetLabels => _targetButtons.Select(b => b.Text).ToList();
 	/// <summary>Selbsttest: Zieltaste der laufenden Zielwahl.</summary>
@@ -149,7 +149,7 @@ public sealed partial class FleetScreen : CommandScreen, ISessionScreen
 			{
 				bool inGroup = _group.Contains(s.Id.Value);
 				var g = new KitButton(inGroup ? "✓ mit" : "mit", new Vector2(120, 64)) { FontSize = 15, Sub = inGroup ? "dabei" : "mitnehmen", State = inGroup ? KitButtonState.On : KitButtonState.Normal };
-				g.Pressed += () => { if (!_group.Add(id.Value)) _group.Remove(id.Value); Invalidate(); };
+				g.Pressed += () => { if (!_group.Add(id.Value)) { _group.Remove(id.Value); } Invalidate(); };
 				_groupButtons[id.Value] = g;
 				row.AddChild(g);
 			}
@@ -351,9 +351,9 @@ public sealed partial class FleetScreen : CommandScreen, ISessionScreen
 					options.Add((Shorten(site.Name, 18), "", new BuildCommand(site.Id)));
 				break;
 			// Ausbau Punkt 1/1b
-			case CommandKinds.Attack: foreach (var t in FleetTargets.Attack(u, ship)) options.Add((t.Label, t.Sub, t.Command)); break;
-			case CommandKinds.Pursue: foreach (var t in FleetTargets.Pursue(u, ship)) options.Add((t.Label, t.Sub, t.Command)); break;
-			case CommandKinds.Salvage: foreach (var t in FleetTargets.Salvage(u, ship)) options.Add((t.Label, t.Sub, t.Command)); break;
+			case CommandKinds.Attack: foreach (var t in FleetTargets.Attack(u, ship)) { options.Add((t.Label, t.Sub, t.Command)); } break;
+			case CommandKinds.Pursue: foreach (var t in FleetTargets.Pursue(u, ship)) { options.Add((t.Label, t.Sub, t.Command)); } break;
+			case CommandKinds.Salvage: foreach (var t in FleetTargets.Salvage(u, ship)) { options.Add((t.Label, t.Sub, t.Command)); } break;
 			case CommandKinds.Tow:   // Abschleppen (15b): Schleppgut mit dem nächsten Ziel, das es annimmt
 				foreach (var t in FleetTargets.Tow(u, ship)) options.Add((t.Label, t.Sub, t.Command));
 				if (options.Count == 0) { At(det, Text(ship.Stats.TractorRange <= 0f ? "Kein Traktorstrahl-Modul eingebaut." : "Kein Schleppgut in der Nähe (herrenlose oder eigene Schiffe ohne Befehl).", 14, Dim), 14, y + 4, 590, 20); return y + 30f; }

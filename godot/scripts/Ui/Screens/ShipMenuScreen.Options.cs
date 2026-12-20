@@ -69,7 +69,7 @@ public sealed partial class ShipMenuScreen
 				Add(SpaceSim.Core.Model.StationNames.WithoutOwner(u, st), u.Sectors.TryGetValue(st.Sector, out var sec) ? sec.Name : "", true, () =>
 				{
 					if (u.Ships.TryGetValue(sid, out var sh) && u.Stations.TryGetValue(stid, out var st2))
-					{ _optOk = ShipHome.Set(u, sh, st2, out _optMsg); if (_optOk) _homePick = false; Rebuild(); }
+					{ _optOk = ShipHome.Set(u, sh, st2, out _optMsg); if (_optOk) { _homePick = false; } Rebuild(); }
 				});
 			}
 			y += 62f;

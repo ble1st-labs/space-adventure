@@ -74,7 +74,7 @@ public partial class SelfTest
 			_pcArmedAt = Time.GetTicksMsec();
 			return false;
 		}
-		if (_pcCancel < 0) { if (k > 10 && Time.GetTicksMsec() - _pcArmedAt >= 400) _pcCancel = f; return false; }
+		if (_pcCancel < 0) { if (k > 10 && Time.GetTicksMsec() - _pcArmedAt >= 400) { _pcCancel = f; } return false; }
 		int c = f - _pcCancel;
 		if (c <= 6) { FdTap(hud, c, "Schutzvertrag kündigen", "kündigen"); return false; }
 		if (c == 10)

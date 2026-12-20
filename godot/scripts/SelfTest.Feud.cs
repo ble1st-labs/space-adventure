@@ -26,7 +26,7 @@ public partial class SelfTest
 		if (b is null) return "-";
 		Node? n = b.GetParent(); int depth = 0;
 		var parts = new System.Collections.Generic.List<string>();
-		while (n is not null) { if (n is ScrollContainer sc) parts.Add($"{sc.GetType().Name}@{depth} {sc.GetGlobalRect()} {sc.ScrollVertical}/{sc.GetVScrollBar().MaxValue}"); if (n is Control c && !c.ClipContents && n is not ScrollContainer) { } n = n.GetParent(); depth++; }
+		while (n is not null) { if (n is ScrollContainer sc) { parts.Add($"{sc.GetType().Name}@{depth} {sc.GetGlobalRect()} {sc.ScrollVertical}/{sc.GetVScrollBar().MaxValue}"); } if (n is Control c && !c.ClipContents && n is not ScrollContainer) { } n = n.GetParent(); depth++; }
 		return string.Join(" > ", parts);
 	}
 
@@ -35,7 +35,7 @@ public partial class SelfTest
 	{
 		// k: 0..3 vorrollen, 4 (spätestens 5) drücken, 6 loslassen — Welle K: ein zweiter Versuch, falls ein Neuaufbau die Taste zwischen Rollen und Tipp
 		// zurückgesetzt hat (im vollen Lauf mit Zeitraffer gelegentlich, auch auf dem alten Stand)
-		if (k <= 3) { _fdPressed = false; if (FdButton(hud, prefix) is { } b0) R45Visible(hud, b0); return false; }
+		if (k <= 3) { _fdPressed = false; if (FdButton(hud, prefix) is { } b0) { R45Visible(hud, b0); } return false; }
 		if (k is 4 or 5 && !_fdPressed)
 		{
 			var b = FdButton(hud, prefix);

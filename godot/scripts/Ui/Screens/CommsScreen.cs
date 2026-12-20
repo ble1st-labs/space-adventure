@@ -222,7 +222,7 @@ public sealed partial class CommsScreen : CommandScreen, ISessionScreen
 		// Ignorieren kostet nichts
 		var ign = At(card, new KitButton("Ignorieren", new Vector2(160, 44)) { FontSize = 15 }, 16, dh - 56 + dy - dy);
 		int mid = m.Id;
-		ign.Pressed += () => { SpaceSim.Core.Comms.Comms.MarkRead(u, mid); _message = "Als gelesen markiert."; _msgAt = MsgNow(); if (narrow) _detailOpen = false; Invalidate(); };
+		ign.Pressed += () => { SpaceSim.Core.Comms.Comms.MarkRead(u, mid); _message = "Als gelesen markiert."; _msgAt = MsgNow(); if (narrow) { _detailOpen = false; } Invalidate(); };
 	}
 
 	// ───────── Aufträge (Runde 41) ─────────
@@ -315,7 +315,7 @@ public sealed partial class CommsScreen : CommandScreen, ISessionScreen
 			row.AddThemeStyleboxOverride("panel", Box(isSel ? new Color(0.14f, 0.24f, 0.42f, 0.95f) : Card, isSel ? Cyan : null, 8, isSel ? 2 : 0, 10));
 			row.CustomMinimumSize = new Vector2(lw - 16f, 84);
 			int idx = i;
-			UiKit.OnTap(row, () => { _diplSel = idx; if (narrow) _detailOpen = true; Invalidate(); });
+			UiKit.OnTap(row, () => { _diplSel = idx; if (narrow) { _detailOpen = true; } Invalidate(); });
 			row.AddChild(new FactionRow(u, factions[i], isSel));
 			list.AddChild(row);
 		}

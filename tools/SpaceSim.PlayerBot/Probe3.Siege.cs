@@ -32,7 +32,7 @@ public static class ProbeSiege
         P($"[künstlich] {ws.Count} Kampfschiffe nach {start.Name} gesetzt, Hülle voll");
         P("Krieg: " + comms.Execute(u, $"war:{f.Value}").Message);
         int fell = 0; var arrive = new Dictionary<ShipId, long>(); var lost = new List<string>();
-        u.Events.Raised += e => { if (e is PeaceConcluded or WarDeclared) P($"[{u.Tick}] {e}"); if (e is StationFell sf && sf.Station == st.Id) fell++; if (e is ShipDeparted sd && ws.Any(w => w.Id == sd.Ship)) lost.Add($"[{u.Tick}] #{sd.Ship.Value} {sd.Reason}"); };
+        u.Events.Raised += e => { if (e is PeaceConcluded or WarDeclared) { P($"[{u.Tick}] {e}"); } if (e is StationFell sf && sf.Station == st.Id) { fell++; } if (e is ShipDeparted sd && ws.Any(w => w.Id == sd.Ship)) { lost.Add($"[{u.Tick}] #{sd.Ship.Value} {sd.Reason}"); } };
         long t0 = u.Tick; bool taken = false;
         if (rally)
         {
@@ -53,7 +53,7 @@ public static class ProbeSiege
         for (int i = 0; i <= 14000; i++)
         {
             if (i % 600 == 0) P($"[+{u.Tick - t0}] Hülle Ziel {(u.Stations.TryGetValue(st.Id, out var c) ? StationCombat.Hull(u, c) : 0):0} {(u.Stations.TryGetValue(st.Id, out var c2) && StationCombat.IsDown(u, c2) ? "AUS" : "")} Krieg {(Wars.PlayerWar(u, f) is not null)} Besitzer {(u.Stations.TryGetValue(st.Id, out var c3) ? (c3.Owner == u.PlayerActor ? "Spieler" : c3.Owner.Value.ToString()) : "-")}; im Zielsektor {ws.Count(s => u.Ships.ContainsKey(s.Id) && s.Sector == st.Sector)} Munition {string.Join(" ", ws.Where(s => u.Ships.ContainsKey(s.Id)).Select(s => $"{s.AmmoLoaded:0}/{s.Stats.MissileCapacity - s.Systems.MissilesMissing:0}"))} Befehl {string.Join(",", ws.Where(s => u.Ships.ContainsKey(s.Id)).Select(s => s.Command is null ? "-" : s.Command.GetType().Name[..3]))} Hülle {string.Join("/", ws.Where(s => u.Ships.ContainsKey(s.Id)).Select(s => (int)(100 * s.Hull / s.MaxHull)))}%");
-            foreach (var s in ws) if (u.Ships.ContainsKey(s.Id) && s.Sector == st.Sector && !arrive.ContainsKey(s.Id)) { arrive[s.Id] = u.Tick - t0; if (firstIn < 0) firstIn = u.Tick - t0; lastIn = u.Tick - t0; }
+            foreach (var s in ws) { if (u.Ships.ContainsKey(s.Id) && s.Sector == st.Sector && !arrive.ContainsKey(s.Id)) { arrive[s.Id] = u.Tick - t0; } if (firstIn < 0) { firstIn = u.Tick - t0; } lastIn = u.Tick - t0; }
             p.Step();
             if (!taken && (!u.Stations.TryGetValue(st.Id, out var cc) || cc.Owner == u.PlayerActor || StationCombat.IsDown(u, cc))) { taken = true; P($"[+{u.Tick - t0}] Ziel gefallen/ausgeschaltet"); break; }
         }

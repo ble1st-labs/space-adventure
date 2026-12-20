@@ -94,7 +94,7 @@ public static class InputLog
 		Control? best = null; int bestLayer = int.MinValue;
 		void Walk(Node n, int layer)
 		{
-			if (n is CanvasLayer cl) { if (!cl.Visible) return; layer = cl.Layer; }
+			if (n is CanvasLayer cl) { if (!cl.Visible) { return; } layer = cl.Layer; }
 			if (n is CanvasItem ci && !ci.Visible) return;
 			if (n is Window && n != vp) return;
 			for (int i = n.GetChildCount() - 1; i >= 0; i--)
@@ -133,7 +133,7 @@ public partial class InputLogNode : Node
 			{
 				string what = t.Canceled ? "ABBRUCH" : t.Pressed ? "AB" : "AUF";
 				string drag = "";
-				if (!t.Pressed && _drags.TryGetValue(t.Index, out var d)) { if (d.Count > 0) drag = $" · gezogen {d.Count}× {d.Start.DistanceTo(d.Last) * k:0} px"; _drags.Remove(t.Index); }
+				if (!t.Pressed && _drags.TryGetValue(t.Index, out var d)) { if (d.Count > 0) { drag = $" · gezogen {d.Count}× {d.Start.DistanceTo(d.Last) * k:0} px"; } _drags.Remove(t.Index); }
 				if (t.Pressed) _drags[t.Index] = (0, t.Position, t.Position);
 				InputLog.Log($"touch {what} idx{t.Index} geraet {InputLog.P(t.Position * k)} log {InputLog.P(t.Position)}{(t.DoubleTap ? " doppel" : "")}{drag} · oben {InputLog.Name(InputLog.TopControlAt(GetViewport(), t.Position))}");
 				break;

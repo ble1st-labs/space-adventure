@@ -23,7 +23,7 @@ public sealed class StationBook
             {
                 case TraderBought b when _r.TryGetValue(b.Station, out var r): r.OutUnits += b.Units; r.OutValue += b.Cost; break;
                 case PlayerBought b when _r.TryGetValue(b.Station, out var r): r.OutUnits += b.Units; r.OutValue += b.Cost; break;
-                case TradeCompleted t: { if (_r.TryGetValue(t.To, out var r)) { r.InUnits += t.Amount; r.InValue += t.Revenue; if (_r.ContainsKey(t.From)) r.InFromOwn += t.Amount; } if (_r.TryGetValue(t.From, out var r2) && _r.ContainsKey(t.To)) r2.OutToOwn += t.Amount; break; }
+                case TradeCompleted t: { if (_r.TryGetValue(t.To, out var r)) { r.InUnits += t.Amount; r.InValue += t.Revenue; if (_r.ContainsKey(t.From)) { r.InFromOwn += t.Amount; } } if (_r.TryGetValue(t.From, out var r2) && _r.ContainsKey(t.To)) { r2.OutToOwn += t.Amount; } break; }
                 case MineDelivered m when _r.TryGetValue(m.To, out var r): r.InUnits += m.Amount; r.InValue += m.Revenue; break;
                 case PlayerSold s when _r.TryGetValue(s.Station, out var r): r.InUnits += s.Units; r.InValue += s.Revenue; break;
                 case GoodsExported g when _r.TryGetValue(g.Station, out var r): r.Exported += g.Amount; break;

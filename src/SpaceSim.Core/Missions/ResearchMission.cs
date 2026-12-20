@@ -238,7 +238,7 @@ public sealed class ResearchMission : IMissionType
                 break;
             }
             case "wreck":
-                if (m.Args.GetValueOrDefault("sampled") != "1") { if (WreckOf(u, m) is null) MissionRules.Fail(u, m, "Wrack verfallen"); break; }
+                if (m.Args.GetValueOrDefault("sampled") != "1") { if (WreckOf(u, m) is null) { MissionRules.Fail(u, m, "Wrack verfallen"); } break; }
                 if (m.Args.TryGetValue("ship", out var ss) && int.TryParse(ss, out var sid) && u.Ships.TryGetValue(new ShipId(sid), out var sh) && sh.DockedAt == m.At) Finish(u, m);
                 break;
             default:

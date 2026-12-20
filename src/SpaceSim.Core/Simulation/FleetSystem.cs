@@ -335,7 +335,7 @@ public sealed class FleetSystem : ISimSystem
         if (job.Role == ShipRole.Salvager && SalvageSystem.Demand(u) <= ShipJobs.UsedUnits(u, job)) return;
         // Phase 20: Wachstum je Kartenteil (ohne Teilung ein Teil); billige Vorprüfung, bevor die Kandidatenliste gebaut wird
         var grow = new Dictionary<int, bool>();
-        bool Grows(int key) { if (!grow.TryGetValue(key, out var ok)) grow[key] = ok = CanGrow(u, job, key); return ok; }
+        bool Grows(int key) { if (!grow.TryGetValue(key, out var ok)) { grow[key] = ok = CanGrow(u, job, key); } return ok; }
         if (!FleetCapacity.Divided(u) && !Grows(0)) return;
 
         var role = job.Role;

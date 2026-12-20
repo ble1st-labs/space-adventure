@@ -60,7 +60,7 @@ public static class SaveService
 		try
 		{
 			string json;
-			using (var f = FileAccess.Open("user://" + LegacyFile, FileAccess.ModeFlags.Read)) { if (f == null) return; json = f.GetAsText(); }
+			using (var f = FileAccess.Open("user://" + LegacyFile, FileAccess.ModeFlags.Read)) { if (f == null) { return; } json = f.GetAsText(); }
 			var ids = ListIds();
 			string id = SaveSlots.IdFor(SaveSlots.MigratedName, ids);
 			SaveSlotMeta meta;

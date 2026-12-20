@@ -50,7 +50,7 @@ public sealed class PassengerSystem : ISimSystem
     {
         foreach (var st in u.StationsById())
         {
-            if (!Passengers.IsInhabited(u, st)) { if (st.Waiting > 0f) st.Waiting = 0f; continue; }
+            if (!Passengers.IsInhabited(u, st)) { if (st.Waiting > 0f) { st.Waiting = 0f; } continue; }
             st.Waiting = MathF.Min(Passengers.PoolOf(u, st), st.Waiting + Passengers.RateOf(u, st) * dt);
         }
     }

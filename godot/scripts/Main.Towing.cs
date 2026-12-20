@@ -23,7 +23,7 @@ public partial class Main
 	internal bool TestTowActive => CurrentTow is not null;
 	internal Tow? TestTow => CurrentTow;
 	/// <summary>Selbsttest: Strahl auf ein Schiff (gleicher Weg wie die Taste mit gewähltem Ziel).</summary>
-	internal bool TestTowConnect(ShipId id) { if (!TestSelectShip(id)) return false; return TowDown(); }
+	internal bool TestTowConnect(ShipId id) { if (!TestSelectShip(id)) { return false; } return TowDown(); }
 	internal bool TestTowRelease() => TowDown();
 	internal bool TestTowRopeVisible => _mining.TowRopeVisible;
 	internal Vec2 TestPlayerPos => new(_player.Position.X, _player.Position.Z);

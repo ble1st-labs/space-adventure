@@ -288,7 +288,7 @@ public class SchutzKonvoiTests
         Assert.Equal(c.Traders, copy.Convoys.Single().Traders);
         // Wartezeit vorbei: alle fahren, Geleit
         var formed = new List<ConvoyFormed>(); var ended = new List<ConvoyDisbanded>();
-        u.Events.Raised += e => { if (e is ConvoyFormed f) formed.Add(f); if (e is ConvoyDisbanded d) ended.Add(d); };
+        u.Events.Raised += e => { if (e is ConvoyFormed f) { formed.Add(f); } if (e is ConvoyDisbanded d) { ended.Add(d); } };
         u.Tick += r.ConvoyWaitTicks;
         ConvoyRules.Step(u);
         Assert.Equal(3, Assert.Single(formed).Traders);

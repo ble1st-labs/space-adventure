@@ -48,7 +48,7 @@ public sealed partial class UniverseSettingsScreen
 		_map.Selected = _selected;
 		_map.Zoom = _zoom;
 		_map.Pan = _pan;
-		_map.SectorTapped += id => { _selected = _selected == id ? 0 : id; if (_map is not null) _map.Selected = _selected; UpdateInfo(); };
+		_map.SectorTapped += id => { _selected = _selected == id ? 0 : id; if (_map is not null) { _map.Selected = _selected; } UpdateInfo(); };
 		_map.ViewChanged += () => { if (_map is not null) { _zoom = _map.Zoom; _pan = _map.Pan; } };
 		// Zoomtasten oben rechts in der Karte (die Karte hält ihre Fläche von Beschriftungen frei), Sektor-Info über die ganze Breite darunter
 		float zx = 20f + mapW - 8f - (60f + 4f + 60f + 4f + 92f), zy = top + 8f;
@@ -57,7 +57,7 @@ public sealed partial class UniverseSettingsScreen
 		zin.Pressed += () => { _zoom = MathF.Min(UniversePreviewMap.MaxZoom, _zoom * 1.5f); _dirty = true; };
 		_buttons["zoom:+"] = zin;
 		var zout = At(card, new KitButton("−", new Vector2(60, 60)) { FontSize = 24, State = _zoom > 1.01f ? KitButtonState.Normal : KitButtonState.Disabled }, zx + 64f, zy);
-		zout.Pressed += () => { _zoom = MathF.Max(1f, _zoom / 1.5f); if (_zoom < 1.01f) _pan = Vector2.Zero; _dirty = true; };
+		zout.Pressed += () => { _zoom = MathF.Max(1f, _zoom / 1.5f); if (_zoom < 1.01f) { _pan = Vector2.Zero; } _dirty = true; };
 		_buttons["zoom:-"] = zout;
 		var fit = At(card, new KitButton("Alles", new Vector2(92, 60)) { FontSize = 17, State = _zoom > 1.01f ? KitButtonState.Normal : KitButtonState.Disabled }, zx + 128f, zy);
 		fit.Pressed += () => { _zoom = 1f; _pan = Vector2.Zero; _dirty = true; };

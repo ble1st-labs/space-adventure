@@ -126,7 +126,7 @@ public partial class Main
 		if (_ghost is null || ok == _ghostShownOk) return;
 		_ghostShownOk = ok;
 		var mat = ok ? _ghostOk! : _ghostBad!;
-		void Walk(Node n) { foreach (var c in n.GetChildren()) { if (c is GeometryInstance3D g) g.MaterialOverride = mat; Walk(c); } }
+		void Walk(Node n) { foreach (var c in n.GetChildren()) { if (c is GeometryInstance3D g) { g.MaterialOverride = mat; } Walk(c); } }
 		Walk(_ghost);
 	}
 

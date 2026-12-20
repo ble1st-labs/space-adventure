@@ -753,7 +753,7 @@ public partial class FlightHud : Control, IScreen
 		_credits.VerticalAlignment = VerticalAlignment.Center;
 		// UI-Umbau: „☰ Sektor“ unten links — öffnet die Scanliste
 		_scanBtn = At(this, new KitButton("", new Vector2(84, 68)), 10, 642);
-		_scanBtn.Symbol = g => { foreach (var yy in new[] { 12f, 20f, 28f }) g.DrawRect(new Rect2((g.Size.X - 28f) / 2f, yy, 28, 4), UiKit.White);
+		_scanBtn.Symbol = g => { foreach (var yy in new[] { 12f, 20f, 28f }) { g.DrawRect(new Rect2((g.Size.X - 28f) / 2f, yy, 28, 4), UiKit.White); }
 			if (_scanHostile > 0) { g.DrawCircle(new Vector2(g.Size.X - 14f, 12), 10, UiKit.Red); UiKit.DrawText(g, 11, ThemeDB.FallbackFont, new Vector2(g.Size.X - 24f, 17), _scanHostile.ToString(), 13, UiKit.White, HorizontalAlignment.Center, 20); }
 			UiKit.DrawText(g, 10, ThemeDB.FallbackFont, new Vector2(2, 58), _scanOpen || _shelfOpen || _hailOpen ? "Schließen" : "Menü", 14, UiKit.White, HorizontalAlignment.Center, g.Size.X - 4f); };
 		// Nutzerwunsch: „☰“ unten links ist ein Regal — ein Tipp klappt darüber Scan, Nachrichten, Karte und Kamera auf
@@ -993,7 +993,7 @@ public partial class FlightHud : Control, IScreen
 		_scanBtn?.QueueRedraw();
 		if (_scanBtn is not null) _scanBtn.State = open || _scanOpen ? KitButtonState.On : KitButtonState.Normal;
 	}
-	public void SetCamOpen(bool open) { _camOpen = open; if (_shelf.TryGetValue("cam", out var b)) b.State = open ? KitButtonState.On : KitButtonState.Normal; LayoutShelf(); if (Layout is not null) ApplyHidden(); }
+	public void SetCamOpen(bool open) { _camOpen = open; if (_shelf.TryGetValue("cam", out var b)) { b.State = open ? KitButtonState.On : KitButtonState.Normal; } LayoutShelf(); if (Layout is not null) { ApplyHidden(); } }
 	/// <summary>Regal über „☰“: Tasten von unten nach oben, Kamerafeld rechts neben dem Regal.</summary>
 	void LayoutShelf()
 	{
@@ -1024,7 +1024,7 @@ public partial class FlightHud : Control, IScreen
 	{
 		_hailOpen = open;
 		if (_hailPanel is null) return;
-		if (open) { _hailPanel.Invalidate(); if (_scanOpen) SetScanOpen(false); _shelfOpen = false; LayoutShelf(); }
+		if (open) { _hailPanel.Invalidate(); if (_scanOpen) { SetScanOpen(false); } _shelfOpen = false; LayoutShelf(); }
 		_hailPanel.Visible = open;
 		if (open && Slim) _hailPanel.MoveToFront();
 		if (open) _contextBtn.Visible = false;
@@ -1617,7 +1617,7 @@ public partial class FlightHud : Control, IScreen
 			string os = d.StationOdds.Length > 0 ? d.StationOdds.Split(' ')[0] : "";
 			var v = d.StationVerdict;
 			var opts = new List<string>();
-			foreach (var x in v) { if (os.Length > 0) opts.Add($"{x} · {os}"); opts.Add(x); }
+			foreach (var x in v) { if (os.Length > 0) { opts.Add($"{x} · {os}"); } opts.Add(x); }
 			odds = FitTo(_tOdds, opts, 306f);
 		}
 		TestStationVerdict = verdict ? odds : "";
