@@ -11,11 +11,11 @@ namespace SpaceSim.PlayerBot;
 public sealed partial class Empire
 {
     /// <summary>Punkt 3: Gerichtstest aus (im <c>--ziel</c>-Lauf Vorgabe, sonst <c>--nocourt</c>): er beschießt absichtlich Schiffe aller Fraktionen und senkt deren Beziehung.</summary>
-    public static bool NoCourt;
+    public static bool NoCourt { get; set; }
     /// <summary>Punkt 3: aus mit <c>--novertrag</c>.</summary>
-    public static bool NoTreaty;
+    public static bool NoTreaty { get; set; }
     /// <summary>Punkt 4: Kasse, unter die keine Stationsumbuchung führt (Vorgabe 250 000 Cr, <c>--fundbuffer</c>).</summary>
-    public static float FundBuffer = 250_000f;
+    public static float FundBuffer { get; set; }= 250_000f;
 
     long _vtNext; readonly Dictionary<FactionId, int> _vtDon = new(); readonly Dictionary<FactionId, long> _vtJob = new();
     public int TreatyDonations, TreatyJobs; public float TreatyDonated; public readonly List<string> TreatyLog = new();
@@ -45,7 +45,7 @@ public sealed partial class Empire
             if (amt > 0f && Donations.Issue(U, tf, amt) is null)
             {
                 var dr = P.Book("Spende", () => C.Execute(U, $"donate:{tf.Value}:{amt:0}"));
-                if (dr.Success) { _vtDon[tf] = _vtDon.GetValueOrDefault(tf) + 1; TreatyDonations++; TreatyDonated += amt; _vtNext = U.Tick + 300; if (_vtDon[tf] % 5 == 1) TreatyLog.Add($"[{U.Tick}] Vertragsweg F{tf.Value}: Spende {amt:0}, Beziehung {pickRel:0.00}→{Math.Min(Relations.Effective(U, (ActorId)tf, U.PlayerActor), Relations.Effective(U, U.PlayerActor, (ActorId)tf)):0.00} (Schwelle {TreatyP.MinRelation(U):0.00})"); return true; }
+                if (dr.Success) { _vtDon[tf] = _vtDon.GetValueOrDefault(tf) + 1; TreatyDonations++; TreatyDonated += amt; _vtNext = U.Tick + 300; if (Math.Abs(_vtDon[tf] % 5) == 1) { TreatyLog.Add($"[{U.Tick}] Vertragsweg F{tf.Value}: Spende {amt:0}, Beziehung {pickRel:0.00}→{Math.Min(Relations.Effective(U, (ActorId)tf, U.PlayerActor), Relations.Effective(U, U.PlayerActor, (ActorId)tf)):0.00} (Schwelle {TreatyP.MinRelation(U):0.00})"); } return true; }
             }
         }
         // Tageslimit der Spende erreicht: Aufträge dieser Fraktion (Beziehungsarbeit), höchstens alle 3000 Ticks

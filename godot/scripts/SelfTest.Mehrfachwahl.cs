@@ -38,6 +38,7 @@ public partial class SelfTest
 				Check(_m.TestScreenOpen("cc.assets"), "MW: Besitz offen");
 				asr.TestSetTab("ships");
 				return false;
+			default: break;
 		}
 		if (f >= 100 && f < 104) { FoTap(f, 100, () => asr.TestMultiButton("toggle"), "Mehrfachwahl"); return false; }
 		if (f == 106)

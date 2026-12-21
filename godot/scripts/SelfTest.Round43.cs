@@ -126,7 +126,7 @@ public partial class SelfTest
 		switch (f)
 		{
 			case 1: _m.TestMenu("new:miner"); return false;   // Schürfer-Start (Kontaktwerkzeug S)
-			case 2: if (_m.TestDocked) _m.TestUndock(); return false;
+			case 2: if (_m.TestDocked) { _m.TestUndock(); } return false;
 			case 95:
 			{
 				_r43Models = World.ShipModels.ContactModels().Select(i => i.Key).OrderBy(k => k).ToList();
@@ -144,6 +144,7 @@ public partial class SelfTest
 				_r43ModelIdx = -1;
 				return false;
 			}
+			default: break;
 		}
 		// Modellesung: Spieler und NPC je Modell
 		if (f > 95)

@@ -352,7 +352,7 @@ public partial class FlightHud : Control, IScreen
 		if (t.Length == 0 || _escape.Size.X <= 0f) return t;
 		var font = _escape.GetThemeFont("font");
 		int fs = _escape.GetThemeFontSize("font_size");
-		string noParen = System.Text.RegularExpressions.Regex.Replace(t, @"\s*\([^)]*\)", "");
+		string noParen = System.Text.RegularExpressions.Regex.Replace(t, @"\s*\([^)]*\)", "", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500));
 		foreach (var v in new[] { t, noParen, noParen.Replace("Flucht: ", ""), noParen.Replace("Flucht: ", "").Replace(" in Reichweite", "") })
 			if (font.GetStringSize(v, HorizontalAlignment.Left, -1, fs).X <= _escape.Size.X - 2f) return v;
 		return noParen.Replace("Flucht: ", "").Replace(" in Reichweite", "");
@@ -586,7 +586,7 @@ public partial class FlightHud : Control, IScreen
 		if (font.GetStringSize(text, HorizontalAlignment.Left, -1, fs).X > room + 0.5f)
 		{
 			// „Korsar #22 ([RSC] Rostige Schakale)“ → „Korsar #22 [RSC]“
-			var m = System.Text.RegularExpressions.Regex.Match(full, @"^(.*?)\s*\((\[[A-Z]{2,4}\])[^)]*\)\s*$");
+			var m = System.Text.RegularExpressions.Regex.Match(full, @"^(.*?)\s*\((\[[A-Z]{2,4}\])[^)]*\)\s*$", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500));
 			if (m.Success) text = $"{m.Groups[1].Value} {m.Groups[2].Value}";
 			fs = SpaceSim.Core.Ui.UiLayout.FitFontSize(s => font.GetStringSize(text, HorizontalAlignment.Left, -1, s).X, room, 17, floor);
 		}
@@ -753,7 +753,7 @@ public partial class FlightHud : Control, IScreen
 		_credits.VerticalAlignment = VerticalAlignment.Center;
 		// UI-Umbau: „☰ Sektor“ unten links — öffnet die Scanliste
 		_scanBtn = At(this, new KitButton("", new Vector2(84, 68)), 10, 642);
-		_scanBtn.Symbol = g => { foreach (var yy in new[] { 12f, 20f, 28f }) g.DrawRect(new Rect2((g.Size.X - 28f) / 2f, yy, 28, 4), UiKit.White);
+		_scanBtn.Symbol = g => { foreach (var yy in new[] { 12f, 20f, 28f }) { g.DrawRect(new Rect2((g.Size.X - 28f) / 2f, yy, 28, 4), UiKit.White); }
 			if (_scanHostile > 0) { g.DrawCircle(new Vector2(g.Size.X - 14f, 12), 10, UiKit.Red); UiKit.DrawText(g, 11, ThemeDB.FallbackFont, new Vector2(g.Size.X - 24f, 17), _scanHostile.ToString(), 13, UiKit.White, HorizontalAlignment.Center, 20); }
 			UiKit.DrawText(g, 10, ThemeDB.FallbackFont, new Vector2(2, 58), _scanOpen || _shelfOpen || _hailOpen ? "Schließen" : "Menü", 14, UiKit.White, HorizontalAlignment.Center, g.Size.X - 4f); };
 		// Nutzerwunsch: „☰“ unten links ist ein Regal — ein Tipp klappt darüber Scan, Nachrichten, Karte und Kamera auf
@@ -982,6 +982,7 @@ public partial class FlightHud : Control, IScreen
 			case "comms": SetShelfOpen(false); CommsPressed?.Invoke(); break;
 			case "map": SetShelfOpen(false); MapPressed?.Invoke(); break;
 			case "cam": SetCamOpen(!_camOpen); break;
+			default: break;
 		}
 	}
 	public void SetShelfOpen(bool open)
@@ -993,7 +994,7 @@ public partial class FlightHud : Control, IScreen
 		_scanBtn?.QueueRedraw();
 		if (_scanBtn is not null) _scanBtn.State = open || _scanOpen ? KitButtonState.On : KitButtonState.Normal;
 	}
-	public void SetCamOpen(bool open) { _camOpen = open; if (_shelf.TryGetValue("cam", out var b)) b.State = open ? KitButtonState.On : KitButtonState.Normal; LayoutShelf(); if (Layout is not null) ApplyHidden(); }
+	public void SetCamOpen(bool open) { _camOpen = open; if (_shelf.TryGetValue("cam", out var b)) { b.State = open ? KitButtonState.On : KitButtonState.Normal; } LayoutShelf(); if (Layout is not null) { ApplyHidden(); } }
 	/// <summary>Regal über „☰“: Tasten von unten nach oben, Kamerafeld rechts neben dem Regal.</summary>
 	void LayoutShelf()
 	{
@@ -1024,7 +1025,7 @@ public partial class FlightHud : Control, IScreen
 	{
 		_hailOpen = open;
 		if (_hailPanel is null) return;
-		if (open) { _hailPanel.Invalidate(); if (_scanOpen) SetScanOpen(false); _shelfOpen = false; LayoutShelf(); }
+		if (open) { _hailPanel.Invalidate(); if (_scanOpen) { SetScanOpen(false); } _shelfOpen = false; LayoutShelf(); }
 		_hailPanel.Visible = open;
 		if (open && Slim) _hailPanel.MoveToFront();
 		if (open) _contextBtn.Visible = false;
@@ -1205,8 +1206,8 @@ public partial class FlightHud : Control, IScreen
 	{
 		var list = new List<string> { full };
 		var parts = full.Split(" · ");
-		for (int n = parts.Length - 1; n >= 1; n--) list.Add(string.Join(" · ", parts, 0, n));
-		foreach (var t in list.ToArray()) { int k = t.LastIndexOf(" ("); if (k > 0 && t.EndsWith(')')) list.Add(t[..k]); }
+		for (int n = parts.Length - 1; n >= 1; n--) list.Add(string.Join(" · ", parts.Take(n)));
+		foreach (var t in list.ToArray()) { int k = t.LastIndexOf(" (", System.StringComparison.Ordinal); if (k > 0 && t.EndsWith(')')) list.Add(t[..k]); }
 		return list.ToArray();
 	}
 
@@ -1606,7 +1607,7 @@ public partial class FlightHud : Control, IScreen
 		if (d.TargetSite >= 0f) _tSite.Set(d.TargetSite * 100f, d.TargetSite >= 1f ? UiKit.Green : UiKit.Orange, 100f);
 		if (d.TargetCombat.Length > 0) _tName.AddThemeColorOverride("font_color", d.TargetHostile ? UiKit.Red : UiKit.Orange);
 		// ui-check (A15 mit Rändern, Faktor 1,3): die Zeile ist schmaler als der volle Text — Schütze in Klammern fällt weg, dann kleinere Schrift
-		SetFitted(_hitWarning, 17, d.HitWarning, System.Text.RegularExpressions.Regex.Replace(d.HitWarning, @" \([^)]*\)", ""));
+		SetFitted(_hitWarning, 17, d.HitWarning, System.Text.RegularExpressions.Regex.Replace(d.HitWarning, @" \([^)]*\)", "", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500)));
 		_hitWarning.Visible = d.HitWarning.Length > 0;
 		// HUD-Neu: Gegenwehr der gewählten Station bzw. Sperrgrund des Tors stehen in der Kräftezeile der Zielkarte (die Taste ist dafür zu klein)
 		string odds = d.StationOdds.Length > 0 ? d.StationOdds : (d.CanAttackStation && d.StationAttackInfo.Length > 0 ? d.StationAttackInfo : d.CanAttackGate || d.GateAttackBlocked.Length > 0 ? TestGateAttackInfo : "");
@@ -1617,7 +1618,7 @@ public partial class FlightHud : Control, IScreen
 			string os = d.StationOdds.Length > 0 ? d.StationOdds.Split(' ')[0] : "";
 			var v = d.StationVerdict;
 			var opts = new List<string>();
-			foreach (var x in v) { if (os.Length > 0) opts.Add($"{x} · {os}"); opts.Add(x); }
+			foreach (var x in v) { if (os.Length > 0) { opts.Add($"{x} · {os}"); } opts.Add(x); }
 			odds = FitTo(_tOdds, opts, 306f);
 		}
 		TestStationVerdict = verdict ? odds : "";

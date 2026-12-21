@@ -59,7 +59,7 @@ public sealed class PlayerStatsSystem : ISimSystem, ISimEventListener
         var st = me.Stats;
         double baseW = st?.LastWallet ?? _wallet ?? wallet;
         int baseS = st?.LastSector ?? _sector ?? sector;
-        if (wallet != baseW)
+        if (Math.Abs(wallet - baseW) > 0)
         {
             st = Ensure(u);
             if (wallet > baseW) st.Earned += wallet - baseW; else st.Spent += baseW - wallet;
@@ -96,6 +96,7 @@ public sealed class PlayerStatsSystem : ISimSystem, ISimEventListener
             case BountyEarned be when be.Hunter == u.PlayerActor: { var s = Ensure(u); s.Bounties++; s.BountyCredits += be.Amount; break; }
             case CargoTransferred ct: Ensure(u).Transferred += ct.Units; break;
             case PlayerSectorTaxCollected tax: Ensure(u).TaxCredits += tax.Amount; break;   // Welle C (1)
+            default: break;
         }
     }
 }

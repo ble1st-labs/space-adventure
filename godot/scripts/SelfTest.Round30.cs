@@ -81,6 +81,7 @@ public partial class SelfTest
 				return false;
 			}
 			case 16: _m.TestUndock(); return true;
+			default: break;
 		}
 		return false;
 	}

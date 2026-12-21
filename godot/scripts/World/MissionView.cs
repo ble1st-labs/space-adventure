@@ -28,15 +28,16 @@ public partial class MissionView : Node3D
 
 	readonly List<Beacon> _pool = new();
 
+	static StandardMaterial3D Mat => _mat ??= Gfx.Mat(Gold, 6f);
+
 	public MissionView()
 	{
-		_mat ??= Gfx.Mat(Gold, 6f);
 		for (int i = 0; i < Max; i++)
 		{
 			var b = new Beacon { Name = $"MissionBeacon{i}" };
-			b.Beam = Gfx.Mesh(new CylinderMesh { TopRadius = 0.25f, BottomRadius = 0.55f, Height = 60f, RadialSegments = 8 }, _mat, Vector3.Zero, b);
+			b.Beam = Gfx.Mesh(new CylinderMesh { TopRadius = 0.25f, BottomRadius = 0.55f, Height = 60f, RadialSegments = 8 }, Mat, Vector3.Zero, b);
 			b.Beam.Position = new Vector3(0, 30f, 0);
-			b.Head = Gfx.Mesh(new SphereMesh { Radius = 2.0f, Height = 4f, RadialSegments = 10, Rings = 5 }, _mat, Vector3.Zero, b);
+			b.Head = Gfx.Mesh(new SphereMesh { Radius = 2.0f, Height = 4f, RadialSegments = 10, Rings = 5 }, Mat, Vector3.Zero, b);
 			b.Head.Position = new Vector3(0, 61f, 0);
 			b.Text = Gfx.Label("", new Vector3(0, 66f, 0));
 			b.Text.Modulate = Gold;

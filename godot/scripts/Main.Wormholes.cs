@@ -100,6 +100,7 @@ public partial class Main
 				return true;
 			case WormholeTraversed:
 				return true;
+			default: break;
 		}
 		return false;
 	}

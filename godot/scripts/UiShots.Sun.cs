@@ -44,6 +44,7 @@ public partial class UiShots
 				_m.TestSetCam(0f, 57.72f, 44.94f);
 				_stage = 600_315; _wait = 40; return;
 			case 600_315: Capture(F("atmosphaere")); _sunIdx++; _stage = 600_310; _wait = 5; return;
+			default: break;
 		}
 	}
 }

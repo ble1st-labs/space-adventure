@@ -62,7 +62,7 @@ sealed class WelleNStats
 
     public void On(Universe u, SimEvent e)
     {
-        if (_from < 0) { if (e is YardRescued) _rescued++; return; }
+        if (_from < 0) { if (e is YardRescued) { _rescued++; } return; }
         switch (e)
         {
             case TradeCompleted tc when u.Ships.TryGetValue(tc.Ship, out var s) && s.Controller == Controller.Ai: _trips++; break;
@@ -73,6 +73,7 @@ sealed class WelleNStats
             case TraderFundBought: _fundBuys++; break;
             case TraderGrantPaid gp: _grants++; _grantSum += gp.Amount; break;   // Welle O (B4a)
             case StationCashMoved m when u.Stations.TryGetValue(m.Station, out var st) && st.Owner == u.PlayerActor: _operating += m.Amount; break;
+            default: break;
         }
     }
 

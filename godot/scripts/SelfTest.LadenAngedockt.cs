@@ -69,6 +69,7 @@ public partial class SelfTest
 				_m.TestMenu("loadslot:" + _laId);
 				return false;
 			case 1100: LaCheck("Speicherplatz laden (Schiff angedockt)", true); return true;
+			default: break;
 		}
 		return false;
 	}

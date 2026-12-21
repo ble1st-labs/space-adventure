@@ -66,7 +66,7 @@ public partial class SelfTest
 			case 15: case 17: case 19:
 			{
 				var b = Buttons(hud.CcComms).FirstOrDefault(x => x.Text.StartsWith("Sektorkarte", System.StringComparison.Ordinal) && x.IsVisibleInTree() && x.State != Ui.Kit.KitButtonState.Disabled);
-				if (b is null) { if (f == 19) Fail($"Erkundung: kein Knopf „Sektorkarte …“ ({string.Join(", ", hud.CcComms.TestIntelKeys)})"); return false; }
+				if (b is null) { if (f == 19) { Fail($"Erkundung: kein Knopf „Sektorkarte …“ ({string.Join(", ", hud.CcComms.TestIntelKeys)})"); } return false; }
 				R45Visible(hud, b);
 				return false;
 			}
@@ -97,6 +97,7 @@ public partial class SelfTest
 			case 31: PressButton(cc, "Flotte", true); return false;
 			case 32: PressButton(cc, "Flotte", false); return false;
 			case 34: Check(_m.TestScreenOpen("cc.fleet"), "Erkundung: Kommando → Flotte offen"); hud.HideAlert(); return false;   // eine offene Meldung (Alarmebene) finge die Tipps ab
+			default: break;
 		}
 		// ── Erkunden (Sektor): Schiff → „Erkunden/Sektor“ → Zielsektor (drei Tipps) ──
 		int s0 = 36;

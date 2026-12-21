@@ -10,7 +10,7 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed partial class Empire
 {
-    public static long CleanupAuto = -1, CleanupAt = -1; public static string HqPolicy = "convert"; public static bool NoStop, GoalStop;   // Welle I: eroberte Fraktions-HQs umwidmen (Sektor bleibt); keep/close/rest wie Test 14
+    public static long CleanupAuto { get; set; } = -1; public static long CleanupAt { get; set; } = -1; public static string HqPolicy { get; set; } = "convert"; public static bool NoStop { get; set; } public static bool GoalStop { get; set; }   // Welle I: eroberte Fraktions-HQs umwidmen (Sektor bleibt); keep/close/rest wie Test 14
     long _elevenSince = -1, _cleanupOn = -1, _polNext; public int HqClosed, HqRested, HqConverted; StationId _ownHq; public readonly List<string> CleanupLog = new();
     public long CleanupStarted => _cleanupOn;
 
@@ -60,12 +60,13 @@ public sealed class CleanupMeasure
                 case SeatRelocated s: { Reseats++; SeatPaid += s.Paid; SeatWaived += s.Waived; SeatsPerFaction[s.Faction.Value] = SeatsPerFaction.GetValueOrDefault(s.Faction.Value) + 1; _ev.WriteLine($"{U.Tick};neues_hq;{s.Faction.Value};{U.Sectors[s.Sector].Name};{s.Station.Value};Notsitz;{s.Paid:0};{s.Waived:0}"); break; }
                 case StationDeparted d when U.StationTypes.TryGetValue(d.TypeKey, out var t) && t.Government is GovernmentKind.Headquarters or GovernmentKind.CompanySeat:
                     _ev.WriteLine($"{U.Tick};abgang;{d.Owner.Value};{U.Sectors[d.Sector].Name};{d.Station.Value} {d.Name};{d.Reason}/{d.Detail};;"); break;
+                default: break;
             }
         };
     }
     public void OnTick()
     {
-        if (U.Tick < _next) return; _next = U.Tick + 10000;
+        if (U.Tick < _next) { return; } _next = U.Tick + 10000;
         if (U.PlayerFaction is not { } me) return;
         var npcIds = U.NpcFactionIds();
         int npcSt = U.Stations.Values.Count(x => x.Owner != U.PlayerActor && !x.IsBuildSite && !StationProtection.IsHideout(U, x) && npcIds.Contains(new FactionId(x.Owner.Value)));

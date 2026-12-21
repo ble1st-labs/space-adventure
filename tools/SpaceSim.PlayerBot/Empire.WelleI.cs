@@ -9,9 +9,9 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed partial class Empire
 {
-    public static bool WelleIBot = true;
+    public static bool WelleIBot { get; set; }= true;
     /// <summary>Rücklage, die der Stationskauf nie unterschreitet.</summary>
-    public static float BuyReserve = 400_000f;
+    public static float BuyReserve { get; set; }= 400_000f;
     long _wiNext;
     public int Annexed, StationsBought, AnnexRaces; public float AnnexSpent, BuySpent;
     public readonly List<string> WelleILog = new();

@@ -63,7 +63,7 @@ public class KriegstestStandardTests
         float shortest = float.MaxValue;
         foreach (int slot in PlayerGunnery.WeaponSlots(u, me))
             if (Gunnery.WeaponAt(u, me, slot) is { } wm && !Missiles.IsMissile(wm)) shortest = MathF.Min(shortest, wm.Stat("range"));
-        float standoff = hq.Radius + MathF.Max(12f, 0.7f * (shortest == float.MaxValue ? 40f : shortest));
+        float standoff = hq.Radius + MathF.Max(12f, 0.7f * (shortest >= float.MaxValue ? 40f : shortest));
         var runner = new SimulationRunner();
         float heading = AimAssist.Bearing(me.Position, hq.Position);
         long start = u.Tick;

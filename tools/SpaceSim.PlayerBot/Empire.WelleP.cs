@@ -11,7 +11,7 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed partial class Empire
 {
-    public static bool WelleP = true;
+    public static bool WelleP { get; set; }= true;
     public int DryRetreats;
 
     /// <summary>Bestes eigenes Schiff als Ersatz-Flaggschiff (kein Leihschiff): im Feldzug das stärkste Kampfschiff, sonst das stärkste überhaupt.</summary>

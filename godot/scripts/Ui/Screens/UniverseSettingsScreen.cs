@@ -341,10 +341,10 @@ public sealed partial class UniverseSettingsScreen : Control
 			float x = 10f + (i % cols) * colW, ry = y + (i / cols) * 70f;
 			At(body, Text(r.Label, 16, Dim), x, ry + 18, LabelW, 26);
 			var minus = At(body, new KitButton("−", new Vector2(60, 60)) { FontSize = 24, State = r.CanDec() ? KitButtonState.Normal : KitButtonState.Disabled }, x + LabelW, ry);
-			minus.Pressed += () => { if (!r.CanDec()) return; r.Dec(); Changed(); };
+			minus.Pressed += () => { if (!r.CanDec()) { return; } r.Dec(); Changed(); };
 			At(body, Text(r.Value, 19, White, HorizontalAlignment.Center), x + LabelW + 64f, ry + 16, ValueW, 30);
 			var plus = At(body, new KitButton("+", new Vector2(60, 60)) { FontSize = 24, State = r.CanInc() ? KitButtonState.Normal : KitButtonState.Disabled }, x + LabelW + 64f + ValueW + 4f, ry);
-			plus.Pressed += () => { if (!r.CanInc()) return; r.Inc(); Changed(); };
+			plus.Pressed += () => { if (!r.CanInc()) { return; } r.Inc(); Changed(); };
 			_buttons[r.Key + ":-"] = minus;
 			_buttons[r.Key + ":+"] = plus;
 			_values[r.Key] = r.Value;

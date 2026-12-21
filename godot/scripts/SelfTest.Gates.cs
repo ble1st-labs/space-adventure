@@ -91,6 +91,7 @@ public partial class SelfTest
 				Check(nodes.Count == u.Sectors[u.PlayerSector].Gates.Count, $"Zielsektor: jedes Tor hat ein Modell ({nodes.Count})");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

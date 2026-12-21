@@ -37,7 +37,7 @@ public class GefechtsbahnTests
             if (reach > 0f && d <= reach) InReach++;
             Min = MathF.Min(Min, d); Max = MathF.Max(Max, d);
             float ang = MathF.Atan2(rel.Y, rel.X);
-            if (!float.IsNaN(_prevAng)) { float da = ang - _prevAng; while (da > MathF.PI) da -= 2 * MathF.PI; while (da < -MathF.PI) da += 2 * MathF.PI; Swept += MathF.Abs(da); }
+            if (!float.IsNaN(_prevAng)) { float da = ang - _prevAng; while (da > MathF.PI) { da -= 2 * MathF.PI; } while (da < -MathF.PI) { da += 2 * MathF.PI; } Swept += MathF.Abs(da); }
             _prevAng = ang;
             var v = pos - prev;
             float sp = v.Length;

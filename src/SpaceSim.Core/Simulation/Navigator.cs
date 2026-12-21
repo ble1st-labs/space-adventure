@@ -103,7 +103,7 @@ public static class Navigator
         foreach (var a in sec.Asteroids) radii += a.Radius;
         foreach (var id in sec.Stations) if (u.Stations.TryGetValue(id, out var sst)) radii += sst.Radius;
         if (_cacheU is not null && _cacheU.TryGetTarget(out var cu) && ReferenceEquals(cu, u) && _cacheKey == key && _cacheCount == sec.Asteroids.Count + sec.Stations.Count
-            && _cacheRadii == radii) return _cacheList!;
+            && MathF.Abs(_cacheRadii - radii) <= 0f) return _cacheList!;
         var list = u.GetObstacles(sector);
         foreach (var gid in sec.Gates)
         {

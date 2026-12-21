@@ -571,7 +571,7 @@ if not RENDER_ONLY:
         "units": "Oeffnungsradius der Durchflugoeffnung = 1.0 (Spiel skaliert)",
         "origin": "Mitte der Oeffnung (Mitte des Tunnels); Zollstation liegt bei +X, dort auch alle Aufbauten",
         "axes_godot": {
-            "pass_through": "entlang der Z-Achse (+Z oder -Z, Modell ist symmetrisch; Felder an beiden Enden bei z=+1.34 und z=-1.34)",
+            "durchflug": "entlang der Z-Achse (+Z oder -Z, Modell ist symmetrisch; Felder an beiden Enden bei z=+1.34 und z=-1.34)",
             "up": "+Y", "side_station": "+X",
             "opening_plane": "XY-Ebene (Oeffnung blickt entlang Z), Tunnel liegt waagerecht in der Spielebene XZ",
             "rotate": "zum Ausrichten des Tors um die Y-Achse drehen",

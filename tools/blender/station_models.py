@@ -8,9 +8,8 @@ Blender-Koordinaten: XY = Spielebene, +Z = "oben" (nach glTF-Export +Y).
 import math
 from mathutils import Vector
 
-import bmesh
 from stationkit import Builder, material as M, polar, qdir
-from ship_models import hp_turret, hp_shafts, greebles, _rand, interp, side_hatch, top_hatch, merge_material, vents, sensor
+from ship_models import hp_turret, hp_shafts, greebles, _rand, side_hatch, top_hatch, merge_material, vents
 
 MODELS = {}
 
@@ -206,7 +205,6 @@ def solar_plant(b):
     b.cyl(0.5, 0.9, M("HullDark"), seg=8, loc=(0, 0, -2.6))
     for x, y, a in polar(4, 1.6, 45):
         d = V(math.cos(math.radians(a)), math.sin(math.radians(a)), 0)
-        n = V(-d.y, d.x, 0)
         b.truss(d * 1.4, d * 9.6, 0.32, 0.11, M("HullDark"), n=7)
         for dist in (3.4, 5.9, 8.4):
             for side in (-1, 1):

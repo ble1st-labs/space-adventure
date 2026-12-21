@@ -82,7 +82,7 @@ public partial class PlayerShip : Node3D
 			_plumeNozzles = Locked ? 0 : EnginePlumes.Emit(Visual, BrakeShare > 0.1f ? 0f : _engineShown, delta);
 		}
 		else
-		Visual.SetEngine(Thrusting ? 1f : Mathf.Clamp(Velocity.Length() / MaxSpeed, 0.1f, 0.6f));
+		{ Visual.SetEngine(Thrusting ? 1f : Mathf.Clamp(Velocity.Length() / MaxSpeed, 0.1f, 0.6f)); }
 		Visual.Spin(spin, delta);
 		Visual.AnimateJaws(delta);
 	}
@@ -153,7 +153,7 @@ public partial class PlayerShip : Node3D
 
 		bool thrust = dir.LengthSquared() > 1e-4f && Mathf.Abs(throttle) > 0.001f;
 		float turnVis = 0f;
-		if (turn != 0f)
+		if (MathF.Abs(turn) > 0f)
 		{
 			float dh = Handling.Sized ? HeadingChangeNow(turn, delta) : HeadingChange(turn, delta);
 			Heading += dh;

@@ -168,6 +168,7 @@ public partial class SelfTest
 				Check(vis is not null && vis.ArmOpen < 0.5f, $"BS: Arm klappt nach der Arbeit wieder ein ({vis?.ArmOpen:0.00})");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

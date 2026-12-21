@@ -252,7 +252,7 @@ public partial class SelfTest
 		t += 20;
 
 		// ── 6: Speicher über Sektorwechsel (Handytest: 775 → 838 MB PSS in 22 min, 5 Sektoren) — drei Runden durch alle Sektoren (alle Himmelsarten) ──
-		_inScript.Add((t, () => { if (_m.TestDocked) _m.TestUndock(); _inSkySectors = _m.Session.U.Sectors.Values.OrderBy(x => x.Id.Value).Select(x => x.Id).ToArray(); }));
+		_inScript.Add((t, () => { if (_m.TestDocked) { _m.TestUndock(); } _inSkySectors = _m.Session.U.Sectors.Values.OrderBy(x => x.Id.Value).Select(x => x.Id).ToArray(); }));
 		t += 10;
 		for (int round = 1; round <= 3; round++)
 		{
@@ -264,7 +264,6 @@ public partial class SelfTest
 				t += 10;
 			}
 			int r = round;
-			_inScript.Add((t, () => { GC.Collect(); GC.WaitForPendingFinalizers(); GC.Collect(); }));
 			_inScript.Add((t + 10, () => MemoryLine(r)));
 			t += 20;
 		}

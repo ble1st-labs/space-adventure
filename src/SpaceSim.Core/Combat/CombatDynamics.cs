@@ -111,7 +111,7 @@ public static class CombatDynamics
             int rank = Rank(e, p);
             p.RunSide = rank % 2 == 0 ? 1 : -1;
             if (!runs) Set(p, RunPhase.Glide, now - GlideTicks(r, i, wanted) / 2);
-            else if (rank % 2 == 1 && dist < wanted * 1.5f) StartBreak(u, p, ship, toward, p.RunSide, now);
+            else if (rank % 2 != 0 && dist < wanted * 1.5f) StartBreak(u, p, ship, toward, p.RunSide, now);
             else Set(p, RunPhase.Attack, now);
         }
         int side = p.RunSide >= 0 ? 1 : -1;

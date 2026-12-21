@@ -159,6 +159,7 @@ public sealed class BountyMission : IMissionType
             case ShipRemoved sr when sr.Ship == TargetOf(m):
                 FailBounty(u, m, "Ziel verschwunden");   // ohne Spieler-Kill: anders verschwunden (z. B. Polizei, Aufgabe)
                 break;
+            default: break;
         }
     }
 

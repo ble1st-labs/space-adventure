@@ -80,6 +80,7 @@ public partial class Main
 					_ => "Rakete verlor die Zielführung",
 				});
 				return true;
+			default: break;
 		}
 		return false;
 	}

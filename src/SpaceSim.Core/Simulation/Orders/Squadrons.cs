@@ -254,7 +254,7 @@ public static class Squadrons
         if (index <= 0) return default;
         var back = dir.Normalized() * -1f;
         var side = new Vec2(-back.Y, back.X);
-        int k = (index + 1) / 2, sign = index % 2 == 1 ? 1 : -1;
+        int k = (index + 1) / 2, sign = index % 2 != 0 ? 1 : -1;
         return f switch
         {
             Formation.Wedge => back * (gap * k) + side * (gap * k * sign),

@@ -72,6 +72,7 @@ public partial class Main
 			case RescueFinished f2 when u.Ships.TryGetValue(f2.Target, out var ship) && ship.Owner == u.PlayerActor:
 				_hud.Info($"{ShipNames.Display(u, ship)}: Rettung beendet ({f2.Reason}).");
 				return true;
+			default: break;
 		}
 		return false;
 	}

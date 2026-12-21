@@ -180,6 +180,7 @@ public partial class SelfTest
 			case 170:
 				Check(_m.HudRef.DockFactor == UiScale.DockFactor, $"E3: zurück (Dock {_m.HudRef.DockFactor})");
 				return true;
+			default: break;
 		}
 		return false;
 	}

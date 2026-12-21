@@ -38,6 +38,7 @@ public sealed class MarketWatch
         {
             case TradeCompleted t: _trips[t.Good] = _trips.GetValueOrDefault(t.Good) + 1; break;
             case MineDelivered m: _trips[m.Good] = _trips.GetValueOrDefault(m.Good) + 1; break;
+            default: break;
         }
     };
 

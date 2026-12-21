@@ -39,7 +39,7 @@ public partial class SelfTest
 		Func<Vector2> menu = () => { var r = DevRect(FlightKitByItem(HudItem.Hamburger)!); return new Vector2(r.GetCenter().X, r.Position.Y + r.Size.Y * 0.4f); };
 		Func<Vector2> map = () => DevRect(FlightKitByItem(HudItem.Command)!).GetCenter();
 		bool MenuOpen() => hud.Screens.Current == hud.Command && hud.Command.Visible;
-		void Base() { hud.Map.Visible = false; if (hud.Screens.Current != null) _m.TestMenu("close"); _m.TestCloseCommand(); hud.HideAlert(); }
+		void Base() { hud.Map.Visible = false; if (hud.Screens.Current != null) { _m.TestMenu("close"); } _m.TestCloseCommand(); hud.HideAlert(); }
 
 		_inScript.Add((t, () => { Base(); _m.TestStopAutomation(); fl.SetSlider(0f); GD.Print("[eingabe] Teil 7: adb-Muster"); }));
 		t += 10;

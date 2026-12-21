@@ -13,7 +13,7 @@ public static class AudioSettings
 	public const int Step = 10;
 
 	/// <summary>Datei der Einstellungen (Selbsttest: eigene Datei, damit die echten Einstellungen unberührt bleiben).</summary>
-	public static string Path = DefaultPath;
+	public static string Path { get; set; }= DefaultPath;
 
 	public static int MusicVolume { get; private set; } = 70;
 	public static int EffectsVolume { get; private set; } = 80;

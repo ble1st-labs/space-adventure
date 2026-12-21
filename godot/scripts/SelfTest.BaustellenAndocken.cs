@@ -81,6 +81,7 @@ public partial class SelfTest
 				Check(string.IsNullOrEmpty(hud.Flight.TestContextLabel) || !hud.Flight.TestContextLabel.StartsWith("Material"), "BA: ohne Fracht keine Übergabetaste");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

@@ -17,8 +17,8 @@ public static class KitIcon
 		public CanvasItem G = null!; public Vector2 O; public float S; public Color C; public float W;
 		public Vector2 P(float x, float y) => O + new Vector2(x, y) * S;
 		public void L(float x0, float y0, float x1, float y1, float wf = 1f) => G.DrawLine(P(x0, y0), P(x1, y1), C, W * wf, true);
-		public void Poly(params float[] xy) { var pts = new Vector2[xy.Length / 2]; for (int i = 0; i < pts.Length; i++) pts[i] = P(xy[2 * i], xy[2 * i + 1]); G.DrawPolyline(pts, C, W, true); }
-		public void Fill(params float[] xy) { var pts = new Vector2[xy.Length / 2]; for (int i = 0; i < pts.Length; i++) pts[i] = P(xy[2 * i], xy[2 * i + 1]); G.DrawColoredPolygon(pts, C); }
+		public void Poly(params float[] xy) { var pts = new Vector2[xy.Length / 2]; for (int i = 0; i < pts.Length; i++) { pts[i] = P(xy[2 * i], xy[2 * i + 1]); } G.DrawPolyline(pts, C, W, true); }
+		public void Fill(params float[] xy) { var pts = new Vector2[xy.Length / 2]; for (int i = 0; i < pts.Length; i++) { pts[i] = P(xy[2 * i], xy[2 * i + 1]); } G.DrawColoredPolygon(pts, C); }
 		public void Ring(float x, float y, float r, float wf = 1f) => G.DrawArc(P(x, y), r * S, 0, Mathf.Tau, 36, C, W * wf, true);
 		public void Arc(float x, float y, float r, float a0, float a1, float wf = 1f) => G.DrawArc(P(x, y), r * S, Mathf.DegToRad(a0), Mathf.DegToRad(a1), 24, C, W * wf, true);
 		public void Dot(float x, float y, float r) => G.DrawCircle(P(x, y), r * S, C);

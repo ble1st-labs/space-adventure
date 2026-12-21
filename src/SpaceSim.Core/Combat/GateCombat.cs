@@ -194,7 +194,7 @@ public static class GateCombat
                 if (!u.Modules.TryGetValue(t.Defense.Guns[k], out var m)) continue;
                 var c = ConditionOf(u, g);
                 float timer = c is not null && k < c.Timers.Count ? c.Timers[k] : 0f;
-                if (timer > 0f) { if (cool) Cond(u, g).Timers[k] = MathF.Max(0f, timer - seconds); continue; }
+                if (timer > 0f) { if (cool) { Cond(u, g).Timers[k] = MathF.Max(0f, timer - seconds); } continue; }
                 var w = WeaponProfile.Of(m);
                 CombatParticipant? target = null;
                 float best = float.MaxValue;

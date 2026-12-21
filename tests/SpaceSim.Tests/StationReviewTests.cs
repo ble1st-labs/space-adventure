@@ -139,6 +139,7 @@ public class StationReviewTests
             case "abklingzeit": u.LastStationRetireTick = u.Tick - u.Rules.RetireCooldownTicks + 100; break;
             case "kritisch": u.RemoveStation(TitanWorksDelta, "test"); u.Rules.MaxStations -= 1; break;   // letzte Titanhütte
             case "regel_aus": u.Rules.StationRetireActive = false; break;
+            default: break;
         }
         var ev = Capture(u);
         Lifecycle(u);
@@ -445,7 +446,7 @@ static class RunnerTestExtensions
     /// <summary>Läuft Tick für Tick, bis die Bedingung gilt (höchstens <paramref name="max"/> Ticks).</summary>
     public static bool RunUntilTest(this SimulationRunner r, Universe u, Func<bool> done, int max)
     {
-        for (int i = 0; i < max; i++) { if (done()) return true; r.Step(u); }
+        for (int i = 0; i < max; i++) { if (done()) { return true; } r.Step(u); }
         return done();
     }
 }

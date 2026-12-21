@@ -123,6 +123,7 @@ public partial class SelfTest
 				Check(hud.Screens.Current == hud.CcFleet, "DF: „✕ Zurück“ führt zur Flotte zurück");
 				_m.TestCloseCommand();
 				return true;
+			default: break;
 		}
 		return false;
 	}

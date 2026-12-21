@@ -48,9 +48,9 @@ public partial class SelfTest
 				TapNode(w, true);
 				return false;
 			}
-			case 10: if (_p28Press is { } p0) Tap(p0, false); return false;
+			case 10: if (_p28Press is { } p0) { Tap(p0, false); } return false;
 			case 12: TapNode(_m.HudRef.Flight.TestWingAttack, true); return false;
-			case 13: if (_p28Press is { } p1) Tap(p1, false); return false;
+			case 13: if (_p28Press is { } p1) { Tap(p1, false); } return false;
 			case 15:
 			{
 				var cmds = new[] { _wgA, _wgB }.Select(id => u.Ships[id].Command as AttackCommand).ToList();
@@ -65,6 +65,7 @@ public partial class SelfTest
 				_wgWait = 0;
 				return false;
 			}
+			default: break;
 		}
 		if (f > 15 && f < 400)
 		{

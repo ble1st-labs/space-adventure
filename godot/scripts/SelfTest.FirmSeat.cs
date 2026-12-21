@@ -34,7 +34,7 @@ public partial class SelfTest
 		if (k is 8 or 9 && !_ttPressed)
 		{
 			var b = R45Button(hud.CcMyFaction, label);
-			if (b is null || HqVisible(b) is not { } p) { if (k == 9) Fail($"FS: „{label}“ fehlt oder nicht sichtbar ({hud.CcMyFaction.TestFirmSeatLine} | {hud.CcMyFaction.TestOfficeLine})"); return false; }
+			if (b is null || HqVisible(b) is not { } p) { if (k == 9) { Fail($"FS: „{label}“ fehlt oder nicht sichtbar ({hud.CcMyFaction.TestFirmSeatLine} | {hud.CcMyFaction.TestOfficeLine})"); } return false; }
 			at = p;
 			Tap(at, true);
 			_ttPressed = true;
@@ -46,7 +46,7 @@ public partial class SelfTest
 		if (k is 14 or 15 && !_ttConfirmed)
 		{
 			var b = R45Button(hud.CcMyFaction, "Wirklich?");
-			if (b is null || HqVisible(b) is not { } p) { if (k == 15) Fail($"FS: bestätigende Taste für „{label}“ nicht sichtbar (Taste {(b is null ? "fehlt" : b.GetGlobalRect().ToString())}, Tasten {string.Join(",", Buttons(hud.CcMyFaction).Where(x => x.IsVisibleInTree()).Select(x => x.Text + (x.State == Ui.Kit.KitButtonState.Disabled ? "(aus)" : "")))} | {hud.CcMyFaction.TestPolicyMessage})"); return false; }
+			if (b is null || HqVisible(b) is not { } p) { if (k == 15) { Fail($"FS: bestätigende Taste für „{label}“ nicht sichtbar (Taste {(b is null ? "fehlt" : b.GetGlobalRect().ToString())}, Tasten {string.Join(",", Buttons(hud.CcMyFaction).Where(x => x.IsVisibleInTree()).Select(x => x.Text + (x.State == Ui.Kit.KitButtonState.Disabled ? "(aus)" : "")))} | {hud.CcMyFaction.TestPolicyMessage})"); } return false; }
 			at = p;
 			Tap(at, true);
 			_ttConfirmed = true;
@@ -141,6 +141,7 @@ public partial class SelfTest
 				Check(hud.CcFactions.TestFirmSeat.StartsWith("Firmensitz:") && hud.CcFactions.TestFirmSeat.Contains("1 Büro"), $"FS: Fraktionen-Detail nennt Sitz und Büro ({hud.CcFactions.TestFirmSeat})");
 				_m.TestCloseCommand();
 				return true;
+			default: break;
 		}
 		return false;
 	}

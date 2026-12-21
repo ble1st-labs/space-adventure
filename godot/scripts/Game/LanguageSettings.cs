@@ -42,7 +42,7 @@ public static class LanguageSettings
 	public static void DumpRecord()
 	{
 		if (_dumpPath is null) return;
-		string Norm(string x) => System.Text.RegularExpressions.Regex.Replace(x.Replace("\n", "\\n"), @"(?<!\p{L})\d+([.,]\d+)?", "{#}");
+		string Norm(string x) => System.Text.RegularExpressions.Regex.Replace(x.Replace("\n", "\\n"), @"(?<!\p{L})\d+([.,]\d+)?", "{#}", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500));
 		var lines = Loc.Misses.Select(Norm).GroupBy(x => x).OrderBy(g => g.Key, StringComparer.Ordinal).Select(g => "M\t" + g.Count() + "\t" + g.Key)
 			.Concat(Loc.Hits.Select(Norm).Distinct().OrderBy(x => x, StringComparer.Ordinal).Select(x => "H\t1\t" + x));
 		System.IO.File.WriteAllLines(_dumpPath, lines);

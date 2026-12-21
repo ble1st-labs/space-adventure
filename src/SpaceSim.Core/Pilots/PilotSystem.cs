@@ -61,6 +61,7 @@ public sealed class PilotSystem : ISimSystem, ISimEventListener
                 if (_crimesThisTick.Add(cr.Crime)) PlayerStatsSystem.EnsureStats(u).Crimes++;
                 break;
             }
+            default: break;
         }
     }
 

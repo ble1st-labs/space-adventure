@@ -657,7 +657,7 @@ public static class BanditSurge
                     Departures.RemoveShip(u, s, DepartureReason.Unprofitable, "punitive_done");
                     continue;
                 }
-                if (NavySystem.NeedsBase(u, s)) { if (s.Command is not ReturnCommand) Commands.Give(u, s, new ReturnCommand(), out _, ignoreCapacity: true); continue; }
+                if (NavySystem.NeedsBase(u, s)) { if (s.Command is not ReturnCommand) { Commands.Give(u, s, new ReturnCommand(), out _, ignoreCapacity: true); } continue; }
                 if (s.Command is ReturnCommand && s.Transit is not null) continue;
                 if (s.Command is AssaultCommand ac && ac.Station == target.Id) continue;
                 Commands.Give(u, s, new AssaultCommand(target.Sector, target.Id), out _, ignoreCapacity: true);

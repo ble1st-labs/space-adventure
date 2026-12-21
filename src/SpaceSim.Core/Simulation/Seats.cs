@@ -315,6 +315,7 @@ public static class Offices
             {
                 case TradeOrder t: AddSt(t.Buy); AddSt(t.Sell); break;
                 case MineOrder m: Add(m.Sector); AddSt(m.DeliverTo); break;
+                default: break;
             }
         }
         return d;

@@ -105,6 +105,7 @@ public partial class SelfTest
 			case 75: PressButton(cc, "Flotte", true); return false;
 			case 76: PressButton(cc, "Flotte", false); return false;
 			case 78: Check(_m.TestScreenOpen("cc.fleet"), "TC: Kommando → Flotte offen"); return false;
+			default: break;
 		}
 		if (f >= 80 && f < 84) { FoTap(f, 80, () => FoRowButton(cc, FoRow(u, _tcTower)), "Schlepper"); return false; }
 		if (f >= 85 && f < 89) { FoTap(f, 85, () => fs.TestCommandButton(CommandKinds.Tow), "Schleppen"); return false; }

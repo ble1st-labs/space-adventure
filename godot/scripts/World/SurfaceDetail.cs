@@ -28,7 +28,7 @@ public static class SurfaceDetail
 	const float RoughMean = 0.89f;
 
 	/// <summary>Schalter für Vorher/Nachher-Bilder (<c>--no-surface-detail</c>); aus = Modelle wie vor den Texturen.</summary>
-	public static bool Enabled = true;
+	public static bool Enabled { get; set; }= true;
 
 	/// <summary>Materialien mit Plattenstruktur (Rumpf, Panzer, Akzent, Tor-Rahmen).</summary>
 	static readonly HashSet<string> Detailed = new()

@@ -103,6 +103,7 @@ public partial class SelfTest
 				return false;
 			}
 			case 42: return true;
+			default: break;
 		}
 		return false;
 	}

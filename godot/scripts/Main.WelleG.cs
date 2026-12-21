@@ -26,6 +26,7 @@ public partial class Main
 			case BanditReseated br:
 				_hud.Info(br.Text);
 				return true;
+			default: break;
 		}
 		return false;
 	}

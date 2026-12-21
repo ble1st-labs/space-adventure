@@ -130,6 +130,7 @@ public sealed class PassengerMission : IMissionType
                                    && u.Ships.TryGetValue(sd.Ship, out var ship) && u.Stations.TryGetValue(sd.Station, out var st):
                 Deliver(u, m, ship, st);
                 break;
+            default: break;
         }
     }
 

@@ -34,14 +34,12 @@ public partial class SiteTransfer : Node3D
 	/// <summary>Selbsttest: Zahl der bisher gestarteten Übertragungen.</summary>
 	public int Started { get; private set; }
 	/// <summary>Selbsttest: laufende Übertragungen, die vor der <paramref name="serial"/>-ten gestartet wurden (spätere — etwa Polier-Pulse — zählen nicht).</summary>
-	public int ActiveStartedBefore(int serial) { int n = 0; foreach (var s in _streams) if (s.Serial < serial) n++; return n; }
+	public int ActiveStartedBefore(int serial) { int n = 0; foreach (var s in _streams) { if (s.Serial < serial) n++; } return n; }
 	/// <summary>Selbsttest: Zahl der Kisten, die in allen laufenden Übertragungen unterwegs sind.</summary>
-	public int CrateCount { get { int n = 0; foreach (var s in _streams) n += s.Crates.Count; return n; } }
+	public int CrateCount { get { int n = 0; foreach (var s in _streams) { n += s.Crates.Count; } return n; } }
 
-	/// <summary>Startet eine Übertragung <paramref name="from"/> → <paramref name="to"/> (Weltpunkte), <paramref name="crates"/> Kisten über <paramref name="seconds"/>.</summary>
-	public void Add(Vector3 from, Vector3 to, float seconds, int crates)
+	static void EnsureAssets()
 	{
-		if (_streams.Count >= 12) return;   // Gedränge an einer Baustelle: nicht mehr Knoten als nötig
 		_crateMesh ??= new BoxMesh { Size = new Vector3(1.1f, 0.8f, 0.8f) };
 		_beamMesh ??= new CylinderMesh { TopRadius = 0.12f, BottomRadius = 0.12f, Height = 1f, RadialSegments = 6, Rings = 1 };
 		_beamMat ??= new StandardMaterial3D
@@ -51,6 +49,13 @@ public partial class SiteTransfer : Node3D
 		};
 		_crateMatA ??= Gfx.Mat(new Color(0.85f, 0.5f, 0.15f), 0.6f);
 		_crateMatB ??= Gfx.Mat(new Color(0.6f, 0.65f, 0.7f), 0.4f);
+	}
+
+	/// <summary>Startet eine Übertragung <paramref name="from"/> → <paramref name="to"/> (Weltpunkte), <paramref name="crates"/> Kisten über <paramref name="seconds"/>.</summary>
+	public void Add(Vector3 from, Vector3 to, float seconds, int crates)
+	{
+		if (_streams.Count >= 12) return;   // Gedränge an einer Baustelle: nicht mehr Knoten als nötig
+		EnsureAssets();
 		var st = new Stream { From = from, To = to, T0 = _clock, Dur = seconds, Serial = Started };
 		st.Beam = new MeshInstance3D { Mesh = _beamMesh, MaterialOverride = _beamMat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off };
 		AddChild(st.Beam);
@@ -86,7 +91,7 @@ public partial class SiteTransfer : Node3D
 		{
 			var s = _streams[i];
 			double k = (now - s.T0) / s.Dur;
-			if (k >= 1.0) { s.Beam.QueueFree(); foreach (var c in s.Crates) c.QueueFree(); _streams.RemoveAt(i); continue; }
+			if (k >= 1.0) { s.Beam.QueueFree(); foreach (var c in s.Crates) { c.QueueFree(); } _streams.RemoveAt(i); continue; }
 			float fade = (float)Mathf.Min(Mathf.Min(k * 6.0, (1.0 - k) * 6.0), 1.0);   // Strahl blendet ein und aus
 			PlaceBeam(s.Beam, s.From, s.To, Mathf.Max(0.05f, fade) * (0.8f + 0.2f * Mathf.Sin((float)now * 18f)));
 			int n = s.Crates.Count;

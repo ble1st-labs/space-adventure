@@ -34,7 +34,7 @@ public sealed class Bot
     public Hunter Hun = null!; public Metrics Metrics => M;
     public Bot(Pilot p, Log log, Metrics m) { P = p; U = p.U; L = log; M = m; _flagship = U.PlayerShip; _realFlag = _flagship; _x = new Extras(p, log); Emp = new Empire(p, log, m, this, _comms); m.Emp = Emp; Hun = new Hunter(p, log, this, Emp); }
     public void UseFlag(ShipId id) { _flagship = id; SwitchToFlag(); }
-    public void RestoreFlag() { if (U.Ships.ContainsKey(_realFlag)) _flagship = _realFlag; SwitchToFlag(); }
+    public void RestoreFlag() { if (U.Ships.ContainsKey(_realFlag)) { _flagship = _realFlag; } SwitchToFlag(); }
     public Extras X => _x;
 
     float Reserve => 1500f;
@@ -54,9 +54,9 @@ public sealed class Bot
             { _flagship = own.Id; RentalAvoided++; L.Event($"Leihschiff #{P.Me.Id.Value} bleibt angedockt → eigenes Schiff #{own.Id.Value} {own.ModelKey} wird Flaggschiff"); }
         }
         if (U.PlayerShip != _flagship && U.Ships.ContainsKey(_flagship) && P.Me.Id != _flagship) SwitchToFlag();
-        if (P.Danger()) { if (Empire.WelleP && P.Me.IsRental() && P.Me.DockedAt.Value != 0) return; P.Fight(); return; }   // Welle P (B5c): mit dem Leihschiff angedockt bleiben statt ins Gefecht
+        if (P.Danger()) { if (Empire.WelleP && P.Me.IsRental() && P.Me.DockedAt.Value != 0) { return; } P.Fight(); return; }   // Welle P (B5c): mit dem Leihschiff angedockt bleiben statt ins Gefecht
 
-        if (Emp.CampaignActive) { P.Where = "Campaign"; if (!Hunter.On) ManageCommands(); Emp.Step(); return; }
+        if (Emp.CampaignActive) { P.Where = "Campaign"; if (!Hunter.On) { ManageCommands(); } Emp.Step(); return; }
         if (Hunter.On)
         {
             P.Where = "Founding"; if (Founding()) return;
@@ -115,7 +115,7 @@ public sealed class Bot
         }
         if (best is null || bestSec is null) { L.Event("Schürfen: kein lohnender Fels"); P.Run(200); return false; }
         P.Where = "MineCycle:goto";
-        if (!P.GoToSector(bestSec.Id, out var why)) { if (P.Danger()) return true; P.Why("Schürfen:Weg", $"Weg zu {bestSec.Name} verwehrt ({why})"); P.Run(100); return false; }
+        if (!P.GoToSector(bestSec.Id, out var why)) { if (P.Danger()) { return true; } P.Why("Schürfen:Weg", $"Weg zu {bestSec.Name} verwehrt ({why})"); P.Run(100); return false; }
         me = P.Me;
         // Anflugseite ohne Nachbarfels vor dem Bug
         var dir = new Vec2(1f, 0f);
@@ -153,7 +153,7 @@ public sealed class Bot
         {
             var b = TradeActions.BestBuyer(U, me, me.Sector, me.Position);
             if (b is null) break;
-            if (!P.GoToStation(b, out var swhy)) { if (!P.Danger()) P.Why("Verkauf:Anflug", $"{b.Name} unerreichbar ({swhy}), Fracht {me.UsedVolume(U):0}"); return; }
+            if (!P.GoToStation(b, out var swhy)) { if (!P.Danger()) { P.Why("Verkauf:Anflug", $"{b.Name} unerreichbar ({swhy}), Fracht {me.UsedVolume(U):0}"); } return; }
             float got = P.SellAllHere();
             M.EarnedSales += got;
             P.Refuel(); P.RepairHere();
@@ -277,12 +277,12 @@ public sealed class Bot
         _nextBuy = U.Tick + 400;
     }
 
-    public static bool CapFleet, NoReachFilter; public int SoldIdle; long _nextSell;
+    public static bool CapFleet { get; set; } public static bool NoReachFilter { get; set; } public int SoldIdle; long _nextSell;
     List<Ship> IdleShips() => PlayerFleet.Owned(U).Where(s => s.Id != U.PlayerShip && s.Id != _flagship && s.Command is null && s.Squadron.Value == 0 && !s.IsRental() && s.ModelKey != "foreman" && s.CarrierHome.Value == 0 && s.Transit is null && !IsMilitary(s) && (s.Has(Capability.Cargo) || s.Has(Capability.Mining))).ToList();
     /// <summary>Test 10 (--capfleet): unbefehlte Schiffe, die mit dem Flaggschiff am selben Liegeplatz stehen, über den Hangar verkaufen (Spielerweg: Dienst hangar sell:id).</summary>
     void SellIdle()
     {
-        if (U.Tick < _nextSell) return; _nextSell = U.Tick + 600;
+        if (U.Tick < _nextSell) { return; } _nextSell = U.Tick + 600;
         var me = P.Me; if (me.DockedAt.Value == 0 || !U.Stations.TryGetValue(me.DockedAt, out var st)) return;
         var svc = P.Svc(st, "hangar"); if (svc is null) return;
         foreach (var s in IdleShips().Where(x => x.DockedAt == me.DockedAt && x.CargoCapacity > 0 || x.DockedAt == me.DockedAt).Take(4))

@@ -49,7 +49,7 @@ public partial class TouchButton : Control
 		{
 			bool fire = _down && inside && !Pointer.Canceled(@event);   // Geräte-Eingabe: abgebrochene Geste (System übernimmt) ist kein Tipp
 			_finger = -1; _down = false; QueueRedraw(); AcceptEvent();
-			if (fire) { if (Toggle) _on = !_on; Pressed?.Invoke(); }
+			if (fire) { if (Toggle) { _on = !_on; } Pressed?.Invoke(); }
 		}
 		else if (idx == _finger && motion) { _down = inside; QueueRedraw(); AcceptEvent(); }
 	}

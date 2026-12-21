@@ -64,6 +64,7 @@ public partial class SelfTest
 				GD.Print($"[selftest] 151: Annahme Fahrgast: {MissionRules.AcceptIssue(u, _pxPax, u.Ships[u.PlayerShip], false) ?? "möglich"}, Schmuggel: {MissionRules.AcceptIssue(u, _pxSmug, u.Ships[u.PlayerShip], false) ?? "möglich"}, angedockt {u.Ships[u.PlayerShip].DockedAt.Value} (Stand {_pxStand.Value}), Plätze {u.Ships[u.PlayerShip].Stats.Passengers}");
 				hud.Screens.Current?.Refresh();
 				return false;
+			default: break;
 		}
 		if (f >= 8 && f < 12) { FoTap(f, 8, () => hud.DockMissions.TestAcceptButton(_pxPax), "Annehmen Fahrgast"); return false; }
 		if (f == 13)

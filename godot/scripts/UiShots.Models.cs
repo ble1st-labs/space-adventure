@@ -44,6 +44,7 @@ public partial class UiShots
 			case 600_511: Capture("99m-modelle-wracks.png"); _m.TestSetCam(200f, 62f, 40f); _stage = 600_512; _wait = 20; return;
 			case 600_512: Capture("99n-modelle-wracks-nah.png"); _m.TestSetCam(160f, 40f, 260f); _stage = 600_513; _wait = 30; return;
 			case 600_513: Capture("99o-modelle-pharmalabor-fern.png"); _m.TestMenu("cam_reset"); _stage = 600_600; _wait = 5; return;
+			default: break;
 		}
 	}
 }

@@ -94,6 +94,7 @@ public partial class SelfTest
 				if (fight is not null) Check(fight.Participants.Count(p => p.Side == 0) >= 2, $"Polizeijagd: der Verband greift an ({fight.Participants.Count(p => p.Side == 0)} Streifen)");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

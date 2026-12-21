@@ -11,7 +11,7 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed partial class Empire
 {
-    public static bool WelleJBot = true;
+    public static bool WelleJBot { get; set; }= true;
     long _wjNext;
     public int RumpWars, RevengeSeen;
 

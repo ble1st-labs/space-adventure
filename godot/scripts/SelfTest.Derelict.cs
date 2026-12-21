@@ -48,6 +48,7 @@ public partial class SelfTest
 				hud.Screens.Current?.Refresh();
 				return false;
 			}
+			default: break;
 		}
 		if (f >= 8 && f < 12) { FoTap(f, 8, () => hud.DockMissions.TestAcceptButton(_drOffer), "Annehmen Panne"); return false; }
 		switch (f)

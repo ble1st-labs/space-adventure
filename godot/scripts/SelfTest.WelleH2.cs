@@ -50,9 +50,9 @@ public partial class SelfTest
 				TapNode(w, true);
 				return false;
 			}
-			case 10: if (_p28Press is { } p0) Tap(p0, false); return false;
+			case 10: if (_p28Press is { } p0) { Tap(p0, false); } return false;
 			case 12: TapNode(_m.HudRef.Flight.TestWingAttack, true); return false;
-			case 13: if (_p28Press is { } p1) Tap(p1, false); return false;
+			case 13: if (_p28Press is { } p1) { Tap(p1, false); } return false;
 			case 16:
 			{
 				int attacking = _wh2Ships.Count(id => u.Ships.TryGetValue(id, out var s) && s.Command is AttackCommand);
@@ -64,6 +64,7 @@ public partial class SelfTest
 				Check(Commands.Commanded(u, u.PlayerActor) <= 2, $"WH2: nach 200 Takten weiter in der Grenze ({Commands.Commanded(u, u.PlayerActor)})");
 				return true;
 			}
+			default: break;
 		}
 		return f > 16;
 	}

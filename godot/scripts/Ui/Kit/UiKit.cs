@@ -42,7 +42,7 @@ public static class UiKit
 	}
 
 	/// <summary>Runde 35b: nur für die Zeitmessung im Selbsttest abschaltbar (Kosten des Einpassens).</summary>
-	public static bool AutoFit = true;
+	public static bool AutoFit { get; set; }= true;
 
 	/// <summary>Kind direkt mit Position und Größe an einen Parent hängen (freie Platzierung, kein Container).</summary>
 	public static T At<T>(Control parent, T c, float x, float y, float w = 0, float h = 0) where T : Control
@@ -107,7 +107,7 @@ public static class UiKit
 		{
 			if (!Pointer.TryRead(e, out _, out var pos, out bool pressed, out bool motion)) return;
 			var at = row.GetGlobalTransformWithCanvas() * pos;
-			if (motion) { if (down is { } d0 && (d0.DistanceTo(at) > KitScroll.Deadzone || KitScroll.Swiping)) down = null; return; }
+			if (motion) { if (down is { } d0 && (d0.DistanceTo(at) > KitScroll.Deadzone || KitScroll.Swiping)) { down = null; } return; }
 			if (pressed) { down = at; return; }
 			bool fire = down is { } d && d.DistanceTo(at) <= KitScroll.Deadzone && !KitScroll.Swiping && new Rect2(Vector2.Zero, row.Size).HasPoint(pos);
 			down = null;

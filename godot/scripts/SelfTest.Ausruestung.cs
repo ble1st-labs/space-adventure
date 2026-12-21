@@ -44,6 +44,7 @@ public partial class SelfTest
 				Check(ShipVariants.Differences(u, u.Ships[u.PlayerShip]).Count == 0, "AR: Spielerschiff unverändert");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

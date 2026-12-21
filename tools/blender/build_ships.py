@@ -193,7 +193,7 @@ def render_two_views(scene, cam, ob, path):
         scene.render.filepath = tmp
         bpy.ops.render.render(write_still=True)
         im = bpy.data.images.load(tmp)
-        px = np.array(im.pixels[:], dtype=np.float32).reshape(384, 1024, 4)
+        px = np.array(im.pixels[:], dtype=np.float32).reshape((384, 1024, 4))
         parts.append(px)
         bpy.data.images.remove(im)
         os.remove(tmp)

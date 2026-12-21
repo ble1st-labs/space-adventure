@@ -62,7 +62,7 @@ public partial class SelfTest
 				Check(!fl.TestAimAssistVisible, "SC: keine Taste „Ziel folgen“");
 				Check(fl.TestEscapeStatus.Length == 0, "SC: keine Fluchtzeile");
 				string al = hud.TestAlert;
-				Check(al.Length > 0 && !al.Contains(" s)") && !System.Text.RegularExpressions.Regex.IsMatch(al, @"in \d+ s"), $"SC: Funkmeldung ohne Countdown („{al}“)");
+				Check(al.Length > 0 && !al.Contains(" s)") && !System.Text.RegularExpressions.Regex.IsMatch(al, @"in \d+ s", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromMilliseconds(500)), $"SC: Funkmeldung ohne Countdown („{al}“)");
 				Check(fl.TestFireRect.Size.X > 0, "SC: FEUER-Taste vorhanden");
 				Check(_m.TestSelectShip(_scRaider), "SC: Raider per Auswahl als Ziel");
 				hud.Flight.SetScanOpen(true); _m.TestRefreshScan();
@@ -98,6 +98,7 @@ public partial class SelfTest
 				foreach (var e in u.PendingEncounters.Where(x => x.Target == u.PlayerShip).ToList()) u.PendingEncounters.Remove(e);
 				if (u.Fights.Of(u.PlayerShip) is { } fe && fe.Of(u.PlayerShip) is { Active: true } fp) SpaceSim.Core.Combat.Engage.Leave(u, fe, fp, CombatExit.Fled);
 				return true;
+			default: break;
 		}
 		return false;
 	}

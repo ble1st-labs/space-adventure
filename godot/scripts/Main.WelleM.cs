@@ -41,6 +41,7 @@ public partial class Main
 				TestWelleMText = MaskUnknownFactions(cj.Message);
 				_hud.Alert(TestWelleMText, 7f);
 				return true;
+			default: break;
 		}
 		return false;
 	}

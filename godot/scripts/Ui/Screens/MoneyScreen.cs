@@ -18,9 +18,9 @@ public sealed partial class MoneyScreen : CommandScreen
 {
 	public override string Id => "cc.money";
 	/// <summary>Zeitraum, Filter und Listenlänge bleiben über das Neuaufbauen (je Tick) erhalten.</summary>
-	static MoneyPeriod _period = MoneyPeriod.Day;
-	static string _filter = "";
-	static int _shown = PageRows;
+	MoneyPeriod _period = MoneyPeriod.Day;
+	string _filter = "";
+	int _shown = PageRows;
 	public const int PageRows = 40;
 
 	// Selbsttest

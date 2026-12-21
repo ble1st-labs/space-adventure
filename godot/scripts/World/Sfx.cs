@@ -19,7 +19,7 @@ public partial class Sfx : Node
 
 	public override void _Ready()
 	{
-		var rng = new Random(1);
+		var rng = new SpaceSim.Core.Model.SeededRandom(1);
 		_sounds[SfxId.Hit] = Make(0.3f, t => (Noise(rng) * 0.7f + Sine(90, t) * 0.5f) * Decay(t, 0.3f, 6f));
 		_sounds[SfxId.Explosion] = Make(0.9f, t => (Noise(rng) * 0.8f + Sine(55, t) * 0.6f) * Decay(t, 0.9f, 3.5f));
 		_sounds[SfxId.Jump] = Make(0.7f, t => Sine(200 + 1100 * t / 0.7f * (t / 0.7f), t) * 0.5f * Mathf.Sin(Mathf.Pi * t / 0.7f));
@@ -58,7 +58,7 @@ public partial class Sfx : Node
 	/// <summary>0 = aus, 1 = voller Schub.</summary>
 	public void SetThrust(float level) => _thrust.VolumeDb = level <= 0.01f ? -80f : Mathf.LinearToDb(level * 0.25f);
 
-	static float Noise(Random r) => (float)(r.NextDouble() * 2 - 1);
+	static float Noise(SpaceSim.Core.Model.SeededRandom r) => (float)(r.NextDouble() * 2 - 1);
 	static float Sine(float hz, float t) => Mathf.Sin(Mathf.Tau * hz * t);
 	static float Decay(float t, float len, float k) => Mathf.Exp(-k * t / len);
 

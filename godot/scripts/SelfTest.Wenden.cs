@@ -91,6 +91,7 @@ public partial class SelfTest
 				_wnS?.QueueFree(); _wnL?.QueueFree(); _wnN?.QueueFree();
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

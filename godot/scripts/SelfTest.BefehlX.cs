@@ -68,6 +68,7 @@ public partial class SelfTest
 				_m.TestSetFast(true);
 				return false;
 			}
+			default: break;
 		}
 		if (f == 290 || f == 310 || f == 700) GD.Print($"[bx] f{f} {_m.TestCamDiag} camDist {CamDist():0.0}");
 		if (f > 302 && f <= 700 && f % 20 == 0)

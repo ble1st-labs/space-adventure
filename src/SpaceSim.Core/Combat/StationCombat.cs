@@ -139,7 +139,7 @@ public static class StationCombat
                 if (!u.Modules.TryGetValue(def.Guns[g], out var m)) continue;
                 var c = st.Condition;
                 float timer = c is not null && g < c.Timers.Count ? c.Timers[g] : 0f;
-                if (timer > 0f) { if (cool) Cond(st).Timers[g] = MathF.Max(0f, timer - seconds); continue; }
+                if (timer > 0f) { if (cool) { Cond(st).Timers[g] = MathF.Max(0f, timer - seconds); } continue; }
                 var w = GiantGuns.Profile(u, st, m, WeaponProfile.Of(m));   // riesige Türme großer Stationen
                 bool lof = r.LineOfFire && !Missiles.IsMissile(m);
                 CombatParticipant? target = null;

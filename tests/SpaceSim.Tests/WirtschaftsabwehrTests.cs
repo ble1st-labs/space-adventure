@@ -60,7 +60,7 @@ public class WirtschaftsabwehrTests
         return s;
     }
 
-    internal static Action<string>? Log;
+    internal static Action<string>? Log { get; set; }
     internal sealed record Run(bool Fell, bool AttackerAlive, long Seconds, float HullLeft, int Defenders, int Alarms, int Shields);
 
     /// <summary>
@@ -122,7 +122,7 @@ public class WirtschaftsabwehrTests
         float shortest = float.MaxValue;
         foreach (int slot in PlayerGunnery.WeaponSlots(u, me))
             if (Gunnery.WeaponAt(u, me, slot) is { } wm && !Missiles.IsMissile(wm)) shortest = MathF.Min(shortest, wm.Stat("range"));
-        float standoff = target.Radius + MathF.Max(12f, 0.7f * (shortest == float.MaxValue ? 40f : shortest));
+        float standoff = target.Radius + MathF.Max(12f, 0.7f * (shortest >= float.MaxValue ? 40f : shortest));
         bool fell = false;
         for (int i = 0; i < maxSeconds * SimClock.TicksPerSecond; i++)
         {
@@ -168,7 +168,8 @@ public class WirtschaftsabwehrTests
     [MemberData(nameof(Cases))]
     public void Kalibrierung_ZeitBisZumFall(string name, string[] models)
     {
-        Log = _out.WriteLine;
+        static void SetLog(Action<string> l) => Log = l;
+        SetLog(_out.WriteLine);
         var res = new Dictionary<bool, Run>();
         foreach (bool def in new[] { true, false })
         {

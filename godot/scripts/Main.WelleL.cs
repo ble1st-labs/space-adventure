@@ -24,6 +24,7 @@ public partial class Main
 				TestWelleLText = $"Büro von {u.ActorName(oc.Owner)} in {sec2.Name} geschlossen ({oc.Reason switch { "expelled" => "ausgewiesen", "rent" => "Platzmiete nicht bezahlt", _ => "du stimmst nicht mehr zu" }}).";
 				_hud.Info(TestWelleLText);
 				return true;
+			default: break;
 		}
 		return false;
 	}

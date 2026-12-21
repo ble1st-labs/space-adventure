@@ -193,6 +193,7 @@ public class SchmuggelForschungAuftragTests
                     MissionSystem.OnEvent(u, new ShipDocked(ship.Id, lab.Id));
                     break;
                 }
+                default: break;
             }
             Assert.True(m!.State == MissionState.Completed, $"{kind}: {type.Describe(u, m)}");
             Assert.True(u.Player.Treasury.Credits >= w0 + m.Reserved - 0.5f, kind);

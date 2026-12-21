@@ -101,7 +101,8 @@ public sealed partial class StartScreen : Control
 	void BuildPackages(Control panel, float pw, float ph)
 	{
 		At(panel, Text("Wie willst du anfangen?", 24, Cyan), 20, 14, pw - 40, 32);
-		var def = _defaultWorld ??= SpaceSim.Core.Content.WorldBuilder.Parse(SpaceSim.Core.Content.WorldBuilder.DefaultWorldJson());
+		static SpaceSim.Core.Content.WorldDef DefaultWorld() => _defaultWorld ??= SpaceSim.Core.Content.WorldBuilder.Parse(SpaceSim.Core.Content.WorldBuilder.DefaultWorldJson());
+		var def = DefaultWorld();
 		string ModelName(string key) => def.ShipModels.Find(m => m.Key == key)?.Name ?? key;
 		var scroll = At(panel, new KitScroll { HorizontalScrollMode = ScrollContainer.ScrollMode.Disabled }, 14, 56, pw - 28, ph - 64);
 		_scroll = scroll;
@@ -161,7 +162,7 @@ public sealed partial class StartScreen : Control
 			var b = At(card, new KitButton("Starten", new Vector2(160, 60)) { FontSize = 19, State = test ? KitButtonState.Normal : KitButtonState.Ready }, cw - 174, (ch - 60f) / 2f);
 			string key = o.Key;
 			_startButtons[key] = b;
-			b.Pressed += () => { if (Random && !test) { if (RandomOptions.Issue() is not null) return; Package = key; SaveUniverse(); Action?.Invoke($"newcode:{RandomOptions.Normalized().ToCode()}:{key}"); } else Action?.Invoke("new:" + key); };
+			b.Pressed += () => { if (Random && !test) { if (RandomOptions.Issue() is not null) { return; } Package = key; SaveUniverse(); Action?.Invoke($"newcode:{RandomOptions.Normalized().ToCode()}:{key}"); } else Action?.Invoke("new:" + key); };
 		}
 		foreach (var o in regular) Card(o, false);
 		if (tests.Count > 0)
@@ -299,7 +300,7 @@ public sealed partial class StartScreen : Control
 	public List<string> TestChooserTexts()
 	{
 		var list = new List<string>();
-		void Walk(Node n) { foreach (var c in n.GetChildren()) { if (c is Label l) list.Add(l.Text); if (c is KitButton kb) list.Add(kb.Text); Walk(c); } }
+		void Walk(Node n) { foreach (var c in n.GetChildren()) { if (c is Label l) { list.Add(l.Text); } if (c is KitButton kb) { list.Add(kb.Text); } Walk(c); } }
 		if (_scroll is not null) Walk(_scroll);
 		return list;
 	}

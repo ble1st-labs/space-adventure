@@ -56,6 +56,7 @@ public partial class SelfTest
 				Check(map.Size.X > 300f && map.Size.Y > 200f, $"E4: Universumskarte nutzt die Fläche ({map.Size})");
 				return false;
 			}
+			default: break;
 		}
 		// alle Bereiche nacheinander öffnen und prüfen (je 14 Bilder)
 		var areas = Ui.Screens.CommandAreas.All.Select(a => a.Id).ToList();
@@ -149,7 +150,7 @@ public partial class SelfTest
 				// echter Wisch in einer rollenden Liste der Zentrale: der Inhalt folgt dem Finger 1:1 (in Bildpunkten)
 				// die innerste rollende Liste (verschachtelt im als Ganzes rollenden Bereich)
 				_r35Scroll = UiCheck.Visible(hud.CcFactions).OfType<KitScroll>().Where(x => x.GetVScrollBar().MaxValue - x.GetVScrollBar().Page > 60)
-					.OrderByDescending(x => { int d = 0; for (Node? n = x; n is not null; n = n.GetParent()) d++; return d; }).FirstOrDefault();
+					.OrderByDescending(x => { int d = 0; for (Node? n = x; n is not null; n = n.GetParent()) { d++; } return d; }).FirstOrDefault();
 				if (_r35Scroll is null) { Check(false, "35b: keine rollende Liste in „Fraktionen“"); return false; }
 				GD.Print($"[r35] Wischliste {_r35Scroll.GetGlobalRect()} max {_r35Scroll.GetVScrollBar().MaxValue} page {_r35Scroll.GetVScrollBar().Page} Fenster {GetViewport().GetVisibleRect()}");
 				_r35Scroll.ScrollTo(0);
@@ -227,6 +228,7 @@ public partial class SelfTest
 				return false;
 			}
 			case 250: return true;
+			default: break;
 		}
 		return false;
 	}

@@ -35,6 +35,7 @@ public partial class Main
 				TestWelleKText = $"Büro von {u.ActorName(oc.Owner)} in {sec.Name} geschlossen ({(oc.Reason == "unwelcome" ? "kein Gastgeber mehr — der Sektor gehört dir" : oc.Reason)}).";
 				_hud.Info(TestWelleKText);
 				return true;
+			default: break;
 		}
 		return false;
 	}

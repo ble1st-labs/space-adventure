@@ -154,6 +154,7 @@ public partial class SelfTest
 				_m.TestLeaveStart();
 				return false;
 			case 124: return true;
+			default: break;
 		}
 		return false;
 	}

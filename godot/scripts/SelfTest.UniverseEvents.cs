@@ -85,6 +85,7 @@ public partial class SelfTest
 				Check(UniverseEventInfo.Markers(u).All(m => m.Event != _ueEvent), "UE: Marker verschwindet");
 				_m.TestTractor(false);
 				return true;
+			default: break;
 		}
 		return false;
 	}

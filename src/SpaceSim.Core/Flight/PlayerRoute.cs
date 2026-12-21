@@ -63,6 +63,7 @@ public static class PlayerRoutes
                 if (!u.Gates.TryGetValue(new GateId(stop.Id), out var g) || g.Sector != stop.Sector) return "Tor unbekannt";
                 if (!Knowledge.KnowsGate(u, g.Id)) return "Tor unbekannt";
                 break;
+            default: break;
         }
         if (r is not null && !r.Finished && r.Stops.Count > 0 && r.Stops[^1] == stop) return "Schon letzter Halt";
         return null;

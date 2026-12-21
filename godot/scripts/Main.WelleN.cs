@@ -18,6 +18,7 @@ public partial class Main
 				TestWelleNText = yr.Message;
 				_hud.Info(yr.Message);
 				return true;
+			default: break;
 		}
 		return false;
 	}

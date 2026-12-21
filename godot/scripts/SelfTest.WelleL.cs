@@ -26,7 +26,7 @@ public partial class SelfTest
 		string prefix = _wlPhase < 2 ? "Ausweisen" : "Wirklich";
 		if (_wlPhase is 0 or 2)
 		{
-			if (FdButton(hud, prefix) is not { } b || R45Visible(hud, b) is not { } || HqVisible(b) is not { } at2) { if (f == 120) Fail($"WL: „{prefix}“ nie sichtbar"); return; }
+			if (FdButton(hud, prefix) is not { } b || R45Visible(hud, b) is not { } || HqVisible(b) is not { } at2) { if (f == 120) { Fail($"WL: „{prefix}“ nie sichtbar"); } return; }
 			_wlAt = at2; Tap(_wlAt, true); _wlPressAt = f; _wlPhase++;
 			return;
 		}
@@ -91,7 +91,7 @@ public partial class SelfTest
 				// Der Fondstext ist eine echte Zahl (aus versickerten Sektorsteuern) und ändert sich mit der Wirtschaftslage.
 				// Die Prüfung hing an einer festen "123" aus einem alten Teststand und schlug fehl, sobald der Fonds echten
 				// Betrag zeigte. Geprüft wird jetzt die Struktur: Beschriftung, Betrag mit Einheit, Deckel und Kapazitätszeile.
-				Check(fund.Contains("Händlerfonds:") && System.Text.RegularExpressions.Regex.IsMatch(fund, @"Händlerfonds: \d+ Cr")
+				Check(fund.Contains("Händlerfonds:") && System.Text.RegularExpressions.Regex.IsMatch(fund, @"Händlerfonds: \d+ Cr", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromMilliseconds(500))
 					&& fund.Contains("höchstens") && fund.Contains("Handel"),
 					$"WL: Fonds-Zeile ({fund})");
 				Check(fisc.Contains("Fiskalbremse ab") && (fisc.Contains("reichste") || fisc.Contains("Zielkasse")), $"WL: Fiskalbremse mit Vergleichswert ({fisc})");
@@ -102,6 +102,7 @@ public partial class SelfTest
 				u.Player.Treasury.Credits = 5_000_000f;
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

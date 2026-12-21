@@ -27,6 +27,7 @@ public partial class Main
 					_ => $"Schiff #{ps.Id.Value}: Verfolgung beendet.",
 				});
 				return true;
+			default: break;
 		}
 		return false;
 	}

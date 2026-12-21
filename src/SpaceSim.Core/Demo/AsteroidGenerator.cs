@@ -14,7 +14,7 @@ public static class AsteroidGenerator
 
     public static void Populate(Universe u, Sector sector, int seed, int backgroundCount = 25)
     {
-        var rng = new Random(seed);
+        var rng = new SpaceSim.Core.Model.SeededRandom(seed);
         float Next(float lo, float hi) => lo + (float)rng.NextDouble() * (hi - lo);
 
         foreach (var f in sector.Fields)

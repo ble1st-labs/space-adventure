@@ -861,7 +861,7 @@ public partial class SelfTest : Node
 				Next(); break;
 			}
 			case 38:
-				if (_m.LastSecurityMessage.Contains("Funk") && !System.Text.RegularExpressions.Regex.IsMatch(_m.LastSecurityMessage, @"\d+ s"))   // Stufe A: Funkmeldung ohne Countdown statt „Piraten! … (15 s)“
+				if (_m.LastSecurityMessage.Contains("Funk") && !System.Text.RegularExpressions.Regex.IsMatch(_m.LastSecurityMessage, @"\d+ s", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromMilliseconds(500)))   // Stufe A: Funkmeldung ohne Countdown statt „Piraten! … (15 s)“
 				{
 					var uni = _m.Session.U;
 					Check(uni.PendingEncounters.Any(e => e.Target == uni.PlayerShip && e.Source == _raidRaider),
@@ -2467,7 +2467,7 @@ public partial class SelfTest : Node
 					var pl = uni.Ships[uni.PlayerShip];
 					float rel = SpaceSim.Core.Weapons.FiringArc.Normalize180(SpaceSim.Core.Weapons.FiringArc.Bearing(lead.Position - pl.Position) - _m.TestHeadingDeg);
 					Check(System.MathF.Abs(rel) < 3f, $"Nase zeigt auf den ersten Kaperer ({rel:0.0}°)");
-					Check(_m.HudRef.TestAlert.Contains("Funk") && !System.Text.RegularExpressions.Regex.IsMatch(_m.HudRef.TestAlert, @"\d+ s"), $"Überfallwarnung als Funkmeldung ohne Countdown sichtbar („{_m.HudRef.TestAlert}“)");
+					Check(_m.HudRef.TestAlert.Contains("Funk") && !System.Text.RegularExpressions.Regex.IsMatch(_m.HudRef.TestAlert, @"\d+ s", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromMilliseconds(500)), $"Überfallwarnung als Funkmeldung ohne Countdown sichtbar („{_m.HudRef.TestAlert}“)");
 					_m.TestFight.AutoFire = true;
 					break;
 				}

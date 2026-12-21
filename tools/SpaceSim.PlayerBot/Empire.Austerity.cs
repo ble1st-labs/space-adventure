@@ -9,7 +9,7 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed partial class Empire
 {
-    public static bool Aus, NoDonate; public static double AusInfl = -1;   // Test 11 (--ausinfl X): nur ruhen lassen, wenn der Sektor danach noch X Einflussabstand zum Zweitbesten und Anteil >= 0,5 hat und eine Autoritätsstation aktiv bleibt
+    public static bool Aus { get; set; } public static bool NoDonate { get; set; } public static double AusInfl { get; set; } = -1;   // Test 11 (--ausinfl X): nur ruhen lassen, wenn der Sektor danach noch X Einflussabstand zum Zweitbesten und Anteil >= 0,5 hat und eine Autoritätsstation aktiv bleibt
     static bool InflSafe(Universe U, Station st, FactionId me)
     {
         if (AusInfl < 0) return true;
@@ -21,7 +21,7 @@ public sealed partial class Empire
         bool auth = U.Stations.Values.Any(x => x.Id != st.Id && x.Sector == st.Sector && x.Owner == U.PlayerActor && !x.Dormant && !x.IsBuildSite && U.StationTypes.TryGetValue(x.TypeKey, out var tt) && (tt.Government == GovernmentKind.Headquarters || tt.Government == GovernmentKind.SectorHq || tt.Government == GovernmentKind.Police));
         return auth;
     }
- public static int AusMin = 8;
+ public static int AusMin { get; set; }= 8;
     long _ausNext; int _ausSectors; public int AusRests, AusWakes; readonly List<(StationId id, SectorId sec, long tick)> _ausRested = new();
     public readonly List<string> AusLog = new();
     void AusStep()

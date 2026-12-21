@@ -176,8 +176,8 @@ public sealed partial class TradeScreen : DockAreaScreen, ISessionScreen
 				{
 					// Runde 23 (Handy-Test: Liste sprang beim Öffnen): die angetippte Zeile bleibt an ihrem Platz — klappt darüber eine andere zu, rollt die Liste nach
 					float before = RowTop(row.Good);
-					_expanded = open ? null : row.Good; if (!open) _qty = KeepQty(); _hint.Release();   // Runde 27: Zeile zu/auf = Abnehmer neu wählen
-					if (_scroll is KitScroll sk) { float delta = RowTop(row.Good) - before; if (MathF.Abs(delta) > 0.5f) sk.ScrollTo((int)MathF.Max(0f, sk.ScrollVertical + delta)); }
+					_expanded = open ? null : row.Good; if (!open) { _qty = KeepQty(); } _hint.Release();   // Runde 27: Zeile zu/auf = Abnehmer neu wählen
+					if (_scroll is KitScroll sk) { float delta = RowTop(row.Good) - before; if (MathF.Abs(delta) > 0.5f) { sk.ScrollTo((int)MathF.Max(0f, sk.ScrollVertical + delta)); } }
 					Invalidate(); if (!open) { EnsureExpandedVisible(); _ensureFrames = 30; _ensureSet = (_scroll as KitScroll)?.WantedScroll ?? -1; }
 				};
 				r.EditorBuy += q => Buy(row, q);
@@ -203,7 +203,7 @@ public sealed partial class TradeScreen : DockAreaScreen, ISessionScreen
 			{
 				bool sel = _tileSel is { } g && g == row.Good;
 				var t = new TradeTile(this, row, sel, _tileW);
-				t.Tapped += () => { _tileSel = sel ? null : row.Good; if (!sel) _qty = KeepQty(); Invalidate(); };
+				t.Tapped += () => { _tileSel = sel ? null : row.Good; if (!sel) { _qty = KeepQty(); } Invalidate(); };
 				grid.AddChild(t);
 			}
 			if (_tileSel is { } sg && _rows.FirstOrDefault(r => r.Good == sg) is { } selRow)
@@ -263,7 +263,7 @@ public sealed partial class TradeScreen : DockAreaScreen, ISessionScreen
 	{
 		get
 		{
-			static Editor? Find(Node n) { foreach (var c in n.GetChildren()) { if (c is Editor e && !e.IsQueuedForDeletion()) return e; if (Find(c) is { } f) return f; } return null; }
+			static Editor? Find(Node n) { foreach (var c in n.GetChildren()) { if (c is Editor e && !e.IsQueuedForDeletion()) { return e; } if (Find(c) is { } f) { return f; } } return null; }
 			return Find(this)?.TestLines ?? ("", "", "");
 		}
 	}
@@ -313,7 +313,7 @@ public sealed partial class TradeScreen : DockAreaScreen, ISessionScreen
 	{
 		get
 		{
-			static TradeRow? Find(Node n) { foreach (var c in n.GetChildren()) { if (c is TradeRow r && r.Open && !r.IsQueuedForDeletion()) return r; if (Find(c) is { } f) return f; } return null; }
+			static TradeRow? Find(Node n) { foreach (var c in n.GetChildren()) { if (c is TradeRow r && r.Open && !r.IsQueuedForDeletion()) { return r; } if (Find(c) is { } f) { return f; } } return null; }
 			return Find(this)?.GetGlobalRect() ?? default;
 		}
 	}
@@ -329,7 +329,7 @@ public sealed partial class TradeScreen : DockAreaScreen, ISessionScreen
 	public GoodId? TestExpanded => _expanded;
 	public Rect2 TestRowHead(GoodId good)
 	{
-		static TradeRow? Find(Node n, GoodId g) { foreach (var c in n.GetChildren()) { if (c is TradeRow r && r.Good == g && !r.IsQueuedForDeletion()) return r; if (Find(c, g) is { } f) return f; } return null; }
+		static TradeRow? Find(Node n, GoodId g) { foreach (var c in n.GetChildren()) { if (c is TradeRow r && r.Good == g && !r.IsQueuedForDeletion()) { return r; } if (Find(c, g) is { } f) { return f; } } return null; }
 		return Find(this, good) is { } row ? new Rect2(row.GlobalPosition, new Vector2(row.Size.X, 56f)) : default;
 	}
 	public System.Collections.Generic.List<GoodId> TestGoods => _rows.Select(r => r.Good).ToList();
@@ -507,7 +507,7 @@ public sealed partial class TradeScreen : DockAreaScreen, ISessionScreen
 		// TradeRow._Draw, mit dem echten Zwischenspeicher, der Namensbreite und Untergrenze der gezeichneten Zeilen. Der Speicher wird vorher geleert, der
 		// erste Durchgang füllt ihn (kalt, getrennt ausgegeben), gemessen wird das Mittel über alle n Durchgänge
 		var drawn = new List<(float W, int Floor)>();
-		static void Collect(Node nd, List<(float, int)> acc) { foreach (var c in nd.GetChildren()) { if (c is TradeRow r && !r.IsQueuedForDeletion()) acc.Add((172f + Mathf.Clamp(r.Size.X - 640f, 0f, 100f), Math.Max(14, SpaceSim.Core.Ui.UiLayout.FontFloor(20, UiKit.LayerFactor(r))))); Collect(c, acc); } }
+		static void Collect(Node nd, List<(float, int)> acc) { foreach (var c in nd.GetChildren()) { if (c is TradeRow r && !r.IsQueuedForDeletion()) { acc.Add((172f + Mathf.Clamp(r.Size.X - 640f, 0f, 100f), Math.Max(14, SpaceSim.Core.Ui.UiLayout.FontFloor(20, UiKit.LayerFactor(r))))); } Collect(c, acc); } }
 		Collect(this, drawn);
 		var (nw, nfl) = drawn.Count > 0 ? drawn[0] : (172f, 16);
 		NameFitCache.Clear();
@@ -530,7 +530,7 @@ public sealed partial class TradeScreen : DockAreaScreen, ISessionScreen
 		Invalidate();
 	}
 	/// <summary>Schaltet zwischen Liste und Kacheln um (Screenshot).</summary>
-	public void TestSetTiles(bool tiles) { _tiles = tiles; if (!tiles) _tileSel = null; Invalidate(); }
+	public void TestSetTiles(bool tiles) { _tiles = tiles; if (!tiles) { _tileSel = null; } Invalidate(); }
 	public void TestSelectFirstTile()
 	{
 		if (_rows.Count == 0) return;
@@ -636,7 +636,7 @@ public sealed partial class TradeScreen : DockAreaScreen, ISessionScreen
 			if (!Pointer.TryRead(@event, out int idx, out var pos, out bool pressed, out bool motion)) return;
 			var head = new Rect2(Vector2.Zero, new Vector2(Size.X, 56));
 			var at = GetGlobalTransform() * pos;
-			if (motion) { if (_owner._press is { } p0 && p0.At.DistanceTo(at) > 14f) _owner._press = null; return; }
+			if (motion) { if (_owner._press is { } p0 && p0.At.DistanceTo(at) > 14f) { _owner._press = null; } return; }
 			if (pressed) { _owner._press = head.HasPoint(pos) ? (_row.Good, false, at) : null; return; }
 			if (_owner._press is { } p && !p.Tile && p.Good == _row.Good && p.At.DistanceTo(at) <= 14f && head.HasPoint(pos) && !KitScroll.Dragging)
 			{
@@ -921,7 +921,7 @@ public sealed partial class TradeScreen : DockAreaScreen, ISessionScreen
 		public static (string L1, string L2, string L3, TripVerdict? Verdict, StationId Buyer) LinesEx(DockContext ctx, Row row, float qty, Func<string, int, bool>? fits, HintState? hint)
 		{
 			// Runde 25 (Gerätetest a18/a20: Zeilen endeten mit „…“): jede Zeile hat kürzere Fassungen; gewählt wird die längste, die passt
-			string Pick(int size, params string[] variants) { if (fits is null) return variants[0]; foreach (var v in variants) if (fits(v, size)) return v; return variants[^1]; }
+			string Pick(int size, params string[] variants) { if (fits is null) { return variants[0]; } foreach (var v in variants) { if (fits(v, size)) return v; } return variants[^1]; }
 			var u = ctx.U; var st = ctx.Station; var ship = ctx.Ship;
 			float price = st.Market.TryGetValue(row.Good, out var e) ? e.Price : row.Price;
 			// Kaufseite: was abgebucht wird — oder der Grund, warum „Kaufen“ aus ist (immer aus dem Angebot)

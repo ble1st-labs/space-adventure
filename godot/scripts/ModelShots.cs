@@ -144,6 +144,7 @@ public partial class ModelShots : Node
 			case "gate":
 				model = GateModels.Create(GateModels.Look.Open, accent, out _);
 				break;
+			default: break;
 		}
 		if (model is null) { GD.Print($"[model-shots] {kind} {key}: kein Modell"); Next(); return; }
 		_stage.AddChild(model);

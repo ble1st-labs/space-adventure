@@ -67,7 +67,7 @@ public sealed class StationLifecycleSystem : ISimSystem
                 if (st.Site is { Abandoned: false } site && u.StationTypes.TryGetValue(site.TypeKey, out var stType))
                     foreach (var r in stType.Recipes) foreach (var g in r.Outputs.Keys) produced.Add(g);
                 if (st.IsBuildSite) continue;
-                foreach (var r in st.Production) { foreach (var g in r.Outputs.Keys) produced.Add(g); foreach (var g in r.Inputs.Keys) consumed.Add(g); }
+                foreach (var r in st.Production) { foreach (var g in r.Outputs.Keys) { produced.Add(g); } foreach (var g in r.Inputs.Keys) { consumed.Add(g); } }
             }
         }
         // Punkt 13 (Rechenzeit): Wunschbestand und Bestand je Ware in einem Durchgang über die Stationen (vorher je Ware alle Stationen durchsucht);

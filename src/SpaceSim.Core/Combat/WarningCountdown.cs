@@ -10,8 +10,8 @@ namespace SpaceSim.Core.Combat;
 /// </summary>
 public static class WarningCountdown
 {
-    static readonly Regex Paren = new(@"\((\d+) s\)", RegexOptions.CultureInvariant);
-    static readonly Regex In = new(@"in (\d+) s\b", RegexOptions.CultureInvariant);
+    static readonly Regex Paren = new(@"\((\d+) s\)", RegexOptions.CultureInvariant, System.TimeSpan.FromMilliseconds(500));
+    static readonly Regex In = new(@"in (\d+) s\b", RegexOptions.CultureInvariant, System.TimeSpan.FromMilliseconds(500));
 
     /// <summary>Ganze Sekunden bis zur Fälligkeit (aufgerundet, mindestens 0).</summary>
     public static int SecondsLeft(long dueTick, long tick) => (int)Math.Max(0, (dueTick - tick + SimClock.TicksPerSecond - 1) / SimClock.TicksPerSecond);

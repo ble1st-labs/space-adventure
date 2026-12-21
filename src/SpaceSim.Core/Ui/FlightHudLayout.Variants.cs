@@ -71,7 +71,7 @@ public sealed partial class FlightHudLayout
     /// <summary>Einzelschächte (aufgeklappt) in einem Raster von rechts nach links in <paramref name="r"/>; sonst alle verborgen.</summary>
     void Bays(UiRect r, int bays, bool expanded)
     {
-        if (!expanded || bays <= 0) { for (int b = 0; b < MaxBays; b++) Hide(HudItem.Bay0 + b); return; }
+        if (!expanded || bays <= 0) { for (int b = 0; b < MaxBays; b++) { Hide(HudItem.Bay0 + b); } return; }
         int rows = Math.Max(1, (int)MathF.Floor((r.H + 8f) / CellStepY));
         int cols = (int)MathF.Ceiling(bays / (float)rows);
         float cellW = MathF.Min(CellW, (r.W - (cols - 1) * 8f) / Math.Max(1, cols));
@@ -242,9 +242,9 @@ public sealed partial class FlightHudLayout
         // Symboltasten über FEUER und den Gruppen: Spalten von rechts, je von unten nach oben
         float iconsTop = (ctx.Target ? cardTop + (ctx.CardOpen ? 118 : SlimTap) : cardTop) + 8f;
         var icons = new List<HudItem> { HudItem.Power };
-        if (shield) icons.Add(HudItem.ShieldFocus); else Hide(HudItem.ShieldFocus);
+        if (shield) { icons.Add(HudItem.ShieldFocus); } else Hide(HudItem.ShieldFocus);
         if (ctx.Combat) icons.AddRange(CombatIcons);
-        else { foreach (var ci in CombatIcons) if (ci != HudItem.Attack) Hide(ci); icons.Add(HudItem.Attack); }
+        else { foreach (var ci in CombatIcons) { if (ci != HudItem.Attack) Hide(ci); } icons.Add(HudItem.Attack); }
         float groupsTop = gn > 0 ? y1 - 10 - gn * SlimStep + 8f : y1 - 10;
         float fireTop = fire ? y1 - 10 - fs : y1 - 10;
         float iconsBottom = MathF.Min(groupsTop, fireTop) - 8f;

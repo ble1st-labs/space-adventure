@@ -11,7 +11,7 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed partial class Empire
 {
-    public static bool Supply, HaulerFallback;
+    public static bool Supply { get; set; } public static bool HaulerFallback { get; set; }
     public readonly List<string> SupNotes = new();
     long _supNext; public int ModHauls, ModHaulFails, ModUnits, AmmoHauls, PlateHauls;
     readonly Dictionary<string, long> _supBlock = new();

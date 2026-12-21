@@ -82,7 +82,7 @@ public sealed partial class UniverseScreen : IMapPopupHost
 			var p = new MapPopup();
 			_popup = p;
 			AddChild(p);
-			p.Closed += () => { p.QueueFree(); if (_popup == p) _popup = null; Invalidate(); };
+			p.Closed += () => { p.QueueFree(); if (_popup == p) { _popup = null; } Invalidate(); };
 		}
 		var local = GetGlobalTransform().AffineInverse() * global;
 		var frame = Shell is { } l ? new Rect2(l.Center.X, l.Center.Y, l.Center.W, l.Center.H) : new Rect2(Vector2.Zero, Size);

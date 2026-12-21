@@ -18,7 +18,7 @@ public partial class SelfTest
 	bool WcTapOnce(int k, string label)
 	{
 		var hud = _m.HudRef;
-		if (k is 0 or 2 or 4) { if (R45Button(hud.CcMyFaction, label) is { } b0) HqVisible(b0); return false; }
+		if (k is 0 or 2 or 4) { if (R45Button(hud.CcMyFaction, label) is { } b0) { HqVisible(b0); } return false; }
 		if (k == 8)
 		{
 			var b = R45Button(hud.CcMyFaction, label);
@@ -87,6 +87,7 @@ public partial class SelfTest
 				_m.TestCloseCommand();
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

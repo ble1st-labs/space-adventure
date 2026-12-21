@@ -25,7 +25,7 @@ public partial class SelfTest
 		string prefix = _wjPhase < 2 ? "Eingliedern" : "Wirklich";
 		if (_wjPhase is 0 or 2)
 		{
-			if (FdButton(hud, prefix) is not { } b || R45Visible(hud, b) is not { } at || HqVisible(b) is not { } at2) { if (f == 120) Fail($"WJ: „{prefix}“ nie sichtbar"); return; }
+			if (FdButton(hud, prefix) is not { } b || R45Visible(hud, b) is not { } at || HqVisible(b) is not { } at2) { if (f == 120) { Fail($"WJ: „{prefix}“ nie sichtbar"); } return; }
 			_wjAt = at2; Tap(_wjAt, true); _wjPressAt = f; _wjPhase++;
 			return;
 		}
@@ -109,6 +109,7 @@ public partial class SelfTest
 				u.Player.Treasury.Credits = 5_000_000f;
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

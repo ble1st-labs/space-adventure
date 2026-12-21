@@ -179,7 +179,7 @@ public static class PlayerBuilding
     {
         if (!u.Stations.TryGetValue(id, out var st) || st.Owner != u.PlayerActor) return "Keine eigene Station.";
         if (st.IsBuildSite && amount <= 0f) return "Treuhandgeld einer Baustelle ist gebunden (nur einzahlen).";   // Bot-Fund: ein aufgebrauchtes Treuhandgeld ließ die Baustelle für immer stehen — Nachschießen geht, Abheben nicht
-        if (amount == 0f || float.IsNaN(amount)) return "Kein Betrag.";
+        if (MathF.Abs(amount) <= 0f || float.IsNaN(amount)) return "Kein Betrag.";
         if (amount > 0f && u.Player.Treasury.Credits < amount) return "Kasse reicht nicht.";
         if (amount < 0f && st.Credits < -amount) return "Stationskasse reicht nicht.";
         if (amount < 0f && u.Rules.PlayerStationNoMint && u.StationTypes.TryGetValue(st.TypeKey, out var tt) && tt.Government == GovernmentKind.Outpost) return "Kleinstationen haben keine Kasse zum Abheben.";

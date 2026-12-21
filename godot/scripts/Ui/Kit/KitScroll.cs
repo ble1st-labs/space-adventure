@@ -26,6 +26,11 @@ public partial class KitScroll : ScrollContainer
 	public static bool Swiping => _active > 0 || Engine.GetProcessFrames() <= _swipeEndFrame + 1;
 	static ulong _swipeEndFrame;
 	static int _active, _held;
+	static void ActiveInc() => _active++;
+	static void ActiveDec() => _active = Mathf.Max(0, _active - 1);
+	static void HeldInc() => _held++;
+	static void HeldDec() => _held = Mathf.Max(0, _held - 1);
+	static void SwipeEnd() => _swipeEndFrame = Engine.GetProcessFrames();
 	bool _holding;
 
 	/// <summary>
@@ -61,7 +66,7 @@ public partial class KitScroll : ScrollContainer
 	/// so viel breiter, ihre Bilder (Grund, Griff) werden mit negativem Außenrand links schmal gezeichnet; der Inhalt (um die ganze Leistenbreite schmaler)
 	/// endet so mit Abstand vor der sichtbaren Leiste. 0 = aus (Gegenprobe der UI-Prüfung: <c>--ui-check-nobargap</c>).
 	/// </summary>
-	public static float BarGap = Array.IndexOf(OS.GetCmdlineUserArgs(), "--ui-check-nobargap") >= 0 ? 0f : 6f;
+	public static float BarGap { get; set; } = Array.IndexOf(OS.GetCmdlineUserArgs(), "--ui-check-nobargap") >= 0 ? 0f : 6f;
 	/// <summary>Runde 44h: tatsächlich gesetzter durchsichtiger Abstand dieser Leiste (UI-Prüfung: sichtbarer Teil = Leistenfläche minus Abstand).</summary>
 	public float AppliedBarGap { get; private set; }
 
@@ -199,8 +204,8 @@ public partial class KitScroll : ScrollContainer
 
 	public override void _ExitTree()
 	{
-		if (_dragging) { _dragging = false; _active = Mathf.Max(0, _active - 1); }
-		if (_holding) { _holding = false; _held = Mathf.Max(0, _held - 1); }
+		if (_dragging) { _dragging = false; ActiveDec(); }
+		if (_holding) { _holding = false; HeldDec(); }
 		_finger = -1;
 	}
 
@@ -232,7 +237,7 @@ public partial class KitScroll : ScrollContainer
 				if (_finger < 0 && ScreenRect().HasPoint(pos) && CanScroll())
 				{
 					_finger = idx; _start = pos; _startScroll = _pending >= 0 ? _pending : ScrollVertical; _dragging = false;
-					if (!_holding) { _holding = true; _held++; }
+					if (!_holding) { _holding = true; HeldInc(); }
 				}
 			}
 			else if (idx == _finger) Release();
@@ -243,7 +248,7 @@ public partial class KitScroll : ScrollContainer
 		if (!_dragging && Mathf.Abs(dy) > Deadzone)
 		{
 			_dragging = true;
-			_active++;
+			ActiveInc();
 			_pending = -1;
 			CancelPresses(this);
 		}
@@ -257,8 +262,8 @@ public partial class KitScroll : ScrollContainer
 	void Release()
 	{
 		_finger = -1;
-		if (_dragging) { _dragging = false; _active = Mathf.Max(0, _active - 1); _swipeEndFrame = Engine.GetProcessFrames(); }
-		if (_holding) { _holding = false; _held = Mathf.Max(0, _held - 1); }
+		if (_dragging) { _dragging = false; ActiveDec(); SwipeEnd(); }
+		if (_holding) { _holding = false; HeldDec(); }
 	}
 
 	static void CancelPresses(Node n)

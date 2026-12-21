@@ -46,6 +46,7 @@ public partial class SelfTest
 			case 9: PressButton(cc, "Flotte", true); return false;
 			case 10: PressButton(cc, "Flotte", false); return false;
 			case 12: Check(_m.TestScreenOpen("cc.fleet"), "WD: Kommando → Flotte offen"); return false;
+			default: break;
 		}
 		if (f >= 14 && f < 18) { FoTap(f, 14, () => FoRowButton(cc, FoRow(u, _wdT)), "Tanker"); return false; }
 		if (f >= 19 && f < 23) { FoTap(f, 19, () => fs.TestCommandButton(CommandKinds.Supply), "Versorgen"); return false; }

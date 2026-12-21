@@ -49,7 +49,7 @@ public sealed class HardpointSet
 	/// <summary>Zahl der gebundenen Stellungen.</summary>
 	public int Count => _byIndex.Count;
 	/// <summary>Zahl der Stellungen mit drehbarem Turm-Node.</summary>
-	public int TurretCount { get { int n = 0; foreach (var b in _byIndex.Values) if (b.Turret && b.Aims) n++; return n; } }
+	public int TurretCount { get { int n = 0; foreach (var b in _byIndex.Values) { if (b.Turret && b.Aims) n++; } return n; } }
 
 	/// <summary>Stellungen an ein instanziertes Modell (<paramref name="model"/> = Szenenwurzel, Modellraum = ihr lokaler Raum) binden.</summary>
 	public static HardpointSet Bind(Node3D model, IEnumerable<HardpointDef> defs)
@@ -220,7 +220,7 @@ public sealed class HardpointSet
 
 	/// <summary>Sitz einer Fremdwaffe auf einer starren Bugstellung (kind gun): Abstand der Rohrwurzel hinter der Mündung in Waffenmaßstäben (Blender: Rohrlänge = 2 sz; verify_weapon_mount.py).</summary>
 	/// <summary>Regel „feste Stellungen“: Bogenstellungen (kind gun) sitzen starr, nur echte Türme drehen.</summary>
-	public static bool FixedMounts;
+	public static bool FixedMounts { get; set; }
 
 	const float GunRootLauncher = 2f, GunRootAimed = 2.4f;
 
@@ -425,7 +425,7 @@ public sealed class ShipVisual
 	/// <summary>Akzent in der Besitzerfarbe (<paramref name="energy"/> = Eigenleuchten; das Spielerschiff leuchtet kräftiger).</summary>
 	public void SetAccent(Color c, float energy = 0.35f)
 	{
-		if (_accentSet && c == _accent && energy == _accentEnergy) return;
+		if (_accentSet && c == _accent && MathF.Abs(energy - _accentEnergy) <= 0f) return;
 		_accent = c; _accentSet = true; _accentEnergy = energy;
 		foreach (var (mi, i, src) in Accents) mi.SetSurfaceOverrideMaterial(i, ShipModels.AccentVariant(src, c, energy));
 	}
@@ -491,7 +491,7 @@ public sealed class ShipVisual
 		float target = working ? 1f : 0f;
 		ArmOpen = Mathf.MoveToward(ArmOpen, target, delta / ArmSeconds);
 		_armTime += delta;
-		if (ArmOpen <= 0f && ArmAngles[0] == 0f && ArmAngles[1] == 0f && ArmAngles[2] == 0f) return;   // gefaltet und schon in Ruhelage
+		if (ArmOpen <= 0f && MathF.Abs(ArmAngles[0]) <= 0f && MathF.Abs(ArmAngles[1]) <= 0f && MathF.Abs(ArmAngles[2]) <= 0f) return;   // gefaltet und schon in Ruhelage
 		float e = ArmOpen * ArmOpen * (3f - 2f * ArmOpen);   // sanft anfahren und abbremsen
 		float[] deg = new float[3];
 		for (int i = 0; i < 3 && i < Arms.Count; i++) deg[i] = ArmOpenDeg[i] * e;

@@ -87,6 +87,7 @@ public partial class SelfTest
 				foreach (var id in _mdWrecks) u.Wrecks.RemoveAll(w => w.Id == id);
 				if (u.Ships.ContainsKey(_mdDerelict)) u.RemoveShip(_mdDerelict, "test");
 				return true;
+			default: break;
 		}
 		return false;
 	}

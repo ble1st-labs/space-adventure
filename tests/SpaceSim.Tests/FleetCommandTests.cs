@@ -88,7 +88,7 @@ public class FleetCommandTests
     static bool RunUntil(Universe u, Func<bool> done, int max)
     {
         var r = new SimulationRunner();
-        for (int i = 0; i < max; i++) { if (done()) return true; r.Step(u); }
+        for (int i = 0; i < max; i++) { if (done()) { return true; } r.Step(u); }
         return done();
     }
 
@@ -636,7 +636,7 @@ public class FleetCommandTests
             if (needs is null) continue;
             float cheapest = u.Stations.Values.Where(st => ShipPurchase.Sells(u, st, cls))
                 .Select(st => ShipPurchase.Price(u, st, needs, ShipPurchase.AssemblyOf(u, st))).DefaultIfEmpty(float.MaxValue).Min();
-            if (cheapest == float.MaxValue) continue;
+            if (cheapest >= float.MaxValue) continue;
             probe.ModelKey = model.Key; probe.Slots.Clear(); probe.Slots.AddRange(cls.Slots.Select(c => new ClassSlot { Type = c.Type, Size = c.Size }));
             probe.Fit.Clear(); probe.Fit.AddRange(model.Fit);
             Assert.True(Hangar.SellPrice(u, probe) < cheapest, $"{model.Key}: Verkauf {Hangar.SellPrice(u, probe)} >= Kauf {cheapest}");

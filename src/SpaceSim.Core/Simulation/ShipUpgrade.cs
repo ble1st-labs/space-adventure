@@ -151,6 +151,7 @@ public static class ShipUpgrade
                     ship.Slots.Add(new ClassSlot { Type = q.SlotType, Size = q.NewSize });
                     ship.Fit.Add(null);
                     break;
+                default: break;
             }
             ship.UpgradePity.Remove(pityKey);
             if (q.Kind == UpgradeKind.Module && q.Slot < ship.Systems.Condition.Count)   // Phase 23: das neue Modul ist heil

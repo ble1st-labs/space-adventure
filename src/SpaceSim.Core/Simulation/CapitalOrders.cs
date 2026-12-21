@@ -370,7 +370,7 @@ public static class CapitalOrders
 public sealed class CapitalOrderSystem : ISimSystem, ISimEventListener
 {
     public const int Interval = 50;
-    public void Step(Universe u, int dt) { if (u.Rules.CapitalCooldownFromLoss) Attach(u); CapitalOrders.Step(u); }   // Welle G: auch ohne Runner-Anmeldung (Balance-Werkzeug mit Zeitmessung)
+    public void Step(Universe u, int dt) { if (u.Rules.CapitalCooldownFromLoss) { Attach(u); } CapitalOrders.Step(u); }   // Welle G: auch ohne Runner-Anmeldung (Balance-Werkzeug mit Zeitmessung)
 
     Universe? _sub;
     Action<SimEvent>? _handler;

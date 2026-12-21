@@ -194,6 +194,7 @@ public partial class SelfTest
 				_m.TestSetFast(true);
 				_rtT0 = f; _rtSeen.Clear(); _rtDone = -1;
 				return false;
+			default: break;
 		}
 		if (_rtT0 > 0 && _rtDone < 0 && f > _rtT0)
 		{

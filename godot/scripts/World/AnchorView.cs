@@ -301,12 +301,12 @@ public partial class AnchorView : Node3D
 		Vector3 At(float s) { float u = 1f - s; return u * u * p0 + 2f * u * s * p1 + s * s * p2; }
 		Vector3 Tan(float s) { var tv = 2f * (1f - s) * (p1 - p0) + 2f * s * (p2 - p1); return tv.LengthSquared() < 1e-8f ? Vector3.Forward : tv.Normalized(); }
 		Vector3 prevC = At(0f); var prevT = Tan(0f);
-		var side = prevT.Cross(Vector3.Up); if (side.LengthSquared() < 1e-6f) side = prevT.Cross(Vector3.Right); side = side.Normalized();
+		var side = prevT.Cross(Vector3.Up); if (side.LengthSquared() < 1e-6f) { side = prevT.Cross(Vector3.Right); } side = side.Normalized();
 		Span<Vector3> prev = stackalloc Vector3[RopeSides], cur = stackalloc Vector3[RopeSides];
 		Span<Vector3> prevN = stackalloc Vector3[RopeSides], curN = stackalloc Vector3[RopeSides];
 		void Ring(Vector3 c, Vector3 tg, Span<Vector3> pts, Span<Vector3> nrm)
 		{
-			var sd = tg.Cross(Vector3.Up); if (sd.LengthSquared() < 1e-6f) sd = tg.Cross(Vector3.Right); sd = sd.Normalized();
+			var sd = tg.Cross(Vector3.Up); if (sd.LengthSquared() < 1e-6f) { sd = tg.Cross(Vector3.Right); } sd = sd.Normalized();
 			var up = sd.Cross(tg).Normalized();
 			for (int k = 0; k < RopeSides; k++)
 			{
@@ -389,12 +389,17 @@ public partial class AnchorView : Node3D
 		_fxPool.Push((e.Plume, e.Puff, e.Chunks));
 	}
 
-	Tether NewTether()
+	static void EnsureTetherAssets()
 	{
 		if (_lineMat is null) { _lineMat = Gfx.Mat(new Color(0.82f, 0.84f, 0.86f), 0.45f, 0.5f); /* helles Stahlseil, gegen dunklen Fels sichtbar */ _lineMat.CullMode = BaseMaterial3D.CullModeEnum.Disabled; }
 		_headMat ??= new StandardMaterial3D { AlbedoColor = new Color(0.58f, 0.52f, 0.46f), Metallic = 0.85f, Roughness = 0.4f, EmissionEnabled = true, Emission = new Color(1f, 0.5f, 0.15f), EmissionEnergyMultiplier = 0.08f };   // Stahl mit leichtem Warnschimmer
 		_headClosed ??= HeadMesh(false);
 		_headOpen ??= HeadMesh(true);
+	}
+
+	Tether NewTether()
+	{
+		EnsureTetherAssets();
 		var rope = new ImmediateMesh();
 		var line = new MeshInstance3D { Mesh = rope, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Visible = false };
 		var head = new MeshInstance3D { Mesh = _headClosed, MaterialOverride = _headMat, CastShadow = GeometryInstance3D.ShadowCastingSetting.Off, Visible = false };
@@ -402,11 +407,16 @@ public partial class AnchorView : Node3D
 		return new Tether { Line = line, Rope = rope, Head = head };
 	}
 
-	(CpuParticles3D Plume, CpuParticles3D Puff, CpuParticles3D Chunks) NewFx()
+	static void EnsureFxAssets()
 	{
 		_plumeMat ??= Gfx.Mat(new Color(0.62f, 0.55f, 0.48f), 0.4f, 0f);
 		_puffMat ??= Gfx.Mat(new Color(0.75f, 0.9f, 1f), 2.5f, 0f);
 		_chunkMat ??= Gfx.Mat(new Color(0.5f, 0.44f, 0.38f), 0.5f, 0.3f);   // Runde 43: abfallende Brocken in Felsfarbe
+	}
+
+	(CpuParticles3D Plume, CpuParticles3D Puff, CpuParticles3D Chunks) NewFx()
+	{
+		EnsureFxAssets();
 		var plume = new CpuParticles3D
 		{
 			Amount = 14, Lifetime = 1.1f, Emitting = false, LocalCoords = false, Spread = 25f, Gravity = Vector3.Zero,

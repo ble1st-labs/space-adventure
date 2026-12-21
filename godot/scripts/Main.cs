@@ -651,7 +651,7 @@ public partial class Main : Node3D
 	(ShipId, long) _pendingTargeted;   // Runde 22
 	/// <summary>Stufe A: entfernt „(15 s)“ und „in 15 s“ aus einer Warnmeldung (kein Countdown im HUD).</summary>
 	internal static string StripCountdown(string m) =>
-		System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Replace(m, @"\s*\(\d+ s\)", ""), @"\s+in \d+ s\b", "");
+		System.Text.RegularExpressions.Regex.Replace(System.Text.RegularExpressions.Regex.Replace(m, @"\s*\(\d+ s\)", ""), @"\s+in \d+ s\b", "", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500));
 	float WarnSeconds(long due) => SpaceSim.Core.Combat.WarningCountdown.SecondsLeft(due, _session.U.Tick) + 1f;
 	void StartCountdown(long due) { _warnText = _hud.TestAlert.Length > 0 ? _hud.TestAlert : null; _warnShown = _warnText; _warnDue = due; }
 	void TickCountdown()

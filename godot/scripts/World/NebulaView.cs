@@ -42,6 +42,21 @@ public partial class NebulaView : Node3D
 		Apply(sec);
 	}
 
+	static void EnsureClouds()
+	{
+		s_cloud ??= new StandardMaterial3D
+		{
+			ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+			BlendMode = BaseMaterial3D.BlendModeEnum.Add, CullMode = BaseMaterial3D.CullModeEnum.Disabled, AlbedoColor = CloudColor,
+			NoDepthTest = false, DisableFog = true,
+		};
+		s_ring ??= new StandardMaterial3D
+		{
+			ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
+			AlbedoColor = new Color(0.75f, 0.55f, 1f, 0.35f), DisableFog = true,
+		};
+	}
+
 	public void Apply(Sector sec)
 	{
 		_sector = sec.Id;
@@ -58,17 +73,7 @@ public partial class NebulaView : Node3D
 		}
 		foreach (var n in _fields) n.QueueFree();
 		_fields.Clear();
-		s_cloud ??= new StandardMaterial3D
-		{
-			ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
-			BlendMode = BaseMaterial3D.BlendModeEnum.Add, CullMode = BaseMaterial3D.CullModeEnum.Disabled, AlbedoColor = CloudColor,
-			NoDepthTest = false, DisableFog = true,
-		};
-		s_ring ??= new StandardMaterial3D
-		{
-			ShadingMode = BaseMaterial3D.ShadingModeEnum.Unshaded, Transparency = BaseMaterial3D.TransparencyEnum.Alpha,
-			AlbedoColor = new Color(0.75f, 0.55f, 1f, 0.35f), DisableFog = true,
-		};
+		EnsureClouds();
 		foreach (var f in sec.GasFields)
 		{
 			var cloud = new MeshInstance3D

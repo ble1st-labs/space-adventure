@@ -31,6 +31,7 @@ public sealed class EndgameProbe
                 else if (sd.Reason == DepartureReason.Unprofitable) Unprofitable++;
                 else if (sd.Reason == DepartureReason.Destroyed) Destroyed++;
                 break;
+            default: break;
         }
     }
 

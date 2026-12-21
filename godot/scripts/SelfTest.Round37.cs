@@ -154,6 +154,7 @@ public partial class SelfTest
 				return false;
 			case 136:
 				return true;
+			default: break;
 		}
 		return false;
 	}

@@ -112,6 +112,7 @@ public partial class SelfTest
 				_m.TestSetFast(true);
 				return false;
 			}
+			default: break;
 		}
 		if (f > 46 && _jpJumpFrame < 0)
 		{

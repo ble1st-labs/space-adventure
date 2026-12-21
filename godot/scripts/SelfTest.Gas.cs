@@ -101,6 +101,7 @@ public partial class SelfTest
 				Check(_m.TestNebula is { FogOn: false }, "GA: außerhalb des Nebels kein Tiefennebel");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

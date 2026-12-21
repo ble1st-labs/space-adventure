@@ -595,13 +595,17 @@ public sealed class Universe
         profile = Normalize(profile);
         // Welle J (4, Rechenzeit): Suchpuffer je Thread wiederverwendet (Breitensuche läuft je Tick für jede Route neu, solange Sperren gelten);
         // ein verschachtelter Aufruf bekommt eigene Puffer
-        bool reuse = t_routeDepth == 0;
-        t_routeDepth++;
+        static bool RouteEnter() { bool r = t_routeDepth == 0; t_routeDepth++; return r; }
+        static void RouteExit() => t_routeDepth--;
+        static Dictionary<SectorId, (SectorId from, GateId gate)> RoutePrev(bool reuse) => reuse ? (t_routePrev ??= new()) : new Dictionary<SectorId, (SectorId from, GateId gate)>();
+        static HashSet<SectorId> RouteSeen(bool reuse) => reuse ? (t_routeSeen ??= new()) : new HashSet<SectorId>();
+        static Queue<SectorId> RouteQueue(bool reuse) => reuse ? (t_routeQueue ??= new()) : new Queue<SectorId>();
+        bool reuse = RouteEnter();
         try
         {
-        var prev = reuse ? (t_routePrev ??= new()) : new Dictionary<SectorId, (SectorId from, GateId gate)>();
-        var seen = reuse ? (t_routeSeen ??= new()) : new HashSet<SectorId>();
-        var queue = reuse ? (t_routeQueue ??= new()) : new Queue<SectorId>();
+        var prev = RoutePrev(reuse);
+        var seen = RouteSeen(reuse);
+        var queue = RouteQueue(reuse);
         prev.Clear(); seen.Clear(); queue.Clear();
         seen.Add(from);
         queue.Enqueue(from);
@@ -627,7 +631,7 @@ public sealed class Universe
         }
         return null;
         }
-        finally { t_routeDepth--; }
+        finally { RouteExit(); }
     }
     [ThreadStatic] static int t_routeDepth;
     [ThreadStatic] static Dictionary<SectorId, (SectorId from, GateId gate)>? t_routePrev;

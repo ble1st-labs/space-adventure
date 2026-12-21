@@ -87,6 +87,7 @@ public partial class SelfTest
 					return true;
 				}
 				break;
+			default: break;
 		}
 		if (f > 60 * 200) { Fail($"Dauerfeuer über zwei Überfälle: kein zweiter Überfall in 200 s ({_r22Phase}; {_r22Log})"); return true; }
 		return false;

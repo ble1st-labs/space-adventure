@@ -9,7 +9,7 @@ namespace SpaceAdventure.Ui;
 public static class Pointer
 {
 	/// <summary>Selbsttest (Geräte-Eingabe): Touchmodus erzwingen (kopflos meldet Godot keinen Touchschirm); null = Gerät.</summary>
-	public static bool? ForceTouch;
+	public static bool? ForceTouch { get; set; }
 
 	public static bool TouchMode => ForceTouch ?? DisplayServer.IsTouchscreenAvailable();
 

@@ -117,6 +117,7 @@ public partial class SelfTest
 				mu.Hysteresis.MinHoldSeconds = 6f; mu.Hysteresis.CalmSeconds = 5f;
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

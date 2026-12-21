@@ -129,7 +129,7 @@ public sealed class OrbitCamera
         return (-MathF.Sin(headingRad) * d, -MathF.Cos(headingRad) * d);
     }
     /// <summary>Kameramodus (Standard: frei). Ein Wechsel (auch auf denselben Wert) löst die Heck-Bindung der freien Kamera.</summary>
-    public CameraMode Mode { get => _mode; set { if (value != _mode) RearLocked = false; _mode = value; } }
+    public CameraMode Mode { get => _mode; set { if (value != _mode) { RearLocked = false; } _mode = value; } }
     CameraMode _mode = CameraMode.Free;
 
     /// <summary>Toleranz in Grad: steht der Spieler die freie Kamera so, dass sie höchstens so weit neben der Heckrichtung des Schiffs liegt, rastet sie am Heck ein.</summary>
@@ -191,7 +191,7 @@ public sealed class OrbitCamera
     /// <summary>Schwenken um Delta-Winkel: Yaw läuft volle 360°, Pitch wird geklemmt.</summary>
     public void Orbit(float dYawDeg, float dPitchDeg)
     {
-        if (dYawDeg != 0f && Mode == CameraMode.Free) _yawTouched = true;   // Spielereingabe: die Heck-Bindung wird beim nächsten UpdateRear neu bewertet
+        if (MathF.Abs(dYawDeg) > 0f && Mode == CameraMode.Free) _yawTouched = true;   // Spielereingabe: die Heck-Bindung wird beim nächsten UpdateRear neu bewertet
         YawDeg = Wrap360(YawDeg + dYawDeg);
         PitchDeg = Clamp(PitchDeg + dPitchDeg, MinPitchDeg, MaxPitchDeg);
     }

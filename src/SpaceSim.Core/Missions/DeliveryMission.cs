@@ -152,6 +152,7 @@ public sealed class DeliveryMission : IMissionType
                 m.Bought += pb.Units; break;
             case TraderBought tb when tb.Station == m.At && tb.Good == good:
                 m.Bought += tb.Units; break;   // Flottenschiff des Spielers kaufte dort
+            default: break;
         }
     }
 

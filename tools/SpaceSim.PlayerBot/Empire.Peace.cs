@@ -9,7 +9,7 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed partial class Empire
 {
-    public static bool PeaceExtras;
+    public static bool PeaceExtras { get; set; }
     long _pxNext, _pxTrip; public int PxSeat, PxOffices, PxProtect; public readonly List<string> PxLog = new();
 
     bool PeaceStep()
@@ -24,7 +24,7 @@ public sealed partial class Empire
             if (!fs && !of && !pr) continue;
             if (of && PxOffices >= 6) continue;
             var r = P.Book(fs ? "Firmensitz" : of ? "Büro" : "Schutzvertrag", () => C.Execute(U, o.Key));
-            if (r.Success) { if (fs) PxSeat++; else if (of) PxOffices++; else PxProtect++; PxLog.Add($"[{U.Tick}] {o.Key}: {r.Message}"); Note($"Friedensweg {o.Key}: {r.Message}"); Mark(fs ? "Firmensitz" : of ? "Büro" : "Schutzvertrag"); return true; }
+            if (r.Success) { if (fs) { PxSeat++; } else if (of) { PxOffices++; } else PxProtect++; PxLog.Add($"[{U.Tick}] {o.Key}: {r.Message}"); Note($"Friedensweg {o.Key}: {r.Message}"); Mark(fs ? "Firmensitz" : of ? "Büro" : "Schutzvertrag"); return true; }
         }
         if (U.Tick >= _pxTrip && Wallet > keep + 60000f && !P.Danger())
         {

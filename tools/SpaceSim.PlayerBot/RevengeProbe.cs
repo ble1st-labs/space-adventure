@@ -12,7 +12,7 @@ public sealed class RevengeProbe
     }
     public void OnTick()
     {
-        if (_u.Tick < _next || _u.PlayerFaction is not { } me) return; _next = _u.Tick + 2000;
+        if (_u.Tick < _next || _u.PlayerFaction is not { } me) { return; } _next = _u.Tick + 2000;
         bool war = _u.Wars.Any(w => w.Involves(me));
         foreach (var f in _u.NpcFactionIds())
         {

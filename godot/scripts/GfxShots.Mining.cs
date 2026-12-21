@@ -35,16 +35,17 @@ public partial class GfxShots
 		switch (_frame)
 		{
 			case 20: _m.TestMenu("new:anchor"); return;
-			case 30: if (PlayerRock() is { } r0) _m.TestSetCam(YawTo(r0.Position) + 75f, 28f, 26f); return;
+			case 30: if (PlayerRock() is { } r0) { _m.TestSetCam(YawTo(r0.Position) + 75f, 28f, 26f); } return;
 			case 62: Capture("a01-anker-fliegt.png"); return;
 			case 240: Capture("a02-verankert-seite.png"); Measure("Anker (verankert)", 40); return;
-			case 250: if (PlayerRock() is { } r1) _m.TestSetCam(YawTo(r1.Position) - 140f, 38f, 30f); return;
+			case 250: if (PlayerRock() is { } r1) { _m.TestSetCam(YawTo(r1.Position) - 140f, 38f, 30f); } return;
 			case 290: Capture("a03-verankert-hinten.png"); return;
-			case 300: if (PlayerRock() is { } r2) _m.TestSetCam(YawTo(r2.Position) + 55f, 30f, 13f); return;
+			case 300: if (PlayerRock() is { } r2) { _m.TestSetCam(YawTo(r2.Position) + 55f, 30f, 13f); } return;
 			case 340: Capture("a04-anker-nah.png"); return;
 			case 350: _m.TestSetCam(30f, 55f, 120f); return;
 			case 400: Capture("a05-guertel-oben.png"); Measure("Gürtel", 40); return;
 			case 450: _m.TestMenu("new:mining"); return;
+			default: break;
 		}
 		if (_frame < 470) return;
 		// KI-Schürfer: warten, bis beide verankert sind (Core-Zustand „gehalten“), dann Nahaufnahmen

@@ -41,7 +41,7 @@ public class KampfdynamikMessung
             Min = MathF.Min(Min, d); Max = MathF.Max(Max, d);
             float ang = MathF.Atan2(rel.Y, rel.X);
             float da = 0f;
-            if (!float.IsNaN(_prevAng)) { da = ang - _prevAng; while (da > MathF.PI) da -= 2 * MathF.PI; while (da < -MathF.PI) da += 2 * MathF.PI; Swept += MathF.Abs(da); Net += da; }
+            if (!float.IsNaN(_prevAng)) { da = ang - _prevAng; while (da > MathF.PI) { da -= 2 * MathF.PI; } while (da < -MathF.PI) { da += 2 * MathF.PI; } Swept += MathF.Abs(da); Net += da; }
             _prevAng = ang;
             _unwrapped += da;
             _hist.Add((_unwrapped, d));
@@ -141,7 +141,7 @@ public class KampfdynamikMessung
         var tracks = watch.ToDictionary(s => s.Id, _ => new Track());
         int hits = 0;
         string outcome = "läuft";
-        u.Events.Raised += ev => { if (ev is ShotFired sf && sf.Hit) hits++; if (ev is EncounterEnded en && en.Encounter == e.Id) outcome = en.Outcome; };
+        u.Events.Raised += ev => { if (ev is ShotFired sf && sf.Hit) { hits++; } if (ev is EncounterEnded en && en.Encounter == e.Id) { outcome = en.Outcome; } };
         int t = 0;
         for (; t < maxTicks; t++)
         {

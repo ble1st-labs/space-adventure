@@ -20,7 +20,7 @@ public class SpaltErfolgTests(ITestOutputHelper o)
                 if (AsteroidSplitter.Issue(u, s, rock) is not null) continue;
                 var f = s.FieldFor(rock.Position)!;
                 float r = MathF.Max(u.Rules.FragmentMinRadius, rock.Radius * 0.5f);
-                var rr = new Random(1);
+                var rr = new SpaceSim.Core.Model.SeededRandom(1);
                 for (int i = 0; i < 400; i++)
                 {
                     var p = rock.Position + Vec2.FromAngle((float)rr.NextDouble() * MathF.Tau) * (rock.Radius * 0.3f + (float)rr.NextDouble() * (rock.Radius + r));

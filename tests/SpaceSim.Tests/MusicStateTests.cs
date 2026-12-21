@@ -56,7 +56,7 @@ public class MusicStateTests
         Assert.Equal(MusicMood.Combat, MusicState.Raw(u, new MusicContext(false, false, Mining: true)));
         // Großkampf: weitere Teilnehmer bis zur Schwelle
         var extra = u.ShipsById().Where(s => s.Id != me.Id && s.Id != raider.Id && !u.Fights.IsEngaged(s.Id) && s.Combat()).Take(MusicState.BigBattleParticipants).ToList();
-        foreach (var s in extra) { if (s.Transit is not null) u.FinishTransit(s); if (s.Sector != me.Sector) u.MoveShip(s, me.Sector); Reinforcements.JoinSide(u, e, s, 0, "test", null); }
+        foreach (var s in extra) { if (s.Transit is not null) { u.FinishTransit(s); } if (s.Sector != me.Sector) { u.MoveShip(s, me.Sector); } Reinforcements.JoinSide(u, e, s, 0, "test", null); }
         Assert.Equal(MusicMood.Siege, MusicState.Raw(u, default));
     }
 

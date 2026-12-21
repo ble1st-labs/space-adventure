@@ -88,7 +88,7 @@ public static class CombatModels
         foreach (var (model, cls, _) in All(u))
         {
             float c = PirateCost(u, model, cls);
-            if (c > 0f && (best == 0f || c < best)) best = c;
+            if (c > 0f && (MathF.Abs(best) <= 0f || c < best)) best = c;
         }
         return best;
     }

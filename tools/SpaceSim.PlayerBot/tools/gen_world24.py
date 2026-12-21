@@ -159,7 +159,7 @@ for sid,plan in PLAN.items():
         st['essential'] = True
         if tp == 'pirate_hideout':
             st['owner'] = 'reavers'
-            st['name'] = f"Versteck der Plünderer"
+            st['name'] = "Versteck der Plünderer"
         s['stations'].append(st)
 # bestehende Basis-Sektoren: Stationsfreiheit zu den neuen Gates wurde in gate_ok erzwungen
 

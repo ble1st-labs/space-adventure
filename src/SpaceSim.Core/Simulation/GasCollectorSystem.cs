@@ -43,6 +43,7 @@ public sealed class GasCollectorSystem : ISimSystem
                     }
                     break;
                 case MinePhase.Mining: Collect(u, ship, gas, dt); break;
+                default: break;
             }
         }
     }
@@ -136,7 +137,7 @@ public sealed class GasCollectorSystem : ISimSystem
         if (ship.Order is not MineOrder order || !u.Stations.TryGetValue(order.DeliverTo, out var target)) { ship.Order = null; Idle(u, ship); return; }
         if (ship.MinePhase == MinePhase.GoingToField)
         {
-            if (order.Field < 0) { ship.MinePhase = MinePhase.GoingToStation; if (!Deliver(u, ship, target)) Idle(u, ship); return; }
+            if (order.Field < 0) { ship.MinePhase = MinePhase.GoingToStation; if (!Deliver(u, ship, target)) { Idle(u, ship); } return; }
             ship.MinePhase = MinePhase.Mining;
             return;
         }

@@ -13,7 +13,7 @@ public static class DrawnText
 	public readonly record struct Entry(ulong Owner, Rect2 Local, string Shown, string Full, int Size);
 	static readonly Dictionary<(ulong, int), Entry> _entries = new();
 	/// <summary>Nur im Prüfwerkzeug eingeschaltet (sonst kostet es nichts).</summary>
-	public static bool Enabled;
+	public static bool Enabled { get; set; }
 
 	/// <summary>Meldet einen gezeichneten Text: <paramref name="baseline"/> wie bei DrawString (links, Grundlinie), gezeigte und volle Fassung.</summary>
 	public static void Report(CanvasItem owner, int slot, Vector2 baseline, string shown, string full, int size, Font? font = null, float width = -1f, HorizontalAlignment align = HorizontalAlignment.Left)

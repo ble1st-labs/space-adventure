@@ -85,6 +85,7 @@ public partial class SelfTest
 				hud.Start.Random = false;   // nachfolgende Läufe/Stufen wieder mit der Standardkarte
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

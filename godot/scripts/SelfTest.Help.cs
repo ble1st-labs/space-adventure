@@ -72,6 +72,7 @@ public partial class SelfTest
 			}
 			case 34: PressButton(hud.Flight, "Autopilot", true); return false;
 			case 36: PressButton(hud.Flight, "Autopilot", false); _hpPhase = 1; _hpT0 = f; return false;
+			default: break;
 		}
 		if (f < 40) return false;
 		var w = _m.Session.U;
@@ -196,6 +197,7 @@ public partial class SelfTest
 				}
 				return false;
 			}
+			default: break;
 		}
 		return false;
 	}

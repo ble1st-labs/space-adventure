@@ -46,6 +46,7 @@ public sealed class MinerSystem : ISimSystem
                     }
                     break;
                 case MinePhase.Mining: Mine(u, ship); break;
+                default: break;
             }
         }
     }
@@ -395,7 +396,7 @@ public sealed class MinerSystem : ISimSystem
         foreach (var a in Belt.AsteroidsOf(sector, field))
         {
             float key = Vec2.Distance(a.Position, ship.Position) - a.Radius;
-            if (pick is null || key < bestKey || (key == bestKey && a.Id < pick.Id)) { pick = a; bestKey = key; }
+            if (pick is null || key < bestKey || (MathF.Abs(key - bestKey) <= 0f && a.Id < pick.Id)) { pick = a; bestKey = key; }
         }
         ship.MineAsteroid = pick?.Id ?? 0;
         return pick;

@@ -492,7 +492,7 @@ public class WelleBTests
     [Fact]
     public void Ausweichweg_Index_GleichesErgebnis()
     {
-        var rng = new Random(44);
+        var rng = new SpaceSim.Core.Model.SeededRandom(44);
         int found = 0, none = 0;
         for (int trial = 0; trial < 120; trial++)
         {

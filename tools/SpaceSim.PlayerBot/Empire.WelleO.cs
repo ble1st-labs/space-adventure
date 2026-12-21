@@ -10,9 +10,9 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed partial class Empire
 {
-    public static bool Sinks;
-    public static float SinkReserve = 2_000_000f;
-    public static string? SinkOutDir;
+    public static bool Sinks { get; set; }
+    public static float SinkReserve { get; set; }= 2_000_000f;
+    public static string? SinkOutDir { get; set; }
     long _soNext, _soCsv; double _soMs; long _soLastTick; readonly Stopwatch _soSw = Stopwatch.StartNew();
     public float PrestigeSpent, ResearchSpent, UpgradeSpent; public int PrestigeN, ResearchN, UpgradeN;
     public readonly List<string> SinkLog = new();
@@ -28,7 +28,7 @@ public sealed partial class Empire
             _soMs = _soSw.Elapsed.TotalMilliseconds; _soLastTick = U.Tick;
             float med = EndgameEconomy.Median(U);
             int npcEco = U.Stations.Values.Count(st => st.Owner != U.PlayerActor && st.Owner != U.FreeActor && st.Production.Count > 0 && !st.IsBuildSite);
-            File.AppendAllText(f, FormattableString.Invariant($"{U.Tick};{Wallet:0};{PrestigeSpent:0};{PrestigeN};{ResearchSpent:0};{ResearchN};{UpgradeSpent:0};{UpgradeN};{(med == float.MaxValue ? 0 : med):0};{TraderFund.Balance(U):0};{WelleISystem.OwnSectors(U)};{npcEco};{ms:0.000}\n"));
+            File.AppendAllText(f, FormattableString.Invariant($"{U.Tick};{Wallet:0};{PrestigeSpent:0};{PrestigeN};{ResearchSpent:0};{ResearchN};{UpgradeSpent:0};{UpgradeN};{(med >= float.MaxValue ? 0 : med):0};{TraderFund.Balance(U):0};{WelleISystem.OwnSectors(U)};{npcEco};{ms:0.000}\n"));
             _soCsv = U.Tick + 20_000;
         }
         if (Sinks) SinkDiag();

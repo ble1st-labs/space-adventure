@@ -86,7 +86,7 @@ public sealed class LabelLayout
 	{
 		static float O(Vector2 a, Vector2 b, Vector2 c) => (b.X - a.X) * (c.Y - a.Y) - (b.Y - a.Y) * (c.X - a.X);
 		float d1 = O(q, q2, p), d2 = O(q, q2, p2), d3 = O(p, p2, q), d4 = O(p, p2, q2);
-		return (d1 > 0f) != (d2 > 0f) && (d3 > 0f) != (d4 > 0f) && d1 != 0f && d2 != 0f && d3 != 0f && d4 != 0f;
+		return (d1 > 0f) != (d2 > 0f) && (d3 > 0f) != (d4 > 0f) && System.MathF.Abs(d1) > 0f && System.MathF.Abs(d2) > 0f && System.MathF.Abs(d3) > 0f && System.MathF.Abs(d4) > 0f;
 	}
 
 	public bool DrawWithLeader(CanvasItem canvas, Vector2 anchor, string text, int size, Color color, float gap, float maxWidth = 160f, bool allowCross = false)

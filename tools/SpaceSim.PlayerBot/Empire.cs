@@ -23,11 +23,11 @@ public sealed partial class Empire
     public readonly HashSet<StationId> MySites = new();
     public int BuiltCount => MySites.Count(id => U.Stations.TryGetValue(id, out var st) && !st.IsBuildSite && st.Owner == U.PlayerActor);
 
-    public static string Only = "";
+    public static string Only { get; set; }= "";
     /// <summary>Bot 11 (Punkt 2): Rücklage nach Zustand statt nach Tick. Vorgabe (-1) = Kasse >= max(Hauptquartier-Bedarf, <see cref="RichBase"/> 1,5 Mio): Messung Seed 12 - mit der
     /// HQ-Schwelle allein (ca. 300 000 Cr bei Tick 183 000) fressen Bauplan und Stationsbetrieb die Kasse (30 000-70 000 Cr bis Tick 475 000, die Verdienstzeit des Flaggschiffs fehlt);
     /// <c>--richgate X</c> setzt einen festen Betrag, <c>--richtick N</c> bringt die alte Zeitschranke zurück (0 = aus).</summary>
-    public static double RichGate = -1; public static double RichBase = 1_500_000; public static long RichTick;
+    public static double RichGate { get; set; }= -1; public static double RichBase = 1_500_000; public static long RichTick;
     bool _rich; long _richAt;
     double RichNeed()
     {
@@ -37,11 +37,11 @@ public sealed partial class Empire
     }
     public bool Rich { get { if (!_rich && (Wallet >= RichNeed() || (RichTick > 0 && U.Tick >= RichTick))) { _rich = true; _richAt = U.Tick; _lastBuildAct = U.Tick; Note($"Rücklage erreicht (Kasse {Wallet:0}, Bedarf {RichNeed():0}, Tick {U.Tick}): Strukturziele beginnen"); } return _rich; } }
     /// <summary>Bot 11 (Punkt 2): letzter Bauzug des Plans; die Kriegsschranke „erst die Kette bauen“ gilt nur, solange der Bau vorankommt.</summary>
-    long _lastBuildAct; public static long BuildStall = 40_000; public static bool OldBot11;   // --oldbot11: Verhalten vor den fünf Verbesserungen (Vergleichslauf)
+    long _lastBuildAct; public static long BuildStall { get; set; } = 40_000; public static bool OldBot11 { get; set; }   // --oldbot11: Verhalten vor den fünf Verbesserungen (Vergleichslauf)
     float AvgRel() => U.NpcFactionIds().Select(f => Relations.Effective(U, U.PlayerActor, new ActorId(f.Value))).DefaultIfEmpty(0f).Average();
     long _lockT = -1; float _lockRel0; double _lockTrade0;
 
-    public Empire(Pilot p, Log l, Metrics m, Bot b, CommsActions c) { P = p; U = p.U; L = l; M = m; B = b; C = c; Book = new StationBook(U); foreach (var ost in PlayerBuilding.OwnEconomic(U)) MySites.Add(ost.Id); Book.Built = id => MySites.Contains(id); U.Events.Raised += e => { if (e is PlayerSiteStarted ps) MySites.Add(ps.Site); if (e is ShipDeparted sd && sd.Owner == U.PlayerActor && sd.Reason == DepartureReason.Destroyed) Lost++; }; }
+    public Empire(Pilot p, Log l, Metrics m, Bot b, CommsActions c) { P = p; U = p.U; L = l; M = m; B = b; C = c; Book = new StationBook(U); foreach (var ost in PlayerBuilding.OwnEconomic(U)) { MySites.Add(ost.Id); } Book.Built = id => MySites.Contains(id); U.Events.Raised += e => { if (e is PlayerSiteStarted ps) { MySites.Add(ps.Site); } if (e is ShipDeparted sd && sd.Owner == U.PlayerActor && sd.Reason == DepartureReason.Destroyed) { Lost++; } }; }
 
     void Note(string s) { Notes.Add($"[{U.Tick,8}] {s}"); L.Event("EMPIRE: " + s); }
     void Mark(string k) { if (!Mile.ContainsKey(k)) { Mile[k] = U.Tick; Note($"MEILENSTEIN {k}"); } }
@@ -54,7 +54,7 @@ public sealed partial class Empire
         if (U.Tick < 2000) return false;
         if (CampaignActive && U.Tick >= _campDiag) { _campDiag = U.Tick + 25000; Note($"Feldzug-Diagnose: Zustand {_ws} seit {_wsSince}, Ziel {_target.Value} ({(U.Stations.TryGetValue(_target, out var tdx) ? tdx.Name + " Besitzer " + tdx.Owner.Value + " Sektor " + tdx.Sector.Value : "weg")}), Feind {_enemy.Value}, nächster Krieg ab {_nextWar}, HQ {(PlayerHq.Current(U) is null ? "nein" : "ja")}, Schiff {P.Me.Id.Value} Sektor {P.Me.Sector.Value} PlayerSector {U.PlayerSector.Value} Transit {(P.Me.Transit is null ? "nein" : "ja")}, Gefahr {P.Danger()}"); }
         if (CampaignActive && P.Me.Command is not null) { Note($"Flaggschiff #{P.Me.Id.Value} trug Befehl {P.Me.Command.GetType().Name} — aufgehoben (Bot steuert selbst)"); Commands.Cancel(U, P.Me, "Bot steuert selbst"); }
-        if (CampaignActive) { P.Where = "Empire:campaign"; if (S4) Diplo(); return War(); }
+        if (CampaignActive) { P.Where = "Empire:campaign"; if (S4) { Diplo(); } return War(); }
         LockRevert();
         if (!Rich) return false;
         P.Where = "Empire:peace"; if (PeaceStep()) return true;
@@ -63,8 +63,8 @@ public sealed partial class Empire
         P.Where = "Empire:defense"; if (DefenseStep()) return true;
         if (Only == "court") { P.Where = "Empire:court"; return Court(); }
         if (Only == "bounty") { P.Where = "Empire:bounty"; return HuntRaider() || Bounty(); }
-        if (Dom) { P.Where = "Empire:diplo"; if (Diplo()) return true; P.Where = "Empire:dominion"; if (Dominion()) return true; if (NoFlood && WelleJBot) { P.Where = "Empire:build"; if (Build()) return true; } if (DomWar && !(BanditOnly && !_banditDone) && (P.Where = "Empire:war") != null && War()) return true; return false; }
-        if (Only == "war") { P.Where = "Empire:war"; if (War()) return true; P.Where = "Empire:court"; return Court() || Bounty(); }
+        if (Dom) { P.Where = "Empire:diplo"; if (Diplo()) { return true; } P.Where = "Empire:dominion"; if (Dominion()) { return true; } if (NoFlood && WelleJBot) { P.Where = "Empire:build"; if (Build()) { return true; } } if (DomWar && !(BanditOnly && !_banditDone) && (P.Where = "Empire:war") != null && War()) { return true; } return false; }
+        if (Only == "war") { P.Where = "Empire:war"; if (War()) { return true; } P.Where = "Empire:court"; return Court() || Bounty(); }
         P.Where = "Empire:build"; if (Build()) return true;
         P.Where = "Empire:treaty"; if (TreatyWork()) return true;
         P.Where = "Empire:court"; if (Court()) return true;
@@ -167,7 +167,7 @@ public sealed partial class Empire
     }
 
     /// <summary>Welle K: höchstens so viele eigene Wirtschaftsstationen je Sektor (Kern ohne Grenze; Bot-Vorgabe 4, Schalter --persector).</summary>
-    public static int PerSector = 4;
+    public static int PerSector { get; set; }= 4;
 
     List<Ship> Foremen() => PlayerFleet.Owned(U).Where(s => s.ModelKey == "foreman").ToList();
 
@@ -216,7 +216,7 @@ public sealed partial class Empire
         // Sektor mit Platz (höchstens PerSector eigene je Sektor), bevorzugt wenig belegt
         var perSec = PlayerBuilding.OwnEconomic(U).GroupBy(s => s.Sector).ToDictionary(g => g.Key, g => g.Count());
         // Kandidaten: alle Sektoren, in denen der Bau erlaubt ist (eigene, herrenlose, fremde, Piratensektor); jeder fünfte Bau bevorzugt Fremd-/Piratensektoren
-        bool foreignTurn = _planIdx % 5 == 4;
+        bool foreignTurn = Math.Abs(_planIdx % 5) == 4;
         bool Foreign(Sector s) => U.IsNpcFaction(s.Owner) || s.Stations.Any(id => U.Stations.TryGetValue(id, out var hs) && StationProtection.IsHideout(U, hs));
         var cands = U.Sectors.Values.Where(s => PlayerBuilding.SectorIssue(U, s.Id) is null && P.CanReach(s.Id) && perSec.GetValueOrDefault(s.Id) < Math.Min(PerSector, Cap(U.Rules.PlayerMaxStationsPerSector)) && (type.Export is null || s.Planet is not null))
             .OrderBy(s => foreignTurn ? (Foreign(s) ? 0 : 1) : (own.Any(o => o.Id == s.Id) ? 0 : 1)).ThenBy(s => perSec.GetValueOrDefault(s.Id)).ThenBy(s => U.Hops(P.Me.Sector, s.Id)).ToList();
@@ -484,9 +484,9 @@ public sealed partial class Empire
                 foreach (var x in U.ShipsById())
                 {
                     if (x.Role != ShipRole.Pirate || x.IsPlayer || U.Fights.Of(x.Id) is not null || x.Hull <= 0) continue;
-                    int h = U.Hops(P.Me.Sector, x.Sector); if (h < 0 || h >= bh) continue; nxt = x; bh = h;
+                    int h = U.Hops(P.Me.Sector, x.Sector); if (h < 0 || h >= bh) { continue; } nxt = x; bh = h;
                 }
-                if (nxt is null) break; prey = nxt;
+                if (nxt is null) { break; } prey = nxt;
             }
             var me = P.Me; if (me.DockedAt.Value != 0) P.Undock();
             for (int round = 0; round < 12 && U.Ships.ContainsKey(prey.Id); round++)
@@ -515,7 +515,7 @@ public sealed partial class Empire
     WarState _ws; FactionId _enemy; StationId _target; long _wsSince; int _warTry; public readonly List<string> WarLog = new();
     long _diagNext; long _nextWar; int _wars, _chain; SectorId _targetSector;
 
-    public static int SecCap;   // Test 45: Sektorgrenze
+    public static int SecCap { get; set; } // Test 45: Sektorgrenze
     bool War()
     {
         if (SecCap > 0 && _ws == WarState.Idle && PlayerSeats.OwnSectors(U).Count >= SecCap) return false;
@@ -540,7 +540,7 @@ public sealed partial class Empire
                 FactionId? f0n = null;
                 foreach (var cf in cands.OrderBy(f => Wars.Strength(U, f)))
                     if (!S4 || U.StationsById().Any(s => !s.IsBuildSite && U.FactionOf(s) == cf && (Cleanup || U.Sectors[s.Sector].Owner == cf) && !StationProtection.IsHideout(U, s) && HasInfluence(s) && s.Owner != U.PlayerActor && !StationCombat.IsDown(U, s))) { f0n = cf; break; }
-                if (f0n is null) { _nextWar = U.Tick + 6000; if (S4) Note("Kein Kriegsziel: keine kriegsfähige Fraktion mit angreifbarer Station in eigenem Sektor"); return false; }
+                if (f0n is null) { _nextWar = U.Tick + 6000; if (S4) { Note("Kein Kriegsziel: keine kriegsfähige Fraktion mit angreifbarer Station in eigenem Sektor"); } return false; }
                 var f0 = f0n.Value;
                 _enemy = f0;
                 var st = U.StationsById().Where(s => !s.IsBuildSite && U.FactionOf(s) == f0 && (Cleanup || U.Sectors[s.Sector].Owner == f0) && !StationProtection.IsHideout(U, s))
@@ -564,11 +564,12 @@ public sealed partial class Empire
             case WarState.Marching:
             case WarState.Siege:
                 return Campaign(mil);
+            default: break;
         }
         return false;
     }
 
-    public static int WarCap = 30; public static bool Cleanup;   // Test 13: auch NPC-Stationen in eigenen Sektoren angreifen
+    public static int WarCap { get; set; }= 30; public static bool Cleanup { get; set; } // Test 13: auch NPC-Stationen in eigenen Sektoren angreifen
     bool IsHq(Station s) => U.StationTypes.TryGetValue(s.TypeKey, out var t) && t.Government == GovernmentKind.Headquarters;
 
     bool Campaign(List<Ship> mil)
@@ -631,7 +632,7 @@ public sealed partial class Empire
             P.Run(1200);   // Verband sammelt sich (Folgeflug der Mitglieder)
             // Welle H (a): erst erklären, wenn der Verband steht (drei Viertel im Zielsektor) — vorher nach 4 Versuchen auch mit 0 von 7; nach 12 Versuchen ohne Krieg abbrechen
             if (S4 && Wars.PlayerWar(U, _enemy) is null && !SquadronReady(st.Sector, out _, out _) && _gather >= 12) { Note("Verband kommt nicht im Zielsektor an — Feldzug ohne Kriegserklärung abgebrochen"); EndWar(); return true; }
-            if (S4 && Wars.PlayerWar(U, _enemy) is null && !SquadronReady(st.Sector, out _, out _) && _gather++ < 12) { Note("Sammeln: Verband noch nicht im Zielsektor"); if (Squadrons.Get(U, P.Me) is { } sqf) foreach (var mid in sqf.Members.Where(id => id != P.Me.Id)) if (U.Ships.TryGetValue(mid, out var mm) && mm.Sector != st.Sector && !_resup.ContainsKey(mid) && !_garrison.ContainsKey(mid) && Commands.Give(U, mm, new GoToCommand(st.Sector, st.Position + new Vec2(70f, 20f), default), out _, ignoreCapacity: !U.Rules.FleetCapacityHonest)) S4Note($"Mitglied #{mid.Value} bekommt GoTo {U.Sectors[st.Sector].Name} (Folgen kam nicht an)"); if (Squadrons.Get(U, P.Me) is { } sqg) S4Note("Sammeln: Mitglieder " + string.Join(", ", sqg.Members.Where(id => id != P.Me.Id && U.Ships.ContainsKey(id)).Select(id => { var m = U.Ships[id]; return $"#{id.Value} {m.ModelKey}@{U.Sectors[m.Sector].Name}:{m.Command?.GetType().Name ?? "-"}{(m.Transit is null ? "" : "→")}:Mun{AmmoFrac(m):0.0}:Tank{m.TotalFuel:0}/{m.Stats.FuelCapacity:0}:{(m.Emergency ? "NOTFALL" : "")}:Dock{m.DockedAt.Value}:Weg{(U.FindRoute(m.Sector, st.Sector, GateAccess.ProfileOf(U, m)) is { } rr ? rr.Count.ToString() : "keiner:" + GateAccess.BlockReason(U, m, m.Sector, st.Sector))}"; }))); return true; }
+            if (S4 && Wars.PlayerWar(U, _enemy) is null && !SquadronReady(st.Sector, out _, out _) && _gather++ < 12) { Note("Sammeln: Verband noch nicht im Zielsektor"); if (Squadrons.Get(U, P.Me) is { } sqf) { foreach (var mid in sqf.Members.Where(id => id != P.Me.Id)) if (U.Ships.TryGetValue(mid, out var mm) && mm.Sector != st.Sector && !_resup.ContainsKey(mid) && !_garrison.ContainsKey(mid) && Commands.Give(U, mm, new GoToCommand(st.Sector, st.Position + new Vec2(70f, 20f), default), out _, ignoreCapacity: !U.Rules.FleetCapacityHonest)) S4Note($"Mitglied #{mid.Value} bekommt GoTo {U.Sectors[st.Sector].Name} (Folgen kam nicht an)"); } if (Squadrons.Get(U, P.Me) is { } sqg) { S4Note("Sammeln: Mitglieder " + string.Join(", ", sqg.Members.Where(id => id != P.Me.Id && U.Ships.ContainsKey(id)).Select(id => { var m = U.Ships[id]; return $"#{id.Value} {m.ModelKey}@{U.Sectors[m.Sector].Name}:{m.Command?.GetType().Name ?? "-"}{(m.Transit is null ? "" : "→")}:Mun{AmmoFrac(m):0.0}:Tank{m.TotalFuel:0}/{m.Stats.FuelCapacity:0}:{(m.Emergency ? "NOTFALL" : "")}:Dock{m.DockedAt.Value}:Weg{(U.FindRoute(m.Sector, st.Sector, GateAccess.ProfileOf(U, m)) is { } rr ? rr.Count.ToString() : "keiner:" + GateAccess.BlockReason(U, m, m.Sector, st.Sector))}"; }))); } return true; }
             _gather = 0;
             if (Wars.PlayerWar(U, _enemy) is null && OtherWar(_enemy)) { Note("Krieg erklären verschoben: ein anderer Krieg läuft"); P.Run(600); return true; }   // Welle H (a)
             if (Wars.PlayerWar(U, _enemy) is null)
@@ -649,7 +650,7 @@ public sealed partial class Empire
         return Siege(st);
     }
 
-    public static int NeedBig = 2;
+    public static int NeedBig { get; set; }= 2;
     int _gather;
     ShipId _leaderId(Ship l) => l.Id;
 
@@ -689,7 +690,7 @@ public sealed partial class Empire
         }
     }
 
-    public static float RetreatHull = 0.25f;
+    public static float RetreatHull { get; set; }= 0.25f;
     /// <summary>Gemischter Weg: nur Mitglieder des Kriegsverbands (Kampfmodelle ohne Handelsauftrag) bekommen den Angriffsbefehl, nie bewaffnete Händler.</summary>
     int OrderMilWing(Station st)
     {
@@ -720,14 +721,14 @@ public sealed partial class Empire
         {
             me = P.Me;
             if (me.Hull < me.MaxHull * RetreatHull) { Note($"Belagerung unterbrochen: Hülle {me.Hull:0}/{me.MaxHull:0} — Rückzug zur Reparatur"); WarLog.Add($"[{U.Tick}] Rückzug Hülle niedrig"); retreat = true; break; }
-            if (S4) { S4Tick(); S4Csv(); if (ticks % 100 == 1) OrderFreeWing(st); if (AmmoFrac(me) < AmmoReturn && me.Stats.AmmoCapacity + me.Stats.MissileCapacity > 0 && !Dry(me)) { S4Note($"Flaggschiff #{me.Id.Value} unter {AmmoReturn:0%} Munition → Nachschub"); ammoRet = true; break; } }
-            if (ticks % 100 == 1 && PlayerCombat.PositionOf(U, me.Id) is not null) { int wing = OrderMilWing(st); if (ticks == 1 && wing > 0) Note($"Kampfverband greift an: {wing} Schiffe (nur Kampfschiffe, keine Händler)"); }
+            if (S4) { S4Tick(); S4Csv(); if (Math.Abs(ticks % 100) == 1) { OrderFreeWing(st); } if (AmmoFrac(me) < AmmoReturn && me.Stats.AmmoCapacity + me.Stats.MissileCapacity > 0 && !Dry(me)) { S4Note($"Flaggschiff #{me.Id.Value} unter {AmmoReturn:0%} Munition → Nachschub"); ammoRet = true; break; } }
+            if (Math.Abs(ticks % 100) == 1 && PlayerCombat.PositionOf(U, me.Id) is not null) { int wing = OrderMilWing(st); if (ticks == 1 && wing > 0) { Note($"Kampfverband greift an: {wing} Schiffe (nur Kampfschiffe, keine Händler)"); } }
             var dir = st.Position - me.Position; float d = dir.Length;
             float want = reach * 0.7f + st.Radius;
             if (d > want) me.Position += dir.Normalized() * MathF.Min(d - want, 11f);
             float bearing = FiringArc.Bearing(dir.Length > 0.01f ? dir.Normalized() : new Vec2(0, -1));
             int dryNow = 0;
-            foreach (var s in slots) { var gs = PlayerGunnery.TryFireAtStation(U, me, s, st.Id, bearing); cnt[gs.Result.ToString()] = cnt.GetValueOrDefault(gs.Result.ToString()) + 1; if (gs.Result != GunResult.Fired) lastMsg = gs.Message; if (gs.Result == GunResult.NoAmmo) dryNow++; }
+            foreach (var s in slots) { var gs = PlayerGunnery.TryFireAtStation(U, me, s, st.Id, bearing); cnt[gs.Result.ToString()] = cnt.GetValueOrDefault(gs.Result.ToString()) + 1; if (gs.Result != GunResult.Fired) { lastMsg = gs.Message; } if (gs.Result == GunResult.NoAmmo) { dryNow++; } }
             if (dryNow == slots.Count) dryTicks++;   // Welle P (B5b): nur „alle Waffen trocken“ zählt — leere Raketenwerfer neben feuernden Lasern sind kein Rückzugsgrund
             P.Step(); P.TicksFighting++;
             if (!U.Ships.ContainsKey(me.Id)) break;

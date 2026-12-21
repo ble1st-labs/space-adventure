@@ -37,6 +37,7 @@ sealed class CapitalStats
             case ShipDeparted d when _capital.Contains(d.Ship.Value):
                 _lost++; _log.Add($"{u.Tick} #{d.Ship.Value} abgegangen ({d.Reason}/{d.Detail})");
                 break;
+            default: break;
         }
     }
 

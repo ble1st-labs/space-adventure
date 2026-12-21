@@ -117,6 +117,7 @@ public sealed class UniverseGeneratorOptions
             case "mittel": case "medium": p = UniversePreset.Mittel; return true;
             case "gross": case "groß": case "large": p = UniversePreset.Gross; return true;
             case "chaos": p = UniversePreset.Chaos; return true;
+            default: break;
         }
         p = default; return false;
     }
@@ -230,7 +231,7 @@ public sealed class UniverseGeneratorOptions
         b.Add(Checksum(b));
         var raw = Base32(b);
         var sb = new StringBuilder();
-        for (int i = 0; i < raw.Length; i++) { if (i > 0 && i % 4 == 0) sb.Append('-'); sb.Append(raw[i]); }
+        for (int i = 0; i < raw.Length; i++) { if (i > 0 && i % 4 == 0) { sb.Append('-'); } sb.Append(raw[i]); }
         return sb.ToString();
     }
 

@@ -12,7 +12,8 @@ namespace SpaceSim.PlayerBot;
 /// </summary>
 public sealed class H2Measure
 {
-    public static H2Measure? Current;
+    public static H2Measure? Current { get; private set; }
+    static void Activate(H2Measure m) => Current = m;
     readonly Universe U;
     readonly StreamWriter _gate, _contestOut;
     long _nextDay;
@@ -36,7 +37,7 @@ public sealed class H2Measure
 
     public H2Measure(Universe u, string outDir)
     {
-        U = u; Current = this;
+        U = u; Activate(this);
         _gate = new StreamWriter(Path.Combine(outDir, "durchgang.csv")) { AutoFlush = true };
         _gate.WriteLine("tag;tick;zoll_spieler;dank_durchgangsrecht;sprungantrieb_zoll;route_blockiert;umgeplant;sprung_abgewiesen;tore_gesperrt_leer;tore_gesperrt_leer_ohne_recht;tore_gesperrt_beladen;tore_gesperrt_beladen_ohne_recht;sektoren_eigen");
         _contestOut = new StreamWriter(Path.Combine(outDir, "contest.csv")) { AutoFlush = true };
@@ -78,6 +79,7 @@ public sealed class H2Measure
                     var dk = (d.Faction.Value, U.Tick / Math.Max(1, U.Rules.DayTicks)); _donDay[dk] = _donDay.GetValueOrDefault(dk) + 1;
                     break;
                 }
+            default: break;
         }
         if (e is StandingChanged st && Math.Abs(st.To - st.From) > 0f)
         {

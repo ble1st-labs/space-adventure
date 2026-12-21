@@ -31,6 +31,7 @@ public partial class Main
 				if (UniverseEventInfo.EndText(u, x) is { } text) { LastUniverseEventMessage = text; _hud.Info(text, 3f); }
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

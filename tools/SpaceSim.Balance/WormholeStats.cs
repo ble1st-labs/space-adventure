@@ -15,6 +15,7 @@ sealed class WormholeStats
             case WormholeOpened: _opened++; break;
             case WormholeCollapsed: _collapsed++; break;
             case WormholeTraversed: _traversed++; break;
+            default: break;
         }
     }
 

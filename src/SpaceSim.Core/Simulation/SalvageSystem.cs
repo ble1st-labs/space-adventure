@@ -41,6 +41,7 @@ public sealed class SalvageSystem : ISimSystem
                 case MinePhase.Mining:
                     Work(u, ship);
                     break;
+                default: break;
             }
         }
     }

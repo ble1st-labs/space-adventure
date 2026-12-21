@@ -54,8 +54,8 @@ public class LokalisierungTests
 
     // ---- Abdeckung der Quelltexte -------------------------------------------------------------------------------------------------------
 
-    static readonly Regex Literal = new("\\$?\"((?:[^\"\\\\\\n]|\\\\.)*)\"", RegexOptions.Compiled);
-    static readonly Regex Interp = new("\\{[^{}]*\\}", RegexOptions.Compiled);
+    static readonly Regex Literal = new("\\$?\"((?:[^\"\\\\\\n]|\\\\.)*)\"", RegexOptions.Compiled, System.TimeSpan.FromMilliseconds(500));
+    static readonly Regex Interp = new("\\{[^{}]*\\}", RegexOptions.Compiled, System.TimeSpan.FromMilliseconds(500));
 
     static string RepoRoot()
     {
@@ -69,7 +69,7 @@ public class LokalisierungTests
     {
         var scripts = Path.Combine(root, "godot", "scripts");
         // Aufrufe, deren erstes/benanntes Literal angezeigt wird
-        var call = new Regex("(?:\\bText\\(|new KitButton\\(|\\bSub\\s*=|\\bDetail\\s*=|\\bToast\\(|\\bTitle\\s*=|KitWindow\\(|WrappedText\\([^,]+,|Message\\s*=|\\.Text\\s*=|ShortText\\s*=|Tip\\s*=)\\s*(\\$?\"(?:[^\"\\\\\\n]|\\\\.)*\")", RegexOptions.Compiled);
+        var call = new Regex("(?:\\bText\\(|new KitButton\\(|\\bSub\\s*=|\\bDetail\\s*=|\\bToast\\(|\\bTitle\\s*=|KitWindow\\(|WrappedText\\([^,]+,|Message\\s*=|\\.Text\\s*=|ShortText\\s*=|Tip\\s*=)\\s*(\\$?\"(?:[^\"\\\\\\n]|\\\\.)*\")", RegexOptions.Compiled, System.TimeSpan.FromMilliseconds(500));
         foreach (var f in Directory.EnumerateFiles(scripts, "*.cs", SearchOption.AllDirectories))
         {
             string name = Path.GetFileName(f);
@@ -86,7 +86,7 @@ public class LokalisierungTests
                     bool interp = lit.StartsWith('$');
                     var s = lit.TrimStart('$').Trim('"');
                     if (interp) { int n = 0; s = Interp.Replace(s, _ => "{" + n++ + "}"); }
-                    if (s.Length < 2 || !Regex.IsMatch(s, "[A-Za-zÄÖÜäöüß]{2}")) continue;
+                    if (s.Length < 2 || !Regex.IsMatch(s, "[A-Za-zÄÖÜäöüß]{2}", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500))) continue;
                     if (s.StartsWith("res://") || s.StartsWith("user://")) continue;
                     yield return (s.Replace("\\\"", "\"").Replace("\\n", "\n"), $"{name}:{line}");
                 }
@@ -128,8 +128,8 @@ public class LokalisierungTests
         if (string.IsNullOrEmpty(path) || !File.Exists(path)) return;
         // Der Godot-Übersetzer reicht schon übersetzte Texte gelegentlich erneut durch: Zeilen, deren Wörter alle englische Tabellenwörter (oder Zahlen/Einheiten/Kürzel) sind, gelten als „schon englisch“.
         var english = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var (_, en) in Loc.AllEntries()) foreach (Match m in Regex.Matches(en, "\\p{L}[\\p{L}'\\-]*")) english.Add(m.Value);
-        bool AlreadyEnglish(string t) => Regex.Matches(t, "\\p{L}[\\p{L}'\\-]*").Cast<Match>().All(m => english.Contains(m.Value) || m.Value.Length <= 3);
+        foreach (var (_, en) in Loc.AllEntries()) foreach (Match m in Regex.Matches(en, "\\p{L}[\\p{L}'\\-]*", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500))) english.Add(m.Value);
+        bool AlreadyEnglish(string t) => Regex.Matches(t, "\\p{L}[\\p{L}'\\-]*", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500)).Cast<Match>().All(m => english.Contains(m.Value) || m.Value.Length <= 3);
         int total = 0, known = 0; long totalW = 0, knownW = 0; var left = new List<(int, string)>();
         foreach (var line in File.ReadLines(path))
         {
@@ -153,8 +153,8 @@ public class LokalisierungTests
     static bool IsSameInBoth(string s)
     {
         var t = Interp.Replace(s, "").Trim();
-        if (!Regex.IsMatch(t, "[A-Za-zÄÖÜäöüß]{3}")) return true;       // nur Zahlen/Symbole/Einheiten
-        if (!t.Contains(' ') && Regex.IsMatch(t, "^[a-z0-9_:.\\-/]+$")) return true;   // Schlüssel
+        if (!Regex.IsMatch(t, "[A-Za-zÄÖÜäöüß]{3}", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500))) return true;       // nur Zahlen/Symbole/Einheiten
+        if (!t.Contains(' ') && Regex.IsMatch(t, "^[a-z0-9_:.\\-/]+$", System.Text.RegularExpressions.RegexOptions.None, TimeSpan.FromMilliseconds(500))) return true;   // Schlüssel
         return false;
     }
 }

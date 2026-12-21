@@ -130,6 +130,7 @@ public partial class SelfTest
 				Check(back == "funk" && !hud.Flight.HailOpen, $"HL: Zurück schließt das Funkfenster ({back})");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

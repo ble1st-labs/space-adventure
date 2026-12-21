@@ -22,7 +22,7 @@ from mathutils import Vector
 import bmesh
 from mathutils import Euler, Matrix, Quaternion
 
-from stationkit import Builder, material as _material, polar, qdir
+from stationkit import Builder, material as _material
 
 # Schiffe nutzen den hellen Rumpfsatz statt der dunklen Stationsfarben.
 SHIPMAP = {"Hull": "ShipHull", "Steel": "ShipPanel", "Armor": "ShipArmor"}

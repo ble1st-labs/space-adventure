@@ -76,6 +76,7 @@ for (int i = 0; i < args.Length; i++)
         case "--capfleet": Bot.CapFleet = true; break;
         case "--hunter": Hunter.On = true; break;
         case "--mix": Hunter.Mix = true; Hunter.MixAt = long.Parse(args[++i]); break;
+        default: break;
     }
 // Welle J: unbekannte Schalter abweisen (Test 5 lief mit „--dom“ unbemerkt in einen Krieg)
 {
@@ -342,16 +343,16 @@ if (args.Contains("--atkprobe"))
     var ships = PlayerFleet.Owned(u).Where(x => x.Id != u.PlayerShip && x.Has(Capability.Combat) && u.ShipModels.TryGetValue(x.ModelKey, out var m) && m.Jobs.Count == 0).OrderByDescending(x => x.Stats.WeaponPower).Take(3).ToList();
     Console.WriteLine($"Ziel {st.Name} ({u.Sectors[st.Sector].Name}), Schiffe {string.Join(",", ships.Select(x => x.ModelKey))}");
     var crimes = new List<string>();
-    u.Events.Raised += e => { if (e is SpaceSim.Core.Events.CrimeReported c && c.Actor == u.PlayerActor) crimes.Add($"[{u.Tick}] {c.Crime} F{c.Faction.Value}"); if (e is SpaceSim.Core.Combat.FleetAttackStarted fa) crimes.Add($"[{u.Tick}] FleetAttackStarted crime={fa.Crime}"); };
+    u.Events.Raised += e => { if (e is SpaceSim.Core.Events.CrimeReported c && c.Actor == u.PlayerActor) { crimes.Add($"[{u.Tick}] {c.Crime} F{c.Faction.Value}"); } if (e is SpaceSim.Core.Combat.FleetAttackStarted fa) { crimes.Add($"[{u.Tick}] FleetAttackStarted crime={fa.Crime}"); } };
     Console.WriteLine("Krieg: " + comms.Execute(u, "war:3").Message);
     foreach (var sh in ships) { var ok = Commands.Give(u, sh, new AttackCommand(default, st.Id, default, st.Sector), out var msg, ignoreCapacity: true); Console.WriteLine($"Befehl #{sh.Id.Value}: {ok} {msg}"); }
-    for (int i = 0; i < 6000; i++) { runner.Step(u); if (i % 1000 == 999) Console.WriteLine($"[{u.Tick}] Hülle Ziel {StationCombat.Hull(u, u.Stations[st.Id]):0}; Schiffe {string.Join(" ", ships.Where(x => u.Ships.ContainsKey(x.Id)).Select(x => $"{x.ModelKey}:{u.Sectors[x.Sector].Name}:{x.Command?.GetType().Name}:{x.Hull:0}"))}"); }
+    for (int i = 0; i < 6000; i++) { runner.Step(u); if (Math.Abs(i % 1000) == 999) { Console.WriteLine($"[{u.Tick}] Hülle Ziel {StationCombat.Hull(u, u.Stations[st.Id]):0}; Schiffe {string.Join(" ", ships.Where(x => u.Ships.ContainsKey(x.Id)).Select(x => $"{x.ModelKey}:{u.Sectors[x.Sector].Name}:{x.Command?.GetType().Name}:{x.Hull:0}"))}"); } }
     Console.WriteLine("Waffenstillstand: " + comms.Execute(u, "ceasefire:3").Message + " | im Krieg: " + (SpaceSim.Core.Simulation.Wars.PlayerWar(u, f) is not null));
     int c0 = crimes.Count;
-    for (int i = 0; i < 6000; i++) { runner.Step(u); if (i % 1000 == 999) Console.WriteLine($"[{u.Tick}] nach Waffenstillstand: Hülle Ziel {StationCombat.Hull(u, u.Stations[st.Id]):0}; Krieg {(SpaceSim.Core.Simulation.Wars.PlayerWar(u, f) is not null)}; Befehle {string.Join(" ", ships.Where(x => u.Ships.ContainsKey(x.Id)).Select(x => x.Command?.GetType().Name ?? "-"))}; Verbrechen seit Waffenstillstand {crimes.Count - c0}; Beziehung {SpaceSim.Core.Simulation.Relations.Effective(u, u.PlayerActor, new ActorId(3)):0.00}"); }
+    for (int i = 0; i < 6000; i++) { runner.Step(u); if (Math.Abs(i % 1000) == 999) Console.WriteLine($"[{u.Tick}] nach Waffenstillstand: Hülle Ziel {StationCombat.Hull(u, u.Stations[st.Id]):0}; Krieg {(SpaceSim.Core.Simulation.Wars.PlayerWar(u, f) is not null)}; Befehle {string.Join(" ", ships.Where(x => u.Ships.ContainsKey(x.Id)).Select(x => x.Command?.GetType().Name ?? "-"))}; Verbrechen seit Waffenstillstand {crimes.Count - c0}; Beziehung {SpaceSim.Core.Simulation.Relations.Effective(u, u.PlayerActor, new ActorId(3)):0.00}"); }
     Console.WriteLine("Frieden: " + comms.Execute(u, "peace:3").Message + " | im Krieg: " + (SpaceSim.Core.Simulation.Wars.PlayerWar(u, f) is not null));
     int c1 = crimes.Count(x => !x.Contains("FleetAttackStarted"));
-    for (int i = 0; i < 4000; i++) { runner.Step(u); if (i % 1000 == 999) Console.WriteLine($"[{u.Tick}] nach Frieden: Hülle Ziel {StationCombat.Hull(u, u.Stations[st.Id]):0}; Krieg {(SpaceSim.Core.Simulation.Wars.PlayerWar(u, f) is not null)}; Befehle {string.Join(" ", ships.Where(x => u.Ships.ContainsKey(x.Id)).Select(x => (x.Command?.GetType().Name ?? "-") + "@" + u.Sectors[x.Sector].Name))}; Verbrechen {crimes.Count(x => !x.Contains("FleetAttackStarted")) - c1}; Beziehung {SpaceSim.Core.Simulation.Relations.Effective(u, u.PlayerActor, new ActorId(3)):0.00}; Fahndung {u.Actors[u.PlayerActor].Wanted.GetValueOrDefault(new FactionId(3))?.Heat:0.0}"); }
+    for (int i = 0; i < 4000; i++) { runner.Step(u); if (Math.Abs(i % 1000) == 999) Console.WriteLine($"[{u.Tick}] nach Frieden: Hülle Ziel {StationCombat.Hull(u, u.Stations[st.Id]):0}; Krieg {(SpaceSim.Core.Simulation.Wars.PlayerWar(u, f) is not null)}; Befehle {string.Join(" ", ships.Where(x => u.Ships.ContainsKey(x.Id)).Select(x => (x.Command?.GetType().Name ?? "-") + "@" + u.Sectors[x.Sector].Name))}; Verbrechen {crimes.Count(x => !x.Contains("FleetAttackStarted")) - c1}; Beziehung {SpaceSim.Core.Simulation.Relations.Effective(u, u.PlayerActor, new ActorId(3)):0.00}; Fahndung {u.Actors[u.PlayerActor].Wanted.GetValueOrDefault(new FactionId(3))?.Heat:0.0}"); }
     foreach (var c in crimes.Where(x => !x.Contains("FleetAttackStarted")).Take(20)) Console.WriteLine(c);
     return;
 }
@@ -368,8 +369,9 @@ if (Array.IndexOf(args, "--flowprobe") is var fpi && fpi >= 0)   // Test 60: War
         {
             case TradeCompleted t: { var k = u.Goods[t.Good].Name; var c = trips.GetValueOrDefault(k); trips[k] = (c.n + 1, c.units + t.Amount); tradeRev += t.Revenue; if (u.Stations.TryGetValue(t.From, out var fs) && u.Stations.TryGetValue(t.To, out var ts)) { var rk = $"{fs.Name}->{ts.Name}"; routes[rk] = routes.GetValueOrDefault(rk) + 1; } break; }
             case GoodsExported g: { var k = u.Goods[g.Good].Name; var c = exp.GetValueOrDefault(k); exp[k] = (c.amt + g.Amount, c.rev + g.Revenue); break; }
-            case ShipDeparted sd when sd.Role is ShipRole.Trader or ShipRole.Miner && sd.Reason == DepartureReason.Bankrupt: { if (sd.Role == ShipRole.Trader) bankrupt++; var bk = $"{sd.Role}/{(sd.Owner == u.FreeActor ? "frei" : u.Actors.TryGetValue(sd.Owner, out var bo) ? bo.Kind.ToString() : "weg")}"; bankByKind[bk] = bankByKind.GetValueOrDefault(bk) + 1; break; }
+            case ShipDeparted sd when sd.Role is ShipRole.Trader or ShipRole.Miner && sd.Reason == DepartureReason.Bankrupt: { if (sd.Role == ShipRole.Trader) { bankrupt++; } var bk = $"{sd.Role}/{(sd.Owner == u.FreeActor ? "frei" : u.Actors.TryGetValue(sd.Owner, out var bo) ? bo.Kind.ToString() : "weg")}"; bankByKind[bk] = bankByKind.GetValueOrDefault(bk) + 1; break; }
             case TraderGrantPaid gp: { grants++; grantSum += gp.Amount; var gk = u.Ships.TryGetValue(gp.Ship, out var gs) ? $"{gs.Role}/{(gs.Owner == u.FreeActor ? "frei" : u.Actors.TryGetValue(gs.Owner, out var go) ? go.Kind.ToString() : "?")}" : "?"; grantByKind[gk] = grantByKind.GetValueOrDefault(gk) + gp.Amount; break; }
+            default: break;
         }
     };
     var runner = new SimulationRunner(); runner.Run(u, n);

@@ -57,7 +57,7 @@ public partial class PhoneShots : Node
 		if (_frame > 903 && _frame < 1500)
 		{
 			var np = _m.TestPlayerNodePos;
-			if (_frame > 904) { float d = np.DistanceTo(_specLast); if (d > _specMax) _specMax = d; if (d > 0.05f) _specSteps.Add(d); }
+			if (_frame > 904) { float d = np.DistanceTo(_specLast); if (d > _specMax) { _specMax = d; } if (d > 0.05f) { _specSteps.Add(d); } }
 			_specLast = np;
 			if (_frame % 60 == 0)
 			{
@@ -135,7 +135,7 @@ public partial class PhoneShots : Node
 				if (_frame > 2100 && _ropeModels.Count > 0)
 				{
 					int k = (_frame - 2101) / 200, ph = (_frame - 2101) % 200;
-					if (k >= _ropeModels.Count) { if (ph == 0) Finish(); break; }
+					if (k >= _ropeModels.Count) { if (ph == 0) { Finish(); } break; }
 					var me0 = u.Ships[u.PlayerShip];
 					string key = _ropeModels[k].Replace("warmup:", "");
 					bool warm = _ropeModels[k].StartsWith("warmup:");
@@ -342,6 +342,7 @@ public partial class PhoneShots : Node
 		{
 			case 30: _m.TestMenu("new:combat"); return;   // Menüweg „Neues Spiel → Gefechtstest“ (BuildDefault ohne Seed)
 			case 150: Capture("01-warnphase.png"); return;
+			default: break;
 		}
 		if (_frame > 150 && _fightFrame < 0 && u.Fights.Of(u.PlayerShip) is not null) _fightFrame = _frame;
 		if (_fightFrame > 0)
@@ -356,6 +357,7 @@ public partial class PhoneShots : Node
 				case 94: Tap("", false); break;
 				case 120: Capture("03-nach-tipps.png"); break;
 				case 630: Capture("04-kampf-10s.png"); break;
+				default: break;
 			}
 			if (f > 630 && _endFrame < 0 && u.Fights.Of(u.PlayerShip) is null) _endFrame = _frame;
 			if (_endFrame > 0 && _frame - _endFrame == 90) Capture("05-nach-kampf.png");

@@ -81,6 +81,7 @@ public partial class SelfTest
 				GD.Print($"Begegnung: Start {_bgStart:0} m, kleinster Abstand {_bgMin:0} m, Querbewegung {_bgQuer} Bilder");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

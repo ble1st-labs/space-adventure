@@ -42,6 +42,7 @@ public static class FleetInfo
             case ForceSquadron fs when fs.Formed && u.Squadrons.TryGetValue(fs.Squadron, out var sq) && u.Ships.TryGetValue(sq.Leader, out var lead)
                                        && ThreatMap.Where(u, lead).Sector == u.PlayerSector:
                 return fs.Kind == "pack" ? $"{u.ActorName(fs.Owner)}: Rudel aus {fs.Members} Kaperschiffen bricht auf" : $"{u.ActorName(fs.Owner)}: Streife fliegt als Verband ({fs.Members} Schiffe)";
+            default: break;
         }
         return null;
     }
@@ -59,6 +60,7 @@ public static class FleetInfo
                     list.Add(new FleetLink(s.Id, f.Target, ThreatMap.IsRaider(s) ? "pack" : "squadron")); break;
                 case EscortCommand ec: list.Add(new FleetLink(s.Id, ec.Target, "escort")); break;
                 case PursueCommand pc: list.Add(new FleetLink(s.Id, pc.Target, "pursuit")); break;
+                default: break;
             }
         }
         return list;

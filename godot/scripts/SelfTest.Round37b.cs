@@ -248,7 +248,7 @@ public partial class SelfTest
 		ulong fakeMs = 1_000_000;
 		int h0 = 0;
 		void Note() => GetTree().Root.PropagateNotification((int)Node.NotificationWMGoBackRequest);
-		Step("Uhr nachstellen", 6, () => { _m.TestCloseCommand(); if (_m.TestDocked) _m.TestUndock(); hud.HideAlert(); _m.BackClock = () => fakeMs; });
+		Step("Uhr nachstellen", 6, () => { _m.TestCloseCommand(); if (_m.TestDocked) { _m.TestUndock(); } hud.HideAlert(); _m.BackClock = () => fakeMs; });
 		Step("langsam: erster Druck", 2, () => { _r37bBackPending = false; h0 = _m.BackHandled; fakeMs += 1000; Note(); });
 		Step("langsam: zweiter Druck 1 Bild und 200 ms später", 2, () => { fakeMs += 200; Note(); });
 		Step("langsam: beide verarbeitet", 12, () =>

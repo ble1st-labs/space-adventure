@@ -380,6 +380,7 @@ public class SprungTarnTests
             case "mining": me.AnchorRock = 1; break;
             case "module": ShipSystems.SetCondition(u, me, me.Fit.IndexOf("cloak_s"), 0.1f); break;
             case "switch": u.PlayerShip = default; break;
+            default: break;
         }
         Tick(u, 1);
         Assert.False(me.Cloaked);

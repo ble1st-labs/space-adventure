@@ -191,6 +191,7 @@ public static class ResearchRegression
                 && u.FactionOf(o.To) != from:
                 if (!Research.StationsOf(u, from).Any()) Regress(u, from);
                 break;
+            default: break;
         }
     }
 

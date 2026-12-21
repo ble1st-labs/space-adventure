@@ -14,8 +14,8 @@ public static class FleetOpsHash
                 break;
             case SalvageCommand s: mix(0xF102u); mix((ulong)s.Sector.Value); break;
             case BlockadeCommand b: mix(0xF103u); mix((ulong)b.Gate.Value); mix((ulong)b.Faction.Value); break;
-            case DeliverCommand d: mix(0xF104u); mix((ulong)d.From.Value); mix((ulong)d.To.Value); mix((ulong)d.Good.Value); mixF(d.Amount); mixF(d.MaxBuyFactor); if (d.AllowLoss) mix(0xA110u); break;
-            case RallyCommand r: mix(0xF105u); mix((ulong)r.At.Value); mix((ulong)r.Leader.Value); if (r.Until != 0) mix((ulong)(uint)r.Until); break;
+            case DeliverCommand d: mix(0xF104u); mix((ulong)d.From.Value); mix((ulong)d.To.Value); mix((ulong)d.Good.Value); mixF(d.Amount); mixF(d.MaxBuyFactor); if (d.AllowLoss) { mix(0xA110u); } break;
+            case RallyCommand r: mix(0xF105u); mix((ulong)r.At.Value); mix((ulong)r.Leader.Value); if (r.Until != 0) { mix((ulong)(uint)r.Until); } break;
             case ConvoyCommand v:
                 mix(0xF106u); mix((ulong)v.Limits.Center.Value); mix((ulong)(uint)v.Limits.RadiusJumps); mixF(v.Limits.MaxBuyFactor); mixF(v.Limits.Reserve);
                 if (v.Limits.AllowLoss) mix(0xA110u);
@@ -32,6 +32,7 @@ public static class FleetOpsHash
                 mix(0xF118u); mix((ulong)t.Limits.Center.Value); mix((ulong)(uint)t.Limits.RadiusJumps); mixF(t.Limits.MaxBuyFactor); mixF(t.Limits.Reserve);
                 mix((ulong)t.Dest.Value); mix((ulong)t.From.Value); mix((ulong)(uint)t.Pax);
                 break;
+            default: break;
         }
     }
 }

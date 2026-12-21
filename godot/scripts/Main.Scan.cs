@@ -29,8 +29,8 @@ public partial class Main
 		_hud.Flight.FastPressed += () => OnCommandAction("fast");
 		_hud.Flight.CargoPressed += () => { _sfx.Play(SfxId.Click); OpenInventory(); };
 		// Nutzerwunsch: Regal „☰“ → Schiff (Schiffsmenü, Übersicht) und Befehle (Flotte mit dem aktiven Schiff gewählt); Inventar = CargoPressed
-		_hud.Flight.ShipPressed += () => { if (!_session.U.Ships.ContainsKey(_session.U.PlayerShip)) return; _hud.ShipMenu.Current = Ui.Screens.ShipMenuScreen.Tab.Overview; OpenShipMenu(_session.U.PlayerShip); };
-		_hud.Flight.OrdersPressed += () => { if (!_session.U.Ships.ContainsKey(_session.U.PlayerShip)) return; _sfx.Play(SfxId.Click); _hud.CcFleet.Select(_session.U.PlayerShip); OpenCcArea(Ui.Screens.CommandAreas.Fleet); };
+		_hud.Flight.ShipPressed += () => { if (!_session.U.Ships.ContainsKey(_session.U.PlayerShip)) { return; } _hud.ShipMenu.Current = Ui.Screens.ShipMenuScreen.Tab.Overview; OpenShipMenu(_session.U.PlayerShip); };
+		_hud.Flight.OrdersPressed += () => { if (!_session.U.Ships.ContainsKey(_session.U.PlayerShip)) { return; } _sfx.Play(SfxId.Click); _hud.CcFleet.Select(_session.U.PlayerShip); OpenCcArea(Ui.Screens.CommandAreas.Fleet); };
 		_hud.Flight.ScanPressed += () => { _sfx.Play(SfxId.Click); _scanAt = -1; };
 		// Nutzerwunsch: Kameraoptionen im Regal unten links (dieselben Aktionen wie im Pause-Menü)
 		_hud.Flight.CameraAction += k => { OnCommandAction(k); _hud.Flight.SetCameraMode(_orbit.Mode); };
@@ -93,6 +93,7 @@ public partial class Main
 				var w = u.Wrecks.FirstOrDefault(x => x.Id == c.Id);
 				if (w is not null) { SelectTarget(new NavTarget(u.PlayerSector, w.Position, c.Name, 12f), null, quiet: true); _hud.Toast($"Ziel: {c.Name} · {c.Info}"); }
 				break;
+			default: break;
 		}
 	}
 

@@ -182,7 +182,7 @@ public class Phase22Tests
         foreach (var yard in u.Stations.Values.Where(s => s.TypeKey == "shipyard")) foreach (var e in yard.Market.Values) e.Amount = MathF.Max(e.Amount, 5f);
         Assert.NotNull(ConstructionRules.CommissionBuilder(u, f, u.Stations.Values.First(s => s.Owner == (ActorId)f).Sector, default, priority: true));
         Assert.Equal(2, FactionBuilderSystem.Of(u, f).Count);
-        foreach (var b in FactionBuilderSystem.Of(u, f)) { if (b.Transit is not null) u.FinishTransit(b); b.Order = null; b.IdleSince = 0; }
+        foreach (var b in FactionBuilderSystem.Of(u, f)) { if (b.Transit is not null) { u.FinishTransit(b); } b.Order = null; b.IdleSince = 0; }
         u.Tick = u.Rules.IdleRetireTicks + 1000;
         new FactionBuilderSystem().Step(u, 100);
         Assert.Single(FactionBuilderSystem.Of(u, f));
@@ -385,6 +385,7 @@ public class Phase22Tests
                 foreach (var st in Research.StationsOf(u, f)) st.Credits = 0f;
                 new ResearchSystem().Step(u, 1);
                 break;
+            default: break;
         }
         Assert.True(a.Treasury.Credits >= reserve - 0.01f, $"{fall}: Kasse {a.Treasury.Credits:0} unter Reserve {reserve:0}");
     }

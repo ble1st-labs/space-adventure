@@ -38,7 +38,7 @@ public static class SeatRelocation
             if (spot is not { } p) continue;
             float cost = t.BuildCost * MathF.Max(0f, u.Rules.StationBuildCostFactor);
             float paid;
-            if (strict) { if (StrictSeat.Payment(u, f, actor, cost) is not { } pay) return null; paid = pay; }
+            if (strict) { if (StrictSeat.Payment(u, f, actor, cost) is not { } pay) { return null; } paid = pay; }
             else paid = MathF.Min(cost * Math.Clamp(u.Rules.SeatRelocationShare, 0f, 1f), MathF.Max(0f, actor.Treasury.Credits));
             actor.Treasury.Credits -= paid;
             var id = u.NewStationId();

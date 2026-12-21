@@ -24,7 +24,7 @@ public class Runde35cTests
     /// Runde 37 (Prüfung): ganz godot/scripts (nicht nur Ui), alle Zeichenaufrufe für Text (DrawString, DrawMultilineString, DrawStringOutline,
     /// DrawMultilineStringOutline, DrawChar, DrawCharOutline) auch mit Leerzeichen vor der Klammer; Kommentare (auch hinter Code) zählen nicht.
     /// </summary>
-    static readonly System.Text.RegularExpressions.Regex DrawCall = new(@"\bDraw(String|MultilineString|StringOutline|MultilineStringOutline|Char|CharOutline)\s*\(");
+    static readonly System.Text.RegularExpressions.Regex DrawCall = new(@"\bDraw(String|MultilineString|StringOutline|MultilineStringOutline|Char|CharOutline)\s*\(", System.Text.RegularExpressions.RegexOptions.None, System.TimeSpan.FromMilliseconds(500));
 
     static string Code(string line)
     {

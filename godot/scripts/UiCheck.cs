@@ -243,7 +243,7 @@ public partial class UiCheck : Node
 				tr.TestOpenRow(g);
 			}, 20);
 			Add("dock-menue-toast", () => { _m.HudRef.DockTrade.TestShipOpen = false;  _m.TestOpenCommand(); _m.HudRef.Toast(UiScale.ShortText() + " — zweite Zeile zum Messen des Umbruchs über dem offenen Menü", 30f); }, 12);
-			Add("kz-open", () => { _m.TestCloseCommand(); if (_m.TestDocked) _m.TestUndock(); _m.HudRef.Toast("", 0.01f); }, 20);   // der 30-s-Prüftoast aus „dock-menue-toast“ gilt nur dort (lief je nach Bildrate bis ins Schiffsmenü/den Ladebildschirm)
+			Add("kz-open", () => { _m.TestCloseCommand(); if (_m.TestDocked) { _m.TestUndock(); } _m.HudRef.Toast("", 0.01f); }, 20);   // der 30-s-Prüftoast aus „dock-menue-toast“ gilt nur dort (lief je nach Bildrate bis ins Schiffsmenü/den Ladebildschirm)
 			foreach (var (id, _, _) in SpaceAdventure.Ui.Screens.CommandAreas.All)
 				Add("kz-" + id, () => { _m.TestOpenCcArea(id); }, 12);
 			// Geldverlauf: volle Liste (alle Kategorien, lange Gegenstellen, Großbeträge, Schulden) und gefilterte Stunde
@@ -291,7 +291,7 @@ public partial class UiCheck : Node
 					if (_m.TestDocked) _m.TestUndock();
 					var ids = new List<SpaceSim.Core.Model.ShipId>();
 					foreach (var s0 in w.Ships.Values.Where(x => x.IsPlayer && x.Id != w.PlayerShip).Take(3)) ids.Add(s0.Id);
-					while (ids.Count < 3) { var sp = SpaceSim.Core.Simulation.DebugSpawn.SpawnShip(w, "pip", out _); if (sp is null) break; ids.Add(sp.Id); }
+					while (ids.Count < 3) { var sp = SpaceSim.Core.Simulation.DebugSpawn.SpawnShip(w, "pip", out _); if (sp is null) { break; } ids.Add(sp.Id); }
 					_m.TestOpenCcArea(SpaceAdventure.Ui.Screens.CommandAreas.Assets);
 					var a = _m.HudRef.CcAssets;
 					a.TestSetMulti(true); a.TestMultiSelect(ids);
@@ -1020,19 +1020,19 @@ public partial class UiCheck : Node
 			sb.Append($"{"Bildschirm",-22}");
 			foreach (var z in Sizes) sb.Append($" | {KeyOf(z),-22}");
 			sb.AppendLine();
-			foreach (var state in _results.Where(r => r.Factor == f).Select(r => r.State).Distinct())
+			foreach (var state in _results.Where(r => MathF.Abs(r.Factor - f) <= 0f).Select(r => r.State).Distinct())
 			{
 				sb.Append($"{state,-22}");
 				foreach (var z in Sizes)
 				{
-					var r = _results.FirstOrDefault(x => x.State == state && x.Key == KeyOf(z) && x.Factor == f);
+					var r = _results.FirstOrDefault(x => x.State == state && x.Key == KeyOf(z) && MathF.Abs(x.Factor - f) <= 0f);
 					sb.Append(r is null ? $" | {"–",-44}" : $" | {$"Ü{r.Overlaps} K{r.Truncated} T7 {r.Small7}/{r.Interactive} T5 {r.Small5} A{r.Outside}{(r.TextOverlaps > 0 ? $" T{r.TextOverlaps}" : "")}{(r.ClippedCount > 0 ? $" C{r.ClippedCount}" : "")}{(r.MessageCovers > 0 ? $" M{r.MessageCovers}" : "")}{(r.ShipCovered > 0 ? " S!" : "")}{(r.Content < 0 ? "" : $" B{r.Content * 100:0}%")}{(float.IsNaN(r.MinMm) ? "" : $" {r.MinMm:0.0}mm")}{(float.IsNaN(r.MinFont) ? "" : $" S{r.MinFont:0}")}{(r.Unstable ? " ?!" : "")}{(MathF.Abs(r.Effective - r.Factor) > 0.005f ? $" ({r.Effective:0.00})" : "")}",-44}");
 				}
 				sb.AppendLine();
 			}
 		}
 		sb.AppendLine("\nEinzelbefunde (Faktor 1, 2340×1080):");
-		foreach (var r in _results.Where(x => x.Factor == 1f && x.Key == "2340x1080"))
+		foreach (var r in _results.Where(x => MathF.Abs(x.Factor - 1f) <= 0f && x.Key == "2340x1080"))
 			foreach (var n in r.Notes.Take(8)) sb.AppendLine($"  {r.State}: {n}");
 		string txt = System.IO.Path.Combine(_dir, "ui-check.txt");
 		System.IO.File.WriteAllText(txt, sb.ToString());

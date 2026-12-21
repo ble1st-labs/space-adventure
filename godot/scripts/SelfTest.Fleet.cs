@@ -129,9 +129,9 @@ public partial class SelfTest
 				PressButton(cc, $"#{miner.Id.Value} {u.ShipModels[miner.ModelKey].Name}", true);
 				return false;
 			}
-			case 30: if (_flMiner.Value != 0) PressButton(cc, $"#{_flMiner.Value} {u.ShipModels[u.Ships[_flMiner].ModelKey].Name}", false); return false;
-			case 32: if (_flMiner.Value != 0) PressButton(cc, "Schürfen", true); return false;
-			case 33: if (_flMiner.Value != 0) PressButton(cc, "Schürfen", false); return false;
+			case 30: if (_flMiner.Value != 0) { PressButton(cc, $"#{_flMiner.Value} {u.ShipModels[u.Ships[_flMiner].ModelKey].Name}", false); } return false;
+			case 32: if (_flMiner.Value != 0) { PressButton(cc, "Schürfen", true); } return false;
+			case 33: if (_flMiner.Value != 0) { PressButton(cc, "Schürfen", false); } return false;
 			case 35:
 				if (_flMiner.Value != 0)
 				{
@@ -170,16 +170,16 @@ public partial class SelfTest
 				PressButton(cc, $"#{esc.Id.Value} {u.ShipModels[esc.ModelKey].Name}", true);
 				return false;
 			}
-			case 45: if (_flEscort.Value != 0) PressButton(cc, $"#{_flEscort.Value} {u.ShipModels[u.Ships[_flEscort].ModelKey].Name}", false); return false;
+			case 45: if (_flEscort.Value != 0) { PressButton(cc, $"#{_flEscort.Value} {u.ShipModels[u.Ships[_flEscort].ModelKey].Name}", false); } return false;
 			case 47:
 				if (_flEscort.Value != 0)
 				{
 					// Runde 24: „Begleiten“ in der Zeile des zu schützenden Schiffs (das gewählte Kampfschiff begleitet) — ein Tipp
 					var tgt = BeginRow(cc, $"#{_flEscTarget.Value} {u.ShipModels[u.Ships[_flEscTarget].ModelKey].Name}");
-					if (tgt is null) Fail($"„Begleiten“ in der Zeile #{_flEscTarget.Value} fehlt"); else TapNode(tgt, true);
+					if (tgt is null) { Fail($"„Begleiten“ in der Zeile #{_flEscTarget.Value} fehlt"); } else TapNode(tgt, true);
 				}
 				return false;
-			case 48: if (_flEscort.Value != 0 && _p28Press is { } at48) Tap(at48, false); return false;
+			case 48: if (_flEscort.Value != 0 && _p28Press is { } at48) { Tap(at48, false); } return false;
 			case 53:
 				if (_flEscort.Value != 0)
 				{
@@ -240,6 +240,7 @@ public partial class SelfTest
 				_m.TestCloseCommand();
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

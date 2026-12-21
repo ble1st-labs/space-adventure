@@ -81,9 +81,9 @@ public sealed class MoneyJournal
     /// <summary>Nicht gespeichert: Uhr (Tick).</summary>
     public Func<long> Clock = () => 0;
     /// <summary>Diagnose (Tests): bei „Sonstiges“ die buchende Stelle mitschreiben.</summary>
-    public static bool TraceOther;
+    public static bool TraceOther { get; set; }
     /// <summary>Diagnose (Tests): bei jeder Buchung die buchende Stelle mitschreiben.</summary>
-    public static bool TraceAll;
+    public static bool TraceAll { get; set; }
     /// <summary>Diagnose: Umgebungsvariable <c>SPACESIM_MONEY_TRACE</c> = Datei, in die jede „Sonstiges“-Buchung (buchende Stelle, Betrag) angehängt wird (ganzer Testlauf, Zuordnungstabelle prüfen).</summary>
     static readonly string? TraceFile = Environment.GetEnvironmentVariable("SPACESIM_MONEY_TRACE");
 
@@ -93,7 +93,7 @@ public sealed class MoneyJournal
     /// <summary>Wird vom Setter der Kasse gerufen.</summary>
     public void Moved(float amount, float balanceAfter)
     {
-        if (amount == 0f || float.IsNaN(amount)) return;
+        if (MathF.Abs(amount) <= 0f || float.IsNaN(amount)) return;
         if (!Started) { Opening = balanceAfter - amount; Started = true; }
         long tick = Clock();
         var (cat, text, source) = MoneyAttribution.Resolve(amount, TraceFile is not null || TraceAll || TraceOther);
@@ -160,8 +160,13 @@ public static class MoneyScope
     {
         readonly string? _pc, _pt, _ps; readonly bool _on;
         internal Token(string? pc, string? pt, string? ps) { _pc = pc; _pt = pt; _ps = ps; _on = true; }
-        public void Dispose() { if (_on) { _cat = _pc; _text = _pt; _sellCat = _ps; } }
+        public void Dispose()
+        {
+            if (_on) { RestoreScope(_pc, _pt, _ps); }
+        }
     }
+
+    static void RestoreScope(string? c, string? t, string? s) { _cat = c; _text = t; _sellCat = s; }
 
     /// <summary>Nur wirksam, wenn die Kasse ein Journal führt (Spielerkasse); sonst ein leeres Zeichen ohne Kosten.</summary>
     public static Token Enter(ICreditAccount? wallet, string cat, Func<string>? text = null)

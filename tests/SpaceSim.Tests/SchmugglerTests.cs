@@ -195,7 +195,7 @@ public class SchmugglerTests
         Assert.False(u.IsReachable(new SectorId(3), aurelia));
         var jumps = new List<ShipDriveJumped>();
         var runs = new List<SmugglerRunStarted>();
-        u.Events.Raised += e => { if (e is ShipDriveJumped j && j.Ship == ship.Id) jumps.Add(j); if (e is SmugglerRunStarted r && r.Ship == ship.Id) runs.Add(r); };
+        u.Events.Raised += e => { if (e is ShipDriveJumped j && j.Ship == ship.Id) { jumps.Add(j); } if (e is SmugglerRunStarted r && r.Ship == ship.Id) { runs.Add(r); } };
         new SimulationRunner().Run(u, 8000);
         Assert.Contains(runs, r => r.Jump && u.Stations.TryGetValue(r.To, out var to) && to.Sector == aurelia);
         Assert.Contains(jumps, j => j.To == aurelia);
@@ -217,7 +217,7 @@ public class SchmugglerTests
         Assert.True(SmugglerSystem.ShouldRetire(u, ship));
         float firmMoney = u.Ships.Values.Where(s => s.Owner == firm.Id && s.Id != ship.Id).Sum(s => s.Credits) + firm.Treasury.Credits;
         var retired = new List<SmugglerRetired>(); var departed = new List<ShipDeparted>();
-        u.Events.Raised += e => { if (e is SmugglerRetired r) retired.Add(r); if (e is ShipDeparted d) departed.Add(d); };
+        u.Events.Raised += e => { if (e is SmugglerRetired r) { retired.Add(r); } if (e is ShipDeparted d) { departed.Add(d); } };
         SmugglerSystem.Retire(u, ship);
         var r0 = Assert.Single(retired);
         Assert.False(u.Ships.ContainsKey(ship.Id));
@@ -290,7 +290,7 @@ public class SchmugglerTests
         {
             var sdef = WorldBuilder.Parse(WorldBuilder.DefaultWorldJson()); KampfdynamikTests.RevertCombatDynamics(sdef);   // Kampfdynamik 2: der Kauf hängt am Weltpfad
             u = WorldBuilder.Build(sdef, seed);
-            u.Events.Raised += e => { if (e is SmugglerBought) bought++; if (e is SmugglerRunStarted) runs++; if (e is ShipDeparted { Role: ShipRole.Smuggler, Reason: DepartureReason.Bankrupt }) broke++; };
+            u.Events.Raised += e => { if (e is SmugglerBought) { bought++; } if (e is SmugglerRunStarted) { runs++; } if (e is ShipDeparted { Role: ShipRole.Smuggler, Reason: DepartureReason.Bankrupt }) { broke++; } };
             new SimulationRunner().Run(u, 60000);
             foreach (var f in u.Actors.Values.Where(a => SmugglerSystem.LawlessFirm(u, a))) Assert.True(SmugglerSystem.CountOf(u, f.Id) <= u.Rules.SmugglersPerFirm);
             Assert.All(u.Ships.Values.Where(s => s.Role == ShipRole.Smuggler), s => Assert.True(s.UsedVolume(u) <= s.CargoCapacity + 0.01f));

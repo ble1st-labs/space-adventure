@@ -35,7 +35,7 @@ public static class FleetLevy
     /// <summary>Bucht einen Verkauf (<paramref name="money"/> &gt; 0) oder Einkauf (&lt; 0) eines Flottenschiffs an <paramref name="st"/> in den Saldo.</summary>
     public static void Note(Universe u, Ship ship, Station st, float money)
     {
-        if (!Counts(u, ship) || money == 0f) return;
+        if (!Counts(u, ship) || MathF.Abs(money) <= 0f) return;
         var s = WelleBState.Of(u);
         s.FleetPending += money;
         if (money > 0f)

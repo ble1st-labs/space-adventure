@@ -134,6 +134,7 @@ public sealed class ResearchMission : IMissionType
             case PlayerBought pb when KindOf(m) == "goods" && pb.Station == m.At && pb.Good.Value.ToString(Inv) == m.Args.GetValueOrDefault("good"):
                 m.Bought += pb.Units;
                 break;
+            default: break;
         }
     }
 
@@ -161,6 +162,7 @@ public sealed class ResearchMission : IMissionType
             case "wreck" when m.Args.GetValueOrDefault("sampled") != "1":
                 if (WreckOf(u, m) is { } w) return (w.Sector, w.Position, Describe(u, m), MissionMarkerKind.Point);
                 return null;
+            default: break;
         }
         return u.Stations.TryGetValue(m.At, out var st) ? (st.Sector, st.Position, Describe(u, m), MissionMarkerKind.Station) : null;
     }
@@ -238,7 +240,7 @@ public sealed class ResearchMission : IMissionType
                 break;
             }
             case "wreck":
-                if (m.Args.GetValueOrDefault("sampled") != "1") { if (WreckOf(u, m) is null) MissionRules.Fail(u, m, "Wrack verfallen"); break; }
+                if (m.Args.GetValueOrDefault("sampled") != "1") { if (WreckOf(u, m) is null) { MissionRules.Fail(u, m, "Wrack verfallen"); } break; }
                 if (m.Args.TryGetValue("ship", out var ss) && int.TryParse(ss, out var sid) && u.Ships.TryGetValue(new ShipId(sid), out var sh) && sh.DockedAt == m.At) Finish(u, m);
                 break;
             default:

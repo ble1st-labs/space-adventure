@@ -68,7 +68,7 @@ public sealed class PriceMemory
         if (!_m.TryGetValue((st.Value, good.Value), out var t)) return null;
         float lo = t.CurLo, hi = t.CurHi;
         for (int i = 0; i < t.N; i++) { lo = MathF.Min(lo, t.Lo[i]); hi = MathF.Max(hi, t.Hi[i]); }
-        if (lo == float.MaxValue) return null;
+        if (lo >= float.MaxValue) return null;
         return (lo, hi, tick - t.Since >= EnoughTicks);
     }
 }

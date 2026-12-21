@@ -23,7 +23,7 @@ sealed class HintProbe
     }
     readonly List<Trip> _open = new(), _done = new();
     readonly PriceMemory _mem = new();
-    readonly Random _rng = new(26);
+    readonly SpaceSim.Core.Model.SeededRandom _rng = new(26);
     public const int EveryEarly = 40, EveryLate = 200, EarlyTicks = 2000;
     public const float Qty = 10f;
 
@@ -106,7 +106,7 @@ sealed class HintProbe
         });
     }
 
-    static double Q(List<double> l, double p) { if (l.Count == 0) return double.NaN; var s = l.OrderBy(x => x).ToList(); return s[(int)Math.Clamp(Math.Round(p * (s.Count - 1)), 0, s.Count - 1)]; }
+    static double Q(List<double> l, double p) { if (l.Count == 0) { return double.NaN; } var s = l.OrderBy(x => x).ToList(); return s[(int)Math.Clamp(Math.Round(p * (s.Count - 1)), 0, s.Count - 1)]; }
 
     public string Report(Universe u, string? csv)
     {

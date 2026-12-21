@@ -174,6 +174,7 @@ public partial class SelfTest
 				}
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

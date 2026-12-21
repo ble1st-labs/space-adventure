@@ -609,6 +609,7 @@ public sealed class ConstructionSystem : ISimSystem
                 else if (u.Stations.TryGetValue(bo.Site, out var target) && target.Site is { Abandoned: false })
                     Deliver(u, ship, target);
                 break;
+            default: break;
         }
         ship.Phase = TradePhase.Idle;
     }

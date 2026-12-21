@@ -480,7 +480,8 @@ CH = {  # name: (bass, pad, arp)
 ARP_PAT = [0, 1, 2, 3, 4, 3, 2, 1]
 
 
-def arp(m, t0, spb, chord, nbeats, amp, pan_w=0.6, bright=3500, dec=0.55, shift=0, pat=ARP_PAT, step=0.5):
+def arp(m, t0, spb, chord, nbeats, amp, pan_w=0.6, bright=3500, dec=0.55, shift=0, pat=None, step=0.5):
+    pat = ARP_PAT if pat is None else pat
     notes = CH[chord][2]
     steps = int(nbeats / step)
     for i in range(steps):
@@ -545,7 +546,6 @@ def p01(m):
 
 
 def p02(m):
-    spb = 1.0
     slots = [("F", [53, 57, 60, 64, 67]), ("Am7", [57, 60, 64, 67, 71]), ("Bbl", [58, 62, 65, 69, 76]),
              ("G", [55, 59, 62, 67, 69]), ("F", [53, 57, 60, 64, 67])]
     basses = [41, 45, 46, 43, 41]
@@ -723,7 +723,6 @@ def p07(m):
 
 
 def p08(m):
-    r = m.rng
 
     def clock(t0, dec=0.6):
         pass

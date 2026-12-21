@@ -67,6 +67,7 @@ public partial class SelfTest
 				Check(st.StartsWith("Ausverkauft"), $"SH: Kiebitz-Karte wechselt auf „Ausverkauft – …“ („{st}“)");
 				return true;
 			}
+			default: break;
 		}
 		return false;
 	}

@@ -71,7 +71,7 @@ public partial class KitButton : Control
 	/// <summary>Beim Loslassen innerhalb der Taste.</summary>
 	public event Action? Pressed;
 	/// <summary>Selbsttest (Runde 12): Tipp auslösen wie ein echter Tipp (Umschalter schalten um).</summary>
-	public void TestPress() { if (State == KitButtonState.Disabled) return; if (Toggle) _on = !_on; Pressed?.Invoke(); }
+	public void TestPress() { if (State == KitButtonState.Disabled) { return; } if (Toggle) { _on = !_on; } Pressed?.Invoke(); }
 
 	/// <summary>Selbsttest: hält gerade ein Finger diese Taste (Drücken wurde angenommen)?</summary>
 	public bool IsHeld => _finger >= 0;
@@ -117,7 +117,7 @@ public partial class KitButton : Control
 	/// <summary>Langes Drücken: Haltezeit aus den Bildschritten (am Gerät Echtzeit, im Selbsttest mit festem Takt gleich der Spielzeit).</summary>
 	public override void _Process(double delta)
 	{
-		if (!_down || _finger < 0 || Tip.Length == 0 || _tipShown) { if (_finger < 0) SetProcess(false); return; }
+		if (!_down || _finger < 0 || Tip.Length == 0 || _tipShown) { if (_finger < 0) { SetProcess(false); } return; }
 		_tipHeld += delta;
 		if (_tipHeld * 1000.0 < TipMs) return;
 		_tipShown = true;
@@ -166,7 +166,7 @@ public partial class KitButton : Control
 			bool fire = _down && inside && !canceled && !_tipShown;   // Geräte-Eingabe: abgebrochene Geste (System übernimmt) ist kein Tipp; nach dem Erklärtext auch nicht
 			if (InputLog.Enabled) InputLog.Log($"knopf {InputLog.Name(this)} losgelassen idx{idx} → {(fire ? "löst aus" : canceled ? "kein Tipp (abgebrochen)" : !inside ? "kein Tipp (außerhalb)" : "kein Tipp")}{(Toggle && fire ? $", Umschalter {(!_on ? "an" : "aus")}" : "")}");
 			Release(); _down = false; QueueRedraw(); AcceptEvent();
-			if (fire) { if (Toggle) _on = !_on; Pressed?.Invoke(); }
+			if (fire) { if (Toggle) { _on = !_on; } Pressed?.Invoke(); }
 		}
 		else if (idx == _finger && motion) { _down = inside; QueueRedraw(); AcceptEvent(); }
 	}
@@ -209,7 +209,7 @@ public partial class KitButton : Control
 		var font = ThemeDB.FallbackFont;
 		bool left = Symbol != null || AlignLeft;
 		float room = left ? Size.X - (Symbol != null || HasIcon ? 58f : 14f) - 8f : Size.X - 12f;
-		if (IconOnly) { foreach (var t in new[] { TSub, TDetail }) if (t.Length > 0 && Fit(font, t, IconSub, Size.X - 8f) != t) return t; return ""; }
+		if (IconOnly) { foreach (var t in new[] { TSub, TDetail }) { if (t.Length > 0 && Fit(font, t, IconSub, Size.X - 8f) != t) return t; } return ""; }
 		string main = ShownText(font, room, SpaceSim.Core.Ui.UiLayout.FontFloor(FontSize, UiKit.LayerFactor(this)));
 		foreach (var (t, sz) in new[] { (main, MainSize(font, room, left, main)), (TSub, left ? 12 : 13), (TDetail, left ? 13 : 12) })
 			if (t.Length > 0 && Fit(font, t, sz, room) != t) return t;
@@ -236,7 +236,7 @@ public partial class KitButton : Control
 
 	public override void _Draw()
 	{
-		if (Flat) { DrawnText.Clear(this); if (Held) DrawRect(new Rect2(Vector2.Zero, Size), new Color(UiKit.Cyan, 0.15f)); return; }
+		if (Flat) { DrawnText.Clear(this); if (Held) { DrawRect(new Rect2(Vector2.Zero, Size), new Color(UiKit.Cyan, 0.15f)); } return; }
 		DrawStyleBox(Style(), new Rect2(Vector2.Zero, Size));
 		var font = ThemeDB.FallbackFont;
 		DrawnText.Clear(this);
