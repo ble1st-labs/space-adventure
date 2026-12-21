@@ -209,7 +209,7 @@ public partial class KitButton : Control
 		var font = ThemeDB.FallbackFont;
 		bool left = Symbol != null || AlignLeft;
 		float room = left ? Size.X - (Symbol != null || HasIcon ? 58f : 14f) - 8f : Size.X - 12f;
-		if (IconOnly) { foreach (var t in new[] { TSub, TDetail }) { if (t.Length > 0 && Fit(font, t, IconSub, Size.X - 8f) != t) return t; } return ""; }
+		if (IconOnly) { foreach (var t in new[] { TSub, TDetail }) { if (t.Length > 0 && Fit(font, t, IconSub, Size.X - 8f) != t) { return t; } } return ""; }
 		string main = ShownText(font, room, SpaceSim.Core.Ui.UiLayout.FontFloor(FontSize, UiKit.LayerFactor(this)));
 		foreach (var (t, sz) in new[] { (main, MainSize(font, room, left, main)), (TSub, left ? 12 : 13), (TDetail, left ? 13 : 12) })
 			if (t.Length > 0 && Fit(font, t, sz, room) != t) return t;

@@ -244,7 +244,7 @@ public sealed partial class FlightHudLayout
         var icons = new List<HudItem> { HudItem.Power };
         if (shield) { icons.Add(HudItem.ShieldFocus); } else Hide(HudItem.ShieldFocus);
         if (ctx.Combat) icons.AddRange(CombatIcons);
-        else { foreach (var ci in CombatIcons) { if (ci != HudItem.Attack) Hide(ci); } icons.Add(HudItem.Attack); }
+        else { foreach (var ci in CombatIcons) { if (ci != HudItem.Attack) { Hide(ci); } } icons.Add(HudItem.Attack); }
         float groupsTop = gn > 0 ? y1 - 10 - gn * SlimStep + 8f : y1 - 10;
         float fireTop = fire ? y1 - 10 - fs : y1 - 10;
         float iconsBottom = MathF.Min(groupsTop, fireTop) - 8f;

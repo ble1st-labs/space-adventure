@@ -82,7 +82,7 @@ public static class CommandAreas
 		("dev", "Debug", new[] { (Debug, "Spawnen & Test"), (System, "System") }),
 	};
 	/// <summary>Reiter, zu dem ein Bereich gehört („" = keiner).</summary>
-	public static string GroupOf(string id) { foreach (var g in Groups) { foreach (var s in g.Subs) if (s.Id == id) return g.Key; } return ""; }
+	public static string GroupOf(string id) { foreach (var g in Groups) { foreach (var s in g.Subs) { if (s.Id == id) return g.Key; } } return ""; }
 
 	public static string LabelFor(string id) => id switch
 	{
