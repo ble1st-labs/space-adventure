@@ -921,7 +921,7 @@ public sealed partial class TradeScreen : DockAreaScreen, ISessionScreen
 		public static (string L1, string L2, string L3, TripVerdict? Verdict, StationId Buyer) LinesEx(DockContext ctx, Row row, float qty, Func<string, int, bool>? fits, HintState? hint)
 		{
 			// Runde 25 (Gerätetest a18/a20: Zeilen endeten mit „…“): jede Zeile hat kürzere Fassungen; gewählt wird die längste, die passt
-			string Pick(int size, params string[] variants) { if (fits is null) { return variants[0]; } foreach (var v in variants) { if (fits(v, size)) return v; } return variants[^1]; }
+			string Pick(int size, params string[] variants) { if (fits is null) { return variants[0]; } foreach (var v in variants) { if (fits(v, size)) { return v; } } return variants[^1]; }
 			var u = ctx.U; var st = ctx.Station; var ship = ctx.Ship;
 			float price = st.Market.TryGetValue(row.Good, out var e) ? e.Price : row.Price;
 			// Kaufseite: was abgebucht wird — oder der Grund, warum „Kaufen“ aus ist (immer aus dem Angebot)

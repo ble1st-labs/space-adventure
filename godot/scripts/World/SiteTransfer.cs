@@ -34,7 +34,7 @@ public partial class SiteTransfer : Node3D
 	/// <summary>Selbsttest: Zahl der bisher gestarteten Übertragungen.</summary>
 	public int Started { get; private set; }
 	/// <summary>Selbsttest: laufende Übertragungen, die vor der <paramref name="serial"/>-ten gestartet wurden (spätere — etwa Polier-Pulse — zählen nicht).</summary>
-	public int ActiveStartedBefore(int serial) { int n = 0; foreach (var s in _streams) { if (s.Serial < serial) n++; } return n; }
+	public int ActiveStartedBefore(int serial) { int n = 0; foreach (var s in _streams) { if (s.Serial < serial) { n++; } } return n; }
 	/// <summary>Selbsttest: Zahl der Kisten, die in allen laufenden Übertragungen unterwegs sind.</summary>
 	public int CrateCount { get { int n = 0; foreach (var s in _streams) { n += s.Crates.Count; } return n; } }
 

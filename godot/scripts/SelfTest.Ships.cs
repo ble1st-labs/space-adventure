@@ -123,7 +123,7 @@ public partial class SelfTest
 				var v1 = Make("unit_trader_100", ShipRole.Trader, u.FreeActor, basePos + new Vec2(25f, 0f));
 				var bomber = Make("bomber", ShipRole.Pirate, owner, basePos + new Vec2(0f, 40f));
 				var v2 = Make("unit_trader_100", ShipRole.Trader, u.FreeActor, basePos + new Vec2(60f, 40f));
-				foreach (var v in new[] { v1, v2 }) { v.Cargo[u.FindGood("electronics")!.Id] = 20f; for (int i = 0; i < v.Fit.Count; i++) { if (v.Fit[i] is { } k && u.Modules[k].IsWeapon) v.Fit[i] = null; } v.RecomputeStats(u); }
+				foreach (var v in new[] { v1, v2 }) { v.Cargo[u.FindGood("electronics")!.Id] = 20f; for (int i = 0; i < v.Fit.Count; i++) { if (v.Fit[i] is { } k && u.Modules[k].IsWeapon) { v.Fit[i] = null; } } v.RecomputeStats(u); }
 				_smGunner = gunner.Id; _smBomber = bomber.Id; _smShotSlot = -1;
 				// Runde 12: Stationsgeschütze (Hauptquartier mit sechs Geschützen) und eingreifende Streifen beendeten das Gefecht im vollen Lauf, bevor beide schossen —
 				// für diese Prüfung aus, die Kaperer fliehen nicht (Regel „Angriff“)

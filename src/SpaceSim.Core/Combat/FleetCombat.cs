@@ -97,7 +97,7 @@ public static class CombatRefuge
         var enemies = new List<Vec2>();
         foreach (var q in e.Participants)
             if (q.Active && q.Side != p.Side && u.Ships.TryGetValue(q.Ship, out var qs)) enemies.Add(e.Spatial ? q.Pos : qs.Position);
-        bool Blocked(Vec2 at, float d) { foreach (var en in enemies) { if (Vec2.Distance(en, at) < d) return true; } return false; }
+        bool Blocked(Vec2 at, float d) { foreach (var en in enemies) { if (Vec2.Distance(en, at) < d) { return true; } } return false; }
         float best = MathF.Max(0f, u.Rules.CombatRefugeMaxDistance); int id = 0; Vec2 at = default;
         if (best <= 0f) best = float.MaxValue;
         foreach (var sid in sec.Stations.OrderBy(i => i.Value))

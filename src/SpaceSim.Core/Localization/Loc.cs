@@ -97,7 +97,7 @@ public static class Loc
 		return r;
 	}
 
-	static bool HasLetters(string s) { foreach (var ch in s) { if (char.IsLetter(ch)) return true; } return false; }
+	static bool HasLetters(string s) { foreach (var ch in s) { if (char.IsLetter(ch)) { return true; } } return false; }
 
 	static string Lookup(string s, out bool found)
 	{
