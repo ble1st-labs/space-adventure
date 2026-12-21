@@ -569,7 +569,7 @@ public sealed partial class Empire
         return false;
     }
 
-    public static int WarCap { get; set; }= 30; public static bool Cleanup; // Test 13: auch NPC-Stationen in eigenen Sektoren angreifen
+    public static int WarCap { get; set; }= 30; public static bool Cleanup { get; set; } // Test 13: auch NPC-Stationen in eigenen Sektoren angreifen
     bool IsHq(Station s) => U.StationTypes.TryGetValue(s.TypeKey, out var t) && t.Government == GovernmentKind.Headquarters;
 
     bool Campaign(List<Ship> mil)
@@ -722,7 +722,7 @@ public sealed partial class Empire
             me = P.Me;
             if (me.Hull < me.MaxHull * RetreatHull) { Note($"Belagerung unterbrochen: Hülle {me.Hull:0}/{me.MaxHull:0} — Rückzug zur Reparatur"); WarLog.Add($"[{U.Tick}] Rückzug Hülle niedrig"); retreat = true; break; }
             if (S4) { S4Tick(); S4Csv(); if (Math.Abs(ticks % 100) == 1) { OrderFreeWing(st); } if (AmmoFrac(me) < AmmoReturn && me.Stats.AmmoCapacity + me.Stats.MissileCapacity > 0 && !Dry(me)) { S4Note($"Flaggschiff #{me.Id.Value} unter {AmmoReturn:0%} Munition → Nachschub"); ammoRet = true; break; } }
-            if (ticks % 100 == 1 && PlayerCombat.PositionOf(U, me.Id) is not null) { int wing = OrderMilWing(st); if (ticks == 1 && wing > 0) { Note($"Kampfverband greift an: {wing} Schiffe (nur Kampfschiffe, keine Händler)"); } }
+            if (Math.Abs(ticks % 100) == 1 && PlayerCombat.PositionOf(U, me.Id) is not null) { int wing = OrderMilWing(st); if (ticks == 1 && wing > 0) { Note($"Kampfverband greift an: {wing} Schiffe (nur Kampfschiffe, keine Händler)"); } }
             var dir = st.Position - me.Position; float d = dir.Length;
             float want = reach * 0.7f + st.Radius;
             if (d > want) me.Position += dir.Normalized() * MathF.Min(d - want, 11f);

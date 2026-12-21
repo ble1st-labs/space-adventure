@@ -9,7 +9,7 @@ import math
 from mathutils import Vector
 
 from stationkit import Builder, material as M, polar, qdir
-from ship_models import hp_turret, hp_shafts, greebles, _rand, side_hatch, top_hatch, merge_material, vents, sensor
+from ship_models import hp_turret, hp_shafts, greebles, _rand, side_hatch, top_hatch, merge_material, vents
 
 MODELS = {}
 

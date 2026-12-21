@@ -162,10 +162,11 @@ public static class MoneyScope
         internal Token(string? pc, string? pt, string? ps) { _pc = pc; _pt = pt; _ps = ps; _on = true; }
         public void Dispose()
         {
-            static void Restore(string? c, string? t, string? s) { _cat = c; _text = t; _sellCat = s; }
-            if (_on) { Restore(_pc, _pt, _ps); }
+            if (_on) { RestoreScope(_pc, _pt, _ps); }
         }
     }
+
+    static void RestoreScope(string? c, string? t, string? s) { _cat = c; _text = t; _sellCat = s; }
 
     /// <summary>Nur wirksam, wenn die Kasse ein Journal führt (Spielerkasse); sonst ein leeres Zeichen ohne Kosten.</summary>
     public static Token Enter(ICreditAccount? wallet, string cat, Func<string>? text = null)
